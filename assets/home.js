@@ -766,6 +766,27 @@
     setInterval(function () { var s = Math.floor((Date.now() - t0) / 1000); set("time", Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0")); }, 1000);
   })();
 
+  /* ---------- 16. Claude Code tokens: count up once when the widget comes into view ---------- */
+  (function () {
+    var nums = $$("[data-tk]");
+    if (!nums.length || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var tile = nums[0].closest(".tile");
+    function fmt(el, v) { var u = el.getAttribute("data-tk-unit") || "", to = +el.getAttribute("data-tk"); return (to % 1 ? v.toFixed(1) : Math.round(v)) + u; }
+    nums.forEach(function (el) { el.textContent = fmt(el, 0); });
+    tile.classList.add("tk-wait");
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      tile.classList.remove("tk-wait");
+      var t0 = null;
+      requestAnimationFrame(function step(t) {
+        if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+        nums.forEach(function (el) { el.textContent = fmt(el, +el.getAttribute("data-tk") * e); });
+        if (k < 1) requestAnimationFrame(step);
+      });
+    }, { threshold: .4 });
+    io.observe(tile);
+  })();
+
   /* ---------- Edit layout: drag a tile to move it (tapping two tiles to swap still works) ---------- */
   (function () {
     var btn = $(".edit-btn"), reset = $(".reset-btn"), hint = $(".edit-hint"), picked = null;

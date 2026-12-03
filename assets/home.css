@@ -1466,3 +1466,19 @@ a.tile--books { text-decoration: none; color: var(--text); }
 .grid.is-editing > .tile.is-dragging, .grid.is-editing > .tile.is-dropping { transition: box-shadow .2s; }
 .grid.is-editing > .tile.is-dropping { position: relative; z-index: 19; animation: none; }
 .grid.is-dragging-tile { -webkit-user-select: none; user-select: none; }
+
+/* Claude Code: tokens it took to build this site, laid out like Live stats */
+.tk-title { margin: 2px 0 2px; font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
+.tk-bars { flex: 1; min-width: 8px; height: 26px; display: flex; align-items: flex-end; gap: 2px; }
+.tk-bars i { flex: 1; height: var(--h); min-height: 2px; border-radius: 2px; background: #D97757; opacity: .85; transform-origin: bottom; transition: transform .7s cubic-bezier(.2, .9, .3, 1); }
+.tk-bars i:nth-child(n) { transition-delay: calc(var(--n, 0) * 1ms); }
+.tile--tokens.tk-wait .tk-bars i { transform: scaleY(0); }
+.tile--tokens .st-rows li { padding: 7px 0; }
+@media (max-width: 640px) {
+  .tk-title { font-size: 17px; margin: 0; }
+  .tile--tokens .st-rows li:not(:first-child) { display: none; }
+  .tile--tokens .st-rows li:first-child { border-bottom: 0; }
+  .tile--tokens .st-rows { justify-content: flex-end; }
+  .tile--tokens .st-rows li { flex-wrap: wrap; }
+  .tile--tokens .tk-bars { order: 3; flex-basis: 100%; height: 22px; display: flex; }
+}
