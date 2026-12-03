@@ -1482,3 +1482,21 @@ a.tile--books { text-decoration: none; color: var(--text); }
   .tile--tokens .st-rows li { flex-wrap: wrap; }
   .tile--tokens .tk-bars { order: 3; flex-basis: 100%; height: 22px; display: flex; }
 }
+
+/* Intro: rotating role word (Manager, Designer, Builder, Expert) */
+.role-rot { display: inline-block; vertical-align: bottom; white-space: nowrap; transition: width .45s cubic-bezier(.2, .9, .3, 1); }
+.role-rot__w { display: inline-block; transition: transform .32s cubic-bezier(.4, 0, .2, 1), opacity .32s ease, filter .32s ease; }
+.role-rot__w.is-out { transform: translateY(-.35em); opacity: 0; filter: blur(4px); }
+.role-rot__w.is-in { transform: translateY(.35em); opacity: 0; filter: blur(4px); transition: none; }
+
+/* Contact on phones: name and avatar sit higher, the four actions become a 2×2 grid of square-ish tiles */
+@media (max-width: 640px) {
+  .tile--contact { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; align-items: center; column-gap: 8px; row-gap: 10px; padding: 12px; text-align: left; }
+  .tile--contact .ct-avatar { width: 30px; }
+  .tile--contact h2 { margin: 0; font-size: 14px; line-height: 1.15; }
+  .ct-actions { grid-column: 1 / -1; align-self: stretch; grid-template-rows: 1fr 1fr; gap: 6px; margin: 0; }
+  .ct-actions > * { flex-direction: column; gap: 3px; padding: 0; border-radius: 14px; }
+  .ct-actions svg { width: 20px; height: 20px; }
+  .ct-actions b { font-size: 18px; line-height: 20px; }
+  .ct-actions span { font-size: 11px; }
+}

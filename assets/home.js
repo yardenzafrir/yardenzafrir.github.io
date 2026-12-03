@@ -787,6 +787,27 @@
     io.observe(tile);
   })();
 
+  /* ---------- Intro: the role word after "Product" cycles every few seconds ---------- */
+  (function () {
+    var box = document.querySelector(".role-rot");
+    if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var w = box.querySelector(".role-rot__w"), roles = box.getAttribute("data-roles").split(","), i = 0;
+    function width(word) { w.textContent = word; return w.getBoundingClientRect().width; }
+    box.style.width = width(roles[0]) + "px";
+    setInterval(function () {
+      if (document.hidden) return;
+      w.classList.add("is-out");
+      setTimeout(function () {
+        i = (i + 1) % roles.length;
+        box.style.width = width(roles[i]) + "px";
+        w.classList.remove("is-out"); w.classList.add("is-in");
+        void w.offsetWidth;
+        w.classList.remove("is-in");
+      }, 320);
+    }, 2600);
+    window.addEventListener("resize", function () { box.style.width = width(roles[i]) + "px"; });
+  })();
+
   /* ---------- Edit layout: drag a tile to move it (tapping two tiles to swap still works) ---------- */
   (function () {
     var btn = $(".edit-btn"), reset = $(".reset-btn"), hint = $(".edit-hint"), picked = null;
