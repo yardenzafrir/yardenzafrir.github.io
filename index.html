@@ -14,10 +14,36 @@
   <script>try{var t=localStorage.getItem("yz-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <!-- Remember the page transition (if any) so the studio embed can wait for it to finish -->
   <script>addEventListener("pagereveal",function(e){window.yzReveal=e.viewTransition?e.viewTransition.finished:null;});</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261207n">
-  <link rel="stylesheet" href="assets/home.css?v=20261207n">
+  <!-- Login splash: shown on a refresh or when arriving from outside the site (not when clicking Home), skipped when reduced motion is on -->
+  <script>try{var nv=(performance.getEntriesByType("navigation")[0]||{}).type,inside=document.referrer.indexOf(location.origin)===0;if((nv==="reload"||(nv==="navigate"&&!inside))&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot");},6000);}}catch(e){}</script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261207o">
+  <link rel="stylesheet" href="assets/home.css?v=20261207o">
 </head>
 <body class="home" data-root="">
+  <!-- Login splash (decorative): plays on every load, then hands over to the home page. Click or press any key to skip. -->
+  <div class="boot-screen" aria-hidden="true">
+    <svg class="boot-wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="bw-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7a24a"/><stop offset="1" stop-color="#e2502c"/></linearGradient>
+        <linearGradient id="bw-b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4b35a"/><stop offset=".6" stop-color="#ec6a35"/><stop offset="1" stop-color="#c8372a"/></linearGradient>
+        <linearGradient id="bw-c" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d9462a"/><stop offset="1" stop-color="#f08a3e"/></linearGradient>
+        <linearGradient id="bw-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c79c4"/><stop offset="1" stop-color="#1d4f95"/></linearGradient>
+      </defs>
+      <rect width="1600" height="1000" fill="#d8482c"/>
+      <path d="M-100 -50C300 150 520 420 640 1050H-100Z" fill="url(#bw-a)"/>
+      <path d="M180 -60C520 120 840 380 980 1060H560C470 640 260 300 -120 120V-60Z" fill="url(#bw-b)" opacity=".95"/>
+      <path d="M760 -60C980 220 1080 520 1120 1060H1700V-60Z" fill="url(#bw-c)"/>
+      <path d="M1180 -60C1300 260 1420 520 1700 700V-60Z" fill="#f2953f" opacity=".85"/>
+      <path d="M1700 420C1500 560 1380 760 1340 1060H1700Z" fill="#f6ad55" opacity=".9"/>
+      <path d="M-120 620C120 640 300 820 380 1060H-120Z" fill="url(#bw-d)"/>
+      <path d="M-120 520C200 540 420 760 520 1060H380C300 820 120 660 -120 640Z" fill="#f3a052" opacity=".9"/>
+    </svg>
+    <div class="boot-user">
+      <img class="boot-avatar" src="assets/yarden-portrait.jpg" alt="" width="400" height="400" fetchpriority="high">
+      <p class="boot-name">Yarden Zafrir</p>
+      <div class="boot-field"><span class="boot-ph">Enter Password</span><span class="boot-dots"></span><span class="boot-go"></span></div>
+    </div>
+  </div>
   <a class="skip-link" href="#grid">Skip to content</a>
   <!-- App icons (drawn as SVG, used across the tiles) -->
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -505,9 +531,9 @@ Always asking questions and trying to get to the source just so the customer wil
         <div class="st-head"><span class="tile-head"><svg class="appicon" aria-hidden="true"><use href="#i-claude"/></svg>Claude Code</span></div>
         <h2 class="tk-title" id="tk-h">Tokens usage</h2>
         <ul class="st-rows">
-          <li><span><b>Total tokens</b><small>Building this site</small></span><span class="tk-bars" aria-hidden="true"><i style="--h:6%"></i><i style="--h:50%"></i><i style="--h:93%"></i><i style="--h:82%"></i><i style="--h:16%"></i><i style="--h:58%"></i><i style="--h:69%"></i><i style="--h:25%"></i><i style="--h:6%"></i><i style="--h:43%"></i><i style="--h:45%"></i><i style="--h:59%"></i><i style="--h:60%"></i><i style="--h:6%"></i><i style="--h:10%"></i><i style="--h:48%"></i><i style="--h:60%"></i><i style="--h:12%"></i><i style="--h:6%"></i><i style="--h:100%"></i><i style="--h:71%"></i><i style="--h:55%"></i><i style="--h:10%"></i></span><span class="st-num"><b data-tk="501.7" data-tk-unit="M">501.7M</b><em class="up">in 2 days</em></span></li>
+          <li><span><b>Total tokens</b><small>Building this site</small></span><span class="tk-bars" aria-hidden="true"><i style="--h:6%"></i><i style="--h:50%"></i><i style="--h:93%"></i><i style="--h:82%"></i><i style="--h:16%"></i><i style="--h:58%"></i><i style="--h:69%"></i><i style="--h:25%"></i><i style="--h:6%"></i><i style="--h:43%"></i><i style="--h:45%"></i><i style="--h:59%"></i><i style="--h:60%"></i><i style="--h:6%"></i><i style="--h:10%"></i><i style="--h:48%"></i><i style="--h:60%"></i><i style="--h:12%"></i><i style="--h:6%"></i><i style="--h:100%"></i><i style="--h:71%"></i><i style="--h:55%"></i><i style="--h:11%"></i><i style="--h:8%"></i></span><span class="st-num"><b data-tk="506.2" data-tk-unit="M">506.2M</b><em class="up">in 2 days</em></span></li>
           <li><span><b>Written by Claude</b><small>Code and copy</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-tk="1.8" data-tk-unit="M">1.8M</b><em class="flat">0.4%</em></span></li>
-          <li><span><b>Prompts</b><small>From me</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-tk="207">207</b><em class="up">~104 a day</em></span></li>
+          <li><span><b>Prompts</b><small>From me</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-tk="212">212</b><em class="up">~106 a day</em></span></li>
         </ul>
       </section>
 
@@ -578,8 +604,8 @@ Always asking questions and trying to get to the source just so the customer wil
     </div>
   </dialog>
 
-  <script src="assets/config.js?v=20261207n"></script>
-  <script src="assets/main.js?v=20261207n"></script>
-  <script src="assets/home.js?v=20261207n"></script>
+  <script src="assets/config.js?v=20261207o"></script>
+  <script src="assets/main.js?v=20261207o"></script>
+  <script src="assets/home.js?v=20261207o"></script>
 </body>
 </html>

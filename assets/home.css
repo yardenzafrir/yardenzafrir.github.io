@@ -1500,3 +1500,32 @@ a.tile--books { text-decoration: none; color: var(--text); }
   .ct-actions b { font-size: 18px; line-height: 20px; }
   .ct-actions span { font-size: 11px; }
 }
+
+/* Login splash: a Mac style login screen that plays on every load */
+.boot-screen { display: none; }
+html.boot { overflow: hidden; }
+html.boot .boot-screen { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; background: #d8482c; cursor: pointer; animation: boot-fallback 0s 6s forwards; }
+.boot-wall { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(1.06); transition: transform 3s cubic-bezier(.2, .8, .2, 1); }
+html.boot-in .boot-wall { transform: scale(1); }
+.boot-user { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; color: #fff; font-family: var(--font-display, Inter, system-ui, sans-serif); opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .6s ease, transform .7s cubic-bezier(.2, .9, .3, 1); }
+html.boot-in .boot-user { opacity: 1; transform: none; transition-delay: .15s; }
+.boot-avatar { width: clamp(112px, 12vw, 156px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 8px rgba(255, 255, 255, .18), 0 18px 40px rgba(80, 20, 0, .35); }
+.boot-name { margin: 4px 0 0; font-size: clamp(22px, 2vw, 27px); font-weight: 600; letter-spacing: -0.01em; text-shadow: 0 1px 12px rgba(80, 20, 0, .35); }
+.boot-field { position: relative; display: flex; align-items: center; width: clamp(190px, 16vw, 220px); height: 38px; padding: 0 40px 0 18px; box-sizing: border-box; border-radius: 999px; background: rgba(255, 255, 255, .24); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .4), 0 8px 24px rgba(80, 20, 0, .2); font-size: 14px; }
+.boot-ph { color: rgba(255, 255, 255, .78); }
+.boot-dots { display: none; letter-spacing: 3px; font-size: 10px; }
+.boot-screen.is-typing .boot-ph { display: none; }
+.boot-screen.is-typing .boot-dots { display: inline; }
+/* the round arrow button appears once typing starts, then turns into a spinner */
+.boot-go { position: absolute; right: 6px; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: rgba(255, 255, 255, .35); opacity: 0; transform: scale(.6); transition: opacity .25s, transform .3s cubic-bezier(.2, .9, .3, 1); }
+.boot-go::after { content: ""; position: absolute; inset: 0; margin: auto; width: 7px; height: 7px; border: solid #fff; border-width: 2px 2px 0 0; transform: translateX(-1px) rotate(45deg); }
+.boot-screen.is-typing .boot-go { opacity: 1; transform: none; }
+.boot-screen.is-unlocking .boot-go { background: none; }
+.boot-screen.is-unlocking .boot-go::after { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff; border-radius: 50%; transform: none; animation: boot-spin .7s linear infinite; }
+.boot-screen.is-unlocking .boot-field { box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .55), 0 0 0 4px rgba(255, 255, 255, .14), 0 8px 24px rgba(80, 20, 0, .2); }
+/* hand over: the login screen lifts away and the page settles in */
+html.boot-out .boot-screen { opacity: 0; transform: scale(1.08); filter: blur(10px); transition: opacity .6s ease, transform .7s cubic-bezier(.4, 0, .2, 1), filter .6s ease; pointer-events: none; }
+html.boot .page, html.boot .topnav { opacity: 0; transform: scale(.97); }
+html.boot-out .page, html.boot-out .topnav { opacity: 1; transform: none; transition: opacity .6s ease .1s, transform .8s cubic-bezier(.2, .9, .3, 1) .1s; }
+@keyframes boot-spin { to { transform: rotate(360deg); } }
+@keyframes boot-fallback { to { visibility: hidden; } }

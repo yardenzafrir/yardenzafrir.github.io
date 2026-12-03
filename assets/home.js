@@ -787,6 +787,27 @@
     io.observe(tile);
   })();
 
+  /* ---------- Login splash: type a password, unlock, reveal the page (on every load) ---------- */
+  (function () {
+    var root = document.documentElement, scr = document.querySelector(".boot-screen");
+    if (!scr || !root.classList.contains("boot")) return;
+    var dots = scr.querySelector(".boot-dots"), timers = [], done = false;
+    function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function finish() {
+      if (done) return; done = true;
+      timers.forEach(clearTimeout);
+      root.classList.add("boot-out");
+      setTimeout(function () { root.classList.remove("boot", "boot-in", "boot-out"); scr.remove(); }, 700);
+    }
+    root.classList.add("boot-in");
+    var N = 8;
+    for (var k = 1; k <= N; k++) (function (k) { at(800 + k * 95, function () { scr.classList.add("is-typing"); dots.textContent = new Array(k + 1).join("●"); }); })(k);
+    at(800 + N * 95 + 250, function () { scr.classList.add("is-unlocking"); });
+    at(800 + N * 95 + 950, finish);
+    scr.addEventListener("click", finish);
+    addEventListener("keydown", finish, { once: true });
+  })();
+
   /* ---------- Intro: the role word after "Product" cycles every few seconds ---------- */
   (function () {
     var box = document.querySelector(".role-rot");
