@@ -229,3 +229,68 @@ body.has-pres .pres { margin-top: 24px; }
 @media (prefers-reduced-motion: reduce) { .pres-words span.hot.red { color: #ff3b30; text-shadow: 0 0 18px rgba(255, 59, 48, .6); } }
 .pres-cine__place { transform-origin: 50% 0; }
 @media (prefers-reduced-motion: reduce) { .pres-cine__place { transform: none; } }
+
+/* warning: a phrase that blinks yellow with a glow, like a caution light */
+.pres-warn { color: #ffd60a; animation: pres-warn 1.2s ease-in-out infinite; }
+@keyframes pres-warn {
+  0%, 40% { color: #ffd60a; text-shadow: 0 0 18px rgba(255, 214, 10, .85), 0 0 56px rgba(255, 214, 10, .45); }
+  55%, 85% { color: #5a4a08; text-shadow: none; }
+  100% { color: #ffd60a; text-shadow: 0 0 18px rgba(255, 214, 10, .85), 0 0 56px rgba(255, 214, 10, .45); }
+}
+@media (prefers-reduced-motion: reduce) { .pres-warn { animation: none; text-shadow: 0 0 18px rgba(255, 214, 10, .6); } }
+
+/* The iteration loop: directions pile up as you scroll, blur into noise, then "So I stopped making them." */
+.pres-loop { position: relative; height: 380vh; }
+.pres-loop__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 15vh 0 9vh; box-sizing: border-box; }
+.pres-loop__head { width: 100%; will-change: opacity; }
+.pres-loop__head .pres-h2 { max-width: 18ch; margin: 0 auto; }
+.pres-loop__pile { position: relative; flex: 1; width: 100%; min-height: 0; margin: 3vh 0 5vh; will-change: transform, opacity, filter; }
+.pres-loop__card { position: absolute; left: 50%; top: 50%; width: min(250px, 40vw, 23vh); margin: 0; translate: -50% -50%; opacity: 0; will-change: transform, opacity; }
+.pres .pres-loop__card img { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 18px; background: #111; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 30px 80px -20px rgba(0, 0, 0, .9); }
+.pres-loop__card figcaption { margin-top: 12px; font-size: 13px; color: var(--dim); }
+.pres-loop__more { max-width: 36ch; margin: 0 auto; padding: 0 24px; font-size: clamp(17px, 1.8vw, 21px); font-weight: 500; line-height: 1.45; color: var(--dim); opacity: 0; text-wrap: balance; }
+.pres-loop__more b { color: var(--ink); font-weight: 600; }
+.pres-loop__stop { position: absolute; left: 50%; top: 50%; width: min(92vw, 1000px); margin: 0; transform: translate(-50%, -50%); opacity: 0; text-wrap: balance; }
+@media (max-width: 720px) {
+  .pres-loop__card { width: min(46vw, 28vh); }
+  .pres-loop__card figcaption { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pres-loop { height: auto; }
+  .pres-loop__stage { position: relative; height: auto; padding: 18vh 0 6vh; }
+  .pres-loop__pile { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 0 24px; }
+  .pres-loop__card { position: relative; left: auto; top: auto; translate: none; opacity: 1; }
+  .pres-loop__more { opacity: 1; margin-bottom: 8vh; }
+  .pres-loop__stop { position: relative; left: auto; top: auto; transform: none; opacity: 1; margin: 0 auto; }
+}
+.pres-beat--loop-after { min-height: auto; padding: 0 0 18vh; }
+.pres-beat--loop-after .pres-sub { margin-top: 0; }
+
+/* "simple." — the full stop becomes a red live dot at the top of the letters, blinking like a recording light */
+.pres-live { display: inline-block; --lift: -0.62em; transition: transform .7s cubic-bezier(.5, 0, .2, 1), color .5s ease .2s, text-shadow .5s ease .2s; }
+.pres-live.is-live { transform: translateY(var(--lift)); color: #ff3b30; text-shadow: 0 0 14px rgba(255, 59, 48, .9), 0 0 40px rgba(255, 59, 48, .5); animation: pres-live 1.4s ease-in-out .8s infinite; }
+@keyframes pres-live {
+  0%, 50% { color: #ff3b30; text-shadow: 0 0 14px rgba(255, 59, 48, .9), 0 0 40px rgba(255, 59, 48, .5); }
+  65%, 90% { color: #4a1210; text-shadow: none; }
+  100% { color: #ff3b30; text-shadow: 0 0 14px rgba(255, 59, 48, .9), 0 0 40px rgba(255, 59, 48, .5); }
+}
+@media (prefers-reduced-motion: reduce) { .pres-live, .pres-live.is-live { transition: none; animation: none; } }
+
+/* "confusing": scrambled letters are dimmer; each one lights up as it settles */
+.pres-scramble { white-space: nowrap; }
+.pres-scramble__l { display: inline-block; text-align: center; opacity: .5; text-shadow: none; transition: opacity .25s ease; }
+.pres-scramble__l.is-set { opacity: 1; text-shadow: inherit; }
+@media (prefers-reduced-motion: reduce) { .pres-scramble__l { opacity: 1; } }
+
+/* Heat, Cool, Auto, Off: each word fades from white into its own gradient as you scroll */
+.pres-tint { --k: 0; --tint: linear-gradient(#fff, #fff); color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(rgba(255, 255, 255, calc(1 - var(--k))), rgba(255, 255, 255, calc(1 - var(--k)))), var(--tint); }
+.pres-tint--heat { --tint: linear-gradient(100deg, #ffd60a 0%, #ff8a00 45%, #ff3b30 100%); }
+.pres-tint--cool { --tint: linear-gradient(100deg, #e6f8ff 0%, #7fd6ff 45%, #3a8dff 100%); }
+.pres-tint--auto { --tint: linear-gradient(100deg, #c6f7a8 0%, #34c759 50%, #0f9d58 100%); }
+.pres-tint--off  { --tint: linear-gradient(100deg, #6e6e73 0%, #48484d 100%); }
+
+/* "stopped coming back": fades from glowing white to dark grey */
+.pres-fade { transition: color 1.4s ease, text-shadow 1.4s ease; }
+.pres-fade.is-faded { color: #48484d; text-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .pres-fade { transition: none; } }

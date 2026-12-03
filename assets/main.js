@@ -132,7 +132,7 @@
   }
   if (modeBtns.length) {
     modeBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-read-mode")); }); });
-    setMode(store("yz-read-mode") === "summary" ? "summary" : "full");
+    setMode("summary");   // every case study opens on the summary; "Full story" is one click away
   }
 
   /* ---------- Scroll spy (nav + toc) ---------- */
