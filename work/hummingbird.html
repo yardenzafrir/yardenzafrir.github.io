@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hummingbird — Yarden Zafrir</title>
+  <meta name="description" content="How a four-person design team modernized Paradox's 30-year-old BabyWare platform into Hummingbird without breaking the workflows people relied on every day.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23111'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("yz-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/styles.css?v=20261205k">
+  <link rel="stylesheet" href="../assets/home.css?v=20261205k">
+  <link rel="stylesheet" href="../assets/projects.css?v=20261205k">
+  <link rel="stylesheet" href="../assets/case.css?v=20261205k">
+  <link rel="stylesheet" href="../assets/pres.css?v=20261205k">
+</head>
+<body class="home case-page" data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+
+  <nav class="topnav" aria-label="Main">
+    <a class="topnav-link" href="../index.html">Home</a>
+    <a class="topnav-link" href="../about.html">About</a>
+    <a class="topnav-link" href="../writing.html">Writing</a>
+    <a class="topnav-link is-active" href="../projects.html" aria-current="page">Projects</a>
+    <a class="topnav-link" href="../archive.html">Archive</a>
+    <a class="topnav-link" href="../about.html" data-email-link>Contact<span class="dot" aria-hidden="true"></span></a>
+  </nav>
+
+  <main class="cs2" id="main">
+    <article>
+      <a class="cs2-back" href="../projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Projects</a>
+
+      <header class="cs2-head">
+        <span class="cs2-icon cs2-icon--logo cs2-icon--lg" style="--cs-lb:#ffffff" aria-hidden="true"><img src="../assets/projects/icons/hummingbird.png?v=2" alt=""></span>
+        <div class="cs2-head-text">
+          <h1>Hummingbird</h1>
+          <p class="cs2-sub">Modernizing a platform nobody wanted to touch</p>
+          <p class="cs2-meta">Paradox Security Systems · PC platform · 2026</p>
+          <div class="cs2-actions">
+            <button class="cs2-btn" type="button" data-read-mode="full" data-jump="#story">Read the story</button>
+            <button class="cs2-btn cs2-btn--soft" type="button" data-read-mode="summary" data-jump="#story">Quick summary</button>
+          </div>
+        </div>
+      </header>
+
+      <dl class="cs2-facts">
+          <div><dt>Company</dt><dd class="cs2-fact-value">Paradox</dd><dd class="cs2-fact-note">Security Systems</dd></div>
+          <div><dt>Platform</dt><dd class="cs2-fact-value">PC</dd><dd class="cs2-fact-note">desktop software</dd></div>
+          <div><dt>Legacy</dt><dd class="cs2-fact-value">1989</dd><dd class="cs2-fact-note">almost untouched for 30+ years</dd></div>
+          <div><dt>Design team</dt><dd class="cs2-fact-value">4</dd><dd class="cs2-fact-note">product designers</dd></div>
+          <div><dt>Dev team</dt><dd class="cs2-fact-value">3</dd><dd class="cs2-fact-note">countries: Israel, Romania, Canada</dd></div>
+          <div><dt>Year</dt><dd class="cs2-fact-value">2026</dd><dd class="cs2-fact-note">Security, Smart Home, IoT</dd></div>
+      </dl>
+
+      <section class="cs2-section" aria-labelledby="cs2-preview">
+        <h2 id="cs2-preview">Preview</h2>
+        <div class="cs2-preview">
+          <figure class="cs2-shot cs2-shot--img">
+            <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/hero.jpg">
+              <img src="../assets/work/hummingbird/hero.jpg" alt="Hummingbird, the new PC platform: a dark, dense table of zones and statuses in the Nest UI style" width="2000" height="1333" decoding="async" fetchpriority="high">
+              <span class="visually-hidden">View larger</span>
+            </button>
+          </figure>
+          <div class="cs2-swatch" style="--cs-bg:#0b6d57;--cs-sink:#ffffff"><span class="cs2-eyebrow">The problem</span><p>Decades of patches made the platform hard to maintain, scale and change.</p></div>
+          <div class="cs2-swatch cs2-swatch--plain"><span class="cs2-eyebrow">The outcome</span><p>Nest UI, a design system tested against real device configurations before a wider rollout.</p></div>
+        </div>
+      </section>
+
+      <div class="cs2-section-head cs2-story-head" id="story">
+        <h2 id="cs2-story-h">The story</h2>
+        <div class="segmented" role="group" aria-label="Reading mode">
+          <button type="button" data-read-mode="summary" aria-pressed="false">Summary</button>
+          <button type="button" data-read-mode="full" aria-pressed="true">Full story</button>
+        </div>
+      </div>
+
+      <div class="cs2-cols">
+        <section class="cs2-section cs2-story" aria-labelledby="cs2-story-h">
+          <p class="cs2-lede">BabyWare, Paradox’s PC software, had stayed almost untouched since 1989. The job wasn’t to make it look new. It was to make it possible to evolve again, without breaking the workflows people relied on every day.</p>
+          <ul class="cs-highlights" aria-label="Project highlights">
+            <li><span>Design process</span>Modernized a 30+ year legacy enterprise security platform</li>
+            <li><span>UX research</span>Documented legacy product behavior to build a foundation for modernization</li>
+            <li><span>Stakeholder management</span>Built stakeholder alignment throughout the redesign</li>
+            <li><span>Agile</span>Applied Agile principles inside a traditional waterfall process</li>
+            <li><span>Design system</span>Created Nest UI, a scalable system of reusable components</li>
+            <li><span>AI</span>Integrated AI into both the workflow and the product</li>
+          </ul>
+          <ol class="cs2-chapters" aria-label="Chapters">
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#users">Users and constraints</a></li>
+            <li><a href="#discovery">Discovery</a></li>
+            <li><a href="#principles">Principles</a></li>
+            <li><a href="#decisions">Decisions and trade-offs</a></li>
+            <li><a href="#solution">The solution</a></li>
+            <li><a href="#collaboration">Collaboration</a></li>
+            <li><a href="#product">The product work</a></li>
+            <li><a href="#learned">What I learned</a></li>
+          </ol>
+          <div class="cs-body">
+
+          <section class="cs-section" id="problem" aria-labelledby="h-problem">
+            <h2 id="h-problem"><span class="n">01</span>The problem</h2>
+            <p class="key-point">The problem wasn’t a feature or a screen. It was years of avoided decisions inside the company.</p>
+            <p class="detail">BabyWare was already a capable platform. For over 30 years it stayed almost untouched, not because it worked perfectly, but because users knew it so well that even small changes led to confusion, resistance and negative feedback. Internally, it became a “do not touch” zone.</p>
+            <p class="detail">So instead of evolving the product, teams layered patches on top of it. Over time that broke down: similar components behaved differently, flows didn’t line up, and even small updates took significant engineering effort.</p>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/babyware.jpg">
+                <img src="../assets/work/hummingbird/babyware.jpg" alt="The original BabyWare window: a grey Windows-style interface with a long list of zones, small icons and a blue event log along the bottom" width="1920" height="1035" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>The original PC software, in use since 1989: BabyWare.</figcaption>
+            </figure>
+            <p>The real challenge wasn’t redesigning for users. It was <strong>confronting a legacy system the organization had avoided for decades</strong>, and rebuilding it in a way that allows both stability and growth.</p>
+          </section>
+
+          <section class="cs-section" id="users" aria-labelledby="h-users">
+            <h2 id="h-users"><span class="n">02</span>Users and constraints</h2>
+            <p class="key-point">This couldn’t be a startup-style redesign with a dramatic “before and after.”</p>
+            <p class="detail">BabyWare is a live, operational system. The people who use it, such as installers, technicians and administrators, spend hours a day inside it. Most of them didn’t care whether the interface looked newer if it slowed them down or made them relearn workflows they had already mastered.</p>
+            <ul class="bullets bullets--cards">
+              <li><strong>Don’t slow people down.</strong> A newer look that breaks a mastered workflow is a regression, not an improvement.</li>
+              <li><strong>Habit over discovery.</strong> Users operate from muscle memory, so even small structural changes create friction fast.</li>
+              <li><strong>Nothing documented.</strong> No structured documentation, no design files, no consistent patterns to start from.</li>
+              <li><strong>Organizational hesitation.</strong> The product had long been treated as too risky to change.</li>
+            </ul>
+            <p class="detail">That changed the whole approach: gradual improvement instead of a big reveal. A large part of the work was deciding which areas actually needed change and which only needed refinement.</p>
+            <h3>Scoping it into phases</h3>
+            <p>That decision turned into a plan. The first mapping of the new BabyWare became a <strong>development-ready design scope</strong>, split by product area and estimated in design days for two designers:</p>
+            <ul class="bullets bullets--cards">
+              <li><strong>Six areas.</strong> Identifier and entry flow, site list, entering a site, programming devices, firmware, and software installation.</li>
+              <li><strong>Two phases.</strong> Phase 1 covered January to March 2026; phase 2, March to mid-April 2026.</li>
+              <li><strong>A total per area.</strong> Every area carried its own estimate, so scope could be discussed in days rather than in screens.</li>
+            </ul>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/plan.jpg">
+                <img src="../assets/work/hummingbird/plan-zoom.jpg" alt="Close-up of the PC Software Plan board: Design scope, development ready, days estimation per 2 designers, with phase 1 from January to March 2026 and day totals under each area" width="1800" height="1103" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>The first mapping of the new BabyWare: a design scope, ready for development, in two phases. Open it to see the whole board.</figcaption>
+            </figure>
+          </section>
+
+          <section class="cs-section" id="discovery" aria-labelledby="h-discovery">
+            <h2 id="h-discovery"><span class="n">03</span>Discovery</h2>
+            <p class="key-point">Before designing anything, we reverse-engineered what actually existed.</p>
+            <p class="detail">We captured every screen and feature across the platform, documenting the system from scratch. Then we mapped flows, interactions and dependencies across use cases. That surfaced implicit logic, edge cases and inconsistencies that had never been formally defined but were deeply embedded in how the product behaved.</p>
+            <div class="cs-fig-pair detail">
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/mapping.jpg">
+                <img src="../assets/work/hummingbird/mapping.jpg" alt="Rows of BabyWare screenshots laid out on a canvas and connected by lines" width="2000" height="1005" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Part of the BabyWare mapping.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/flow.jpg">
+                <img src="../assets/work/hummingbird/flow.jpg" alt="A users flow-chart with decision diamonds and branching steps" width="2000" height="2273" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>A high-level diagram of the end-to-end user flow through the system.</figcaption>
+            </figure>
+            </div>
+
+            <h3>Learning from systems built to last</h3>
+            <p class="detail">We also studied older enterprise and operational products from other industries: trading terminals, healthcare software, monitoring dashboards, logistics systems and administrative tools. The point wasn’t to copy them. It was to understand why products survive for years in high-pressure environments, where the priorities are speed, density, efficiency, familiarity and operational confidence rather than whitespace and minimalism.</p>
+            <p>That changed how I read the existing platform. Instead of treating every dense area as “bad UX,” the research helped <strong>separate complexity that was valuable from complexity that only came from years of patches</strong>, and avoid oversimplifying a product that was never meant to behave like a consumer app.</p>
+            <figure class="cs-fig detail">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/roadtrip.jpg">
+                <img src="../assets/work/hummingbird/roadtrip.jpg" alt="A collage of dense legacy interfaces: trading terminals, data dashboards and administrative tools" width="2000" height="1314" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>A road trip into an era when design was functional over aesthetic.</figcaption>
+            </figure>
+
+            <h3>What we found</h3>
+            <ul class="bullets bullets--cards">
+              <li><strong>Familiarity is a constraint.</strong> Years of consistent use built strong habits, so even small changes felt disruptive and risky.</li>
+              <li><strong>No unified structure.</strong> Features, settings and permissions had been added without shared logic. The system worked, but was hard to understand, navigate and scale.</li>
+              <li><strong>Access was unclear.</strong> Users struggled to understand who could do what across roles and configurations, which led to hesitation, errors and less confidence.</li>
+              <li><strong>Navigation felt fragmented.</strong> Moving between monitoring, history and configuration didn’t feel like one continuous experience.</li>
+            </ul>
+          </section>
+
+          <section class="cs-section" id="principles" aria-labelledby="h-principles">
+            <h2 id="h-principles"><span class="n">04</span>Principles</h2>
+            <p class="key-point">The findings turned into three principles: reorganize, don’t reinvent.</p>
+            <ol class="cs-principles">
+              <li><strong>System Structure</strong><span>Organize features, settings and flows into a clear, consistent hierarchy.</span><em>Makes the system easier to understand and scale.</em></li>
+              <li><strong>Same Foundation</strong><span>Preserve existing behaviors and familiar workflows while modernizing the UI.</span><em>Lets long-time users transition smoothly.</em></li>
+              <li><strong>Flow Continuity</strong><span>Create smoother transitions between monitoring, history and configuration.</span></li>
+            </ol>
+          </section>
+
+          <section class="cs-section" id="decisions" aria-labelledby="h-decisions">
+            <h2 id="h-decisions"><span class="n">05</span>Decisions and trade-offs</h2>
+            <p class="key-point">Three decisions shaped the project. Each traded some ambition for trust.</p>
+
+            <div class="decision">
+              <p class="decision__title">How far can we modernize before it stops feeling familiar?</p>
+              <div class="decision__grid">
+                <div class="decision__opt"><b>Not chosen</b>Jump straight into a completely new direction.</div>
+                <div class="decision__opt decision__opt--chosen"><b>Chosen</b>Explore several levels of modernization, from cleanup and readability to modern hierarchy, spacing and navigation.</div>
+              </div>
+              <p class="decision__why"><strong>Why:</strong> Users weren’t discovering the interface; they were operating it. The goal was to find the balance between familiarity, clarity and modernization, not the final UI.</p>
+            </div>
+            <div class="cs-levels detail">
+            <figure class="cs-fig cs-fig--tall">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/levels.jpg">
+                <img src="../assets/work/hummingbird/levels.jpg" alt="The same BabyWare screen shown four times, from the original down through three design phases with progressively more modern styling" width="1579" height="4096" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View the full image</span>
+                <span class="visually-hidden">View the full image</span>
+              </button>
+              <figcaption>From the original BabyWare to three levels of change, used to understand the goals.</figcaption>
+            </figure>
+              <ol class="cs-levels-list" aria-label="The levels explored">
+                <li><b>Original</b>BabyWare as it is</li>
+                <li><b>Phase 01</b>Nearly identical, subtle modernizing</li>
+                <li><b>Phase 02</b>Slight shading, close to the original</li>
+                <li><b>Phase 03</b>A Windows 7 reference, as a trade-off</li>
+              </ol>
+            </div>
+
+            <h3 class="detail">Iteration rounds with stakeholders</h3>
+            <p class="detail">We explored several directions across key areas like control, permissions and system visibility, not as final solutions but to open up the problem space. Sharing them with stakeholders showed what resonated, where expectations differed and how each option matched real user needs. It also exposed gaps between the system’s logic and how people actually behaved. Based on that feedback, we narrowed to a smaller set of directions.</p>
+            <div class="cs-gallery detail">
+            <figure class="cs-fig cs-fig--tall">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/iter-actions.jpg">
+                <img src="../assets/work/hummingbird/iter-actions.jpg" alt="A grid of screen variations showing different actions" width="1600" height="2109" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View the full image</span>
+                <span class="visually-hidden">View the full image</span>
+              </button>
+              <figcaption>Introducing random actions to show versatility.</figcaption>
+            </figure>
+            <figure class="cs-fig cs-fig--tall">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/iter-zx10m.jpg">
+                <img src="../assets/work/hummingbird/iter-zx10m.jpg" alt="Three versions of a device configuration screen" width="1600" height="2732" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View the full image</span>
+                <span class="visually-hidden">View the full image</span>
+              </button>
+              <figcaption>ZX10M device configuration.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/iter-green.jpg">
+                <img src="../assets/work/hummingbird/iter-green.jpg" alt="Screen variations with a green colour direction" width="2000" height="1928" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Now in green.</figcaption>
+            </figure>
+            </div>
+
+            <div class="decision">
+              <p class="decision__title">How do we get out of an endless iteration loop?</p>
+              <div class="decision__grid">
+                <div class="decision__opt"><b>What was happening</b>Stakeholders kept asking for more directions instead of committing to one. More variations created more ambiguity.</div>
+                <div class="decision__opt decision__opt--chosen"><b>Chosen</b>Stop producing options. Define the design-system foundation: clear principles, patterns and visual rules, and judge every decision against them.</div>
+              </div>
+              <p class="decision__why"><strong>Why:</strong> Debating options is subjective. Evaluating against a shared system made alignment faster and more objective.</p>
+            </div>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/middle.jpg">
+                <img src="../assets/work/hummingbird/middle.jpg" alt="A dark-themed Hummingbird screen with a zone table and a blue event log" width="1920" height="1066" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>The middle version: the one everyone agreed to move forward from.</figcaption>
+            </figure>
+
+            <div class="decision">
+              <p class="decision__title">How do we signal progress when the core UX stays familiar?</p>
+              <div class="decision__grid">
+                <div class="decision__opt"><b>Risk</b>Improvements go unnoticed, because the behaviors people know are intentionally preserved.</div>
+                <div class="decision__opt decision__opt--chosen"><b>Chosen</b>Introduce the new version as “Hummingbird,” the mascot already used across Paradox products.</div>
+              </div>
+              <p class="decision__why"><strong>Why:</strong> It created a sense of freshness while staying rooted in a brand users knew, framing the work as an evolution rather than a replacement, without asking anyone to relearn the product.</p>
+            </div>
+            <figure class="cs-fig cs-fig--small">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/mascot.jpg">
+                <img src="../assets/work/hummingbird/mascot.jpg" alt="The Paradox logo with a small colourful hummingbird beside it" width="960" height="540" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Hummingbird, the Paradox mascot.</figcaption>
+            </figure>
+          </section>
+
+          <section class="cs-section" id="solution" aria-labelledby="h-solution">
+            <h2 id="h-solution"><span class="n">06</span>The solution</h2>
+            <p class="key-point">Instead of more isolated screens, the direction became a system: Nest UI.</p>
+            <p>I focused on defining the foundations, patterns and components of <strong>Nest UI</strong>, the design system behind Hummingbird: layout structure, visual language, interaction behaviors, and rules for permissions and system states. The name follows the idea of a hummingbird building its home, a foundation the product can grow on.</p>
+            <p class="detail">Each decision was anchored in the system, so new designs wouldn’t drift or bring fragmentation back, while still respecting the product logic users already knew.</p>
+            <figure class="cs-fig cs-fig--tall detail">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/table.jpg">
+                <img src="../assets/work/hummingbird/table.jpg" alt="A long specification sheet for a table cell component, with many states and variations" width="1291" height="4096" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View the full image</span>
+                <span class="visually-hidden">View the full image</span>
+              </button>
+              <figcaption>A foundational table component from the early days of Nest UI.</figcaption>
+            </figure>
+
+            <h3>Going for development early</h3>
+            <p>We moved quickly into development with an agile approach, to validate decisions through real use rather than long design cycles. That meant <strong>applying Agile principles inside a traditional waterfall process</strong>: short loops of building, testing and adjusting, within an organization used to long, sequential releases.</p>
+            <ul class="bullets bullets--cards">
+              <li><strong>Lean first build.</strong> A build-ready version of Hummingbird with only the core flows, so the system could be tested in real scenarios as early as possible.</li>
+              <li><strong>Feedback from real behavior.</strong> Getting into development early meant feedback from stakeholders and users, and adjustments based on real behavior instead of assumptions.</li>
+              <li><strong>Gradual rollout.</strong> Changes rolled out in steps, so long-time users could adapt while keeping what they knew.</li>
+            </ul>
+            <figure class="cs-fig cs-fig--tall detail">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/dev.jpg">
+                <img src="../assets/work/hummingbird/dev.jpg" alt="A grid of configuration screens in a dark interface with blue tables" width="1600" height="2475" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View the full image</span>
+                <span class="visually-hidden">View the full image</span>
+              </button>
+              <figcaption>The first developer version, with basic actions for testing.</figcaption>
+            </figure>
+
+            <h3>Validating on real device configurations</h3>
+            <p>Once the foundations were set, the next step wasn’t growing the design system. It was proving it could carry the real product. With developers, we rebuilt a number of real device configurations in Nest UI as proofs of concept. Each screen held dozens of possible states, options, permissions and hardware-dependent behaviors, and every one was mapped to reusable components, which exposed missing patterns, edge cases and room for refinement.</p>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/poc.jpg">
+                <img src="../assets/work/hummingbird/poc.jpg" alt="A large board of dark configuration screens for a PGM8M device, grouped by state" width="2000" height="2158" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>A proof-of-concept phase testing Nest UI against real PGM8M device configurations, states and edge cases.</figcaption>
+            </figure>
+            <div class="cs-fig-pair cs-fig-pair--wide detail">
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/poc-configured.jpg">
+                <img src="../assets/work/hummingbird/poc-configured.jpg" alt="A configured PGM8M screen in Nest UI: an outputs table, device details, installation and battery panels, and the event history" width="1600" height="910" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Close-up: the configured state.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/poc-verify.jpg">
+                <img src="../assets/work/hummingbird/poc-verify.jpg" alt="The same PGM8M screen with the Verify Status options open over the outputs table" width="1600" height="910" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Close-up: Verify Status, one of more than a dozen states mapped on the board.</figcaption>
+            </figure>
+            </div>
+            <p class="detail">By the time development began, we weren’t handing off individual screens. We were providing a validated framework, already tested across real device configurations, which made implementation more predictable.</p>
+
+            <h3>AI in the process</h3>
+            <p class="detail">Enterprise platforms are full of repetition: tables, states, edge cases, permissions and variations. We brought Claude Code into the workflow and trained it on our system structure and reusable components. Table generation was the clearest win: instead of rebuilding complex tables by hand, large parts could be generated from existing cells and system logic.</p>
+            <p>The point wasn’t replacing design work. It was <strong>cutting repetitive production work</strong> to leave more time for hierarchy, flows, edge cases and usability decisions, and it tightened the link between the design system and implementation.</p>
+            <figure class="cs-fig cs-fig--tall detail">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/claude-tables.jpg">
+                <img src="../assets/work/hummingbird/claude-tables.jpg" alt="Dark Hummingbird screens with hardware and device tables" width="1600" height="2160" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View the full image</span>
+                <span class="visually-hidden">View the full image</span>
+              </button>
+              <figcaption>Taking baby steps with modernizing Hummingbird: Claude Code helping with the tables.</figcaption>
+            </figure>
+
+            <h3>AI in the product (an exploration)</h3>
+            <p class="detail">Security platforms are built on hundreds of connected rules, permissions, devices, automations, timers and hardware dependencies. Even experienced installers regularly stopped to search documentation, check technical guides or contact support just to understand why something behaved a certain way.</p>
+            <p>That raised a simple question: <strong>what if users didn’t have to leave the product to find answers?</strong> It led us to explore a contextual assistant built into the product, not a chatbot on the side. An installer could ask why an output wasn’t triggering, a technician how a configuration affects a device, an administrator what a permission requires.</p>
+            <figure class="cs-fig cs-fig--tall detail">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/ai.jpg">
+                <img src="../assets/work/hummingbird/ai.jpg" alt="A sequence of Hummingbird screens with an assistant panel answering questions in context" width="1600" height="3686" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View the full image</span>
+                <span class="visually-hidden">View the full image</span>
+              </button>
+              <figcaption>Demonstrating how AI could become part of the everyday workflow for every type of user.</figcaption>
+            </figure>
+            <p>The product question behind it: <strong>the value wasn’t in the answers themselves, it was that users no longer had to break their flow to get them.</strong> Tasks that used to mean jumping between the platform, manuals, support articles and support teams could happen in one place.</p>
+            <div class="cs-fig-stack">
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/ai-ask.jpg">
+                <img src="../assets/work/hummingbird/ai-ask.jpg" alt="A PGM8M device screen with the assistant panel open beside it, greeting the user and suggesting tasks such as installing a new device, creating a new scenario, understanding permissions and explaining why a device is offline" width="1600" height="932" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>The assistant opens next to the device, with starting points for installers, technicians and administrators.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/ai-answer.jpg">
+                <img src="../assets/work/hummingbird/ai-answer.jpg" alt="The assistant answering why the Door Lock output waits 15 seconds before activating: it points to the Verify Status timer on output 3 and lists the steps to change or remove the delay" width="1600" height="932" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Asked why the Door Lock output waits 15 seconds, it points to the exact setting and how to change it.</figcaption>
+            </figure>
+            </div>
+          </section>
+
+          <section class="cs-section" id="collaboration" aria-labelledby="h-collab">
+            <h2 id="h-collab"><span class="n">07</span>Collaboration</h2>
+            <p class="key-point">The design system became a shared language with stakeholders and developers.</p>
+            <ul class="bullets bullets--cards">
+              <li><strong>Stakeholders.</strong> Iteration rounds were reviewed with stakeholders to surface priorities early. When the rounds stalled, a shared set of principles replaced debate over options.</li>
+              <li><strong>Developers.</strong> Proofs of concept were built together on real device configurations, so gaps showed up before a wider rollout, not after.</li>
+              <li><strong>Across three countries.</strong> Four product designers led by the design manager, working with developers, engineers and QA in Israel, Romania and Canada.</li>
+            </ul>
+            <dl class="cs-team detail">
+              <div><dt>Product design</dt><dd>Aviram Lagrisi (manager), Shani Gabay, Gleb Lubovsky, Yarden Zafrir</dd></div>
+              <div><dt>Development</dt><dd>Moran Yona, Ofir Mashash, Qusai Assad, Suhayb Assad, Bogdan Perianu, Andrei Florin Moneanu, Albani Feijao, Gilles Labelle, Neethu Sunny</dd></div>
+              <div><dt>Engineers, QA &amp; office</dt><dd>Hadi Mrih, Erez Dayan, Alex Chaplik, Celin Hazan, Alexandru Gheorghe Tacke</dd></div>
+            </dl>
+            <figure class="cs-fig detail">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/hummingbird/end.jpg">
+                <img src="../assets/work/hummingbird/end.jpg" alt="Part of the team standing together in an office lobby" width="2048" height="1536" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>A pleasure to work with.</figcaption>
+            </figure>
+          </section>
+
+          <section class="cs-section" id="product" aria-labelledby="h-product">
+            <h2 id="h-product"><span class="n">08</span>The product work</h2>
+            <p class="key-point">My title was product designer, but a lot of this project was product work: framing the problem, scoping it, getting people to decide and lowering the risk of change.</p>
+            <ol class="cs-pm">
+              <li><strong>Framing the real problem</strong><span>Named the problem as years of avoided decisions inside the company, not a feature or a screen, which changed what “done” meant.</span></li>
+              <li><strong>Discovery with no documentation</strong><span>Captured every screen, mapped flows and dependencies, and separated complexity worth keeping from complexity left by patches.</span></li>
+              <li><strong>Scoping and phasing</strong><span>Turned the map into a development-ready scope: six areas, two phases, design days estimated per area.</span></li>
+              <li><strong>Deciding what to change</strong><span>Explored levels of modernization to find where familiarity, clarity and change balanced, and kept the rest as refinement.</span></li>
+              <li><strong>Breaking a decision loop</strong><span>When stakeholders kept asking for more options, replaced the debate with shared principles that every decision was judged against.</span></li>
+              <li><strong>Managing adoption risk</strong><span>Rolled changes out gradually and named the new version Hummingbird, so it read as an evolution users didn’t have to relearn.</span></li>
+              <li><strong>Agile in a waterfall company</strong><span>Shipped a lean build with the core flows first, and adjusted from stakeholder and user feedback instead of assumptions.</span></li>
+              <li><strong>Validating before scaling</strong><span>Tested the system on real device configurations with developers before a wider rollout, so gaps showed up early.</span></li>
+              <li><strong>Spotting the AI opportunity</strong><span>Saw users leaving the product to search manuals and call support, and framed it as one question: what if they didn’t have to?</span></li>
+            </ol>
+          </section>
+
+          <section class="cs-section" id="learned" aria-labelledby="h-learned">
+            <h2 id="h-learned"><span class="n">09</span>What I learned</h2>
+            <p class="pull">Redesigning a legacy system isn’t about replacing it. It’s about understanding it well enough to evolve it without losing trust.</p>
+            <ul class="bullets bullets--cards">
+              <li><strong>Confidence and restraint.</strong> Questioning a product many considered a “holy grail” took confidence; not breaking it took restraint.</li>
+              <li class="detail"><strong>From screens to systems.</strong> Mapping undocumented flows and turning implicit logic into a structured system moved me from screen-level to system-level thinking.</li>
+              <li><strong>From production to decisions.</strong> Bringing AI into the workflow automated repetitive work and shifted my role toward structure, behavior and experience.</li>
+              <li class="detail"><strong>Grounded in reality.</strong> Working closely with stakeholders and developers grounded decisions in real constraints and real usage rather than assumptions.</li>
+            </ul>
+            <p>The lesson I carry into product work: <strong>when a team is stuck choosing between options, the fix is usually a shared way to decide, not another option.</strong></p>
+          </section>
+
+          </div>
+        </section>
+
+        <aside class="cs2-side" aria-label="At a glance">
+          <section class="cs2-section" aria-labelledby="cs2-notes">
+            <div class="cs2-section-head"><h2 id="cs2-notes">Notes from the designer</h2><span>3 notes</span></div>
+            <div class="cs2-note"><div><strong>Constraint</strong><span>Yarden Zafrir</span></div><p>Live users with years of muscle memory. No documentation or design files.</p></div>
+            <div class="cs2-note"><div><strong>Key call</strong><span>Yarden Zafrir</span></div><p>Evolve, don’t replace: keep core workflows and anchor decisions in a shared system.</p></div>
+            <div class="cs2-note"><div><strong>The lesson</strong><span>Yarden Zafrir</span></div><p>Redesigning a legacy system isn’t about replacing it. It’s about understanding it well enough to evolve it without losing trust.</p></div>
+          </section>
+          <section class="cs2-section" aria-labelledby="cs2-info">
+            <h2 id="cs2-info">Information</h2>
+            <dl class="cs2-info">
+            <div><dt>My role</dt><dd>Product Designer, one of four on the design team</dd></div>
+            <div><dt>I focused on</dt><dd>Nest UI foundations, patterns and components</dd></div>
+            <div><dt>Skills</dt><dd>Product design, visual design, design systems, complex systems</dd></div>
+            <div><dt>Product skills</dt><dd>Scoping and phasing, stakeholder alignment, Agile delivery, validation, AI</dd></div>
+            <div><dt>Users</dt><dd>Installers, technicians and administrators</dd></div>
+            <div><dt>Team</dt><dd>Design manager and 3 product designers; developers, engineers and QA in Israel, Romania and Canada</dd></div>
+            <div><dt>Sector</dt><dd>Security, smart home, IoT</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Summary mode: the story as a presentation (start → problem → approach → turning point → outcome) -->
+      <section class="pres" aria-label="Hummingbird, the summary as a presentation">
+
+        <div data-act="Start">
+          <div class="pres-beat">
+            <div class="pres-wrap">
+              <p class="pres-eyebrow rv">Paradox Security Systems · <b>Hummingbird</b></p>
+              <h2 class="pres-h rv" style="--d:.1s">Modernizing a platform <span class="pres-glow">nobody wanted to touch.</span></h2>
+              <p class="pres-sub rv" style="--d:.25s">A 30-year-old PC platform, four designers, three countries, and one rule: <b>don’t break what people rely on.</b></p>
+              <div class="pres-cue rv" style="--d:.5s" aria-hidden="true">Scroll to begin<i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div data-act="The problem">
+          <div class="pres-beat">
+            <div class="pres-wrap">
+              <p class="pres-eyebrow rv">Where it started</p>
+              <p class="pres-mega rv" style="--d:.1s">1989.</p>
+              <p class="pres-sub rv" style="--d:.25s">BabyWare, Paradox’s PC software, stayed almost untouched for over 30 years. <b>Not because it worked perfectly. Because changing it felt too risky.</b></p>
+              <figure class="pres-media">
+                <div class="pres-frame"><img src="../assets/work/hummingbird/babyware.jpg" alt="The original BabyWare window: a grey Windows-style interface with a long list of zones and a blue event log" width="1920" height="1035" loading="lazy" decoding="async"></div>
+                <figcaption>BabyWare, in use since 1989.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="pres-words">
+            <div class="pres-words__inner">
+              <div class="pres-wrap">
+                <p>Installers, technicians and administrators spend hours a day inside it. They don’t discover the interface. <em>They operate it.</em> A newer look that slows them down is <em>a regression, not an improvement.</em></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pres-beat">
+            <div class="pres-wrap">
+              <h2 class="pres-h2 rv">Internally, it became a <span class="pres-glow">“do not touch”</span> zone.</h2>
+              <p class="pres-sub rv" style="--d:.15s">So teams layered patches on top. Similar components behaved differently, flows didn’t line up, and even small updates took significant engineering effort.</p>
+              <p class="pres-sub rv" style="--d:.3s"><b>The problem wasn’t a feature or a screen. It was years of avoided decisions.</b></p>
+            </div>
+          </div>
+        </div>
+
+        <div data-act="Progress">
+          <div class="pres-beat">
+            <div class="pres-wrap">
+              <p class="pres-eyebrow rv">Step one</p>
+              <h2 class="pres-h2 rv" style="--d:.1s">First, understand what’s <span class="pres-glow">really there.</span></h2>
+              <p class="pres-sub rv" style="--d:.2s">No documentation. No design files. So we captured every screen and mapped every flow, interaction and dependency.</p>
+              <figure class="pres-media pres-media--wide">
+                <div class="pres-frame"><img src="../assets/work/hummingbird/mapping.jpg" alt="Rows of BabyWare screenshots laid out on a canvas and connected by lines" width="2000" height="1005" loading="lazy" decoding="async"></div>
+                <figcaption>Part of the BabyWare mapping: the system, documented from scratch.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="pres-beat">
+            <div class="pres-wrap">
+              <h2 class="pres-h rv">Reorganize. <span class="pres-glow">Don’t reinvent.</span></h2>
+              <div class="pres-tiles">
+                <div class="pres-tile rv" style="--d:.05s"><small>01</small><strong>System structure</strong><p>Features, settings and flows in a clear, consistent hierarchy.</p></div>
+                <div class="pres-tile rv" style="--d:.15s"><small>02</small><strong>Same foundation</strong><p>Keep the behaviors and workflows people already know, while modernizing the UI.</p></div>
+                <div class="pres-tile rv" style="--d:.25s"><small>03</small><strong>Flow continuity</strong><p>Smoother moves between monitoring, history and configuration.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pres-beat">
+            <div class="pres-wrap">
+              <p class="pres-eyebrow rv">Then, a plan</p>
+              <h2 class="pres-h2 rv" style="--d:.1s">Six areas. Two phases. Every area estimated in design days.</h2>
+              <p class="pres-sub rv" style="--d:.2s">So scope could be discussed in days, not in screens.</p>
+              <figure class="pres-media pres-media--wide">
+                <div class="pres-frame"><img src="../assets/work/hummingbird/plan-zoom.jpg" alt="The PC Software Plan board: design scope, development ready, days estimation per two designers, split into phases" width="1800" height="1103" loading="lazy" decoding="async"></div>
+                <figcaption>The first mapping of the new BabyWare, ready for development.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div data-act="Solution">
+          <div class="pres-beat pres-turn">
+            <div class="pres-wrap">
+              <h2 class="pres-h2 rv" style="color:var(--dim)">Every round of feedback asked for more options.</h2>
+              <p class="pres-h rv pres-glow" style="--d:.35s">So we stopped making them.</p>
+              <p class="pres-sub rv" style="--d:.55s">Instead, we defined the foundation: principles, patterns and visual rules, and judged every decision against it. <b>Debate turned into evaluation.</b></p>
+              <figure class="pres-media">
+                <div class="pres-frame"><img src="../assets/work/hummingbird/middle.jpg" alt="A dark Hummingbird screen with a zone table and a blue event log" width="1920" height="1066" loading="lazy" decoding="async"></div>
+                <figcaption>The version everyone agreed to move forward from.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="pres-beat">
+            <div class="pres-wrap">
+              <p class="pres-mega rv"><span class="pres-grad">Nest UI.</span></p>
+              <p class="pres-sub rv" style="--d:.15s">The design system behind Hummingbird. Named for a hummingbird building its home: <b>a foundation the product can keep growing on.</b></p>
+            </div>
+          </div>
+
+          <div class="pres-beat">
+            <div class="pres-wrap">
+              <p class="pres-eyebrow rv">Proof before scale</p>
+              <h2 class="pres-h2 rv" style="--d:.1s">Tested on real device configurations, <span class="pres-glow">before a wider rollout.</span></h2>
+              <p class="pres-sub rv" style="--d:.2s">Built with developers as proofs of concept, each screen holding dozens of states, options and permissions. Gaps showed up early, not after.</p>
+              <figure class="pres-media pres-media--wide">
+                <div class="pres-frame"><img src="../assets/work/hummingbird/poc-configured.jpg" alt="A configured PGM8M screen in Nest UI: an outputs table, device details, installation and battery panels, and the event history" width="1600" height="910" loading="lazy" decoding="async"></div>
+                <figcaption>A PGM8M device configuration, rebuilt in Nest UI.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div data-act="Outcome">
+          <div class="pres-beat">
+            <div class="pres-wrap">
+              <h2 class="pres-h2 rv">The project, in numbers.</h2>
+              <div class="pres-nums">
+                <div class="pres-num rv"><b data-count="30" data-suffix="+">30+</b><span>years almost untouched</span></div>
+                <div class="pres-num rv" style="--d:.08s"><b data-count="6">6</b><span>product areas scoped</span></div>
+                <div class="pres-num rv" style="--d:.16s"><b data-count="2">2</b><span>delivery phases</span></div>
+                <div class="pres-num rv"><b data-count="4">4</b><span>product designers</span></div>
+                <div class="pres-num rv" style="--d:.08s"><b data-count="3">3</b><span>countries: Israel, Romania, Canada</span></div>
+                <div class="pres-num rv" style="--d:.16s"><b data-count="1">1</b><span>shared system to decide with</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pres-beat">
+            <div class="pres-wrap">
+              <p class="pres-eyebrow rv">Introducing</p>
+              <h2 class="pres-h rv pres-glow" style="--d:.1s">Hummingbird.</h2>
+              <p class="pres-sub rv" style="--d:.2s">Named after the Paradox mascot, so it reads as <b>an evolution, not a replacement.</b> Nobody had to relearn the product.</p>
+              <figure class="pres-media pres-media--wide">
+                <div class="pres-frame"><img src="../assets/work/hummingbird/hero.jpg" alt="Hummingbird, the new PC platform: a dark, dense table of zones and statuses in the Nest UI style" width="2000" height="1333" loading="lazy" decoding="async"></div>
+                <figcaption>Hummingbird, built on Nest UI.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="pres-beat">
+            <div class="pres-wrap">
+              <p class="pres-eyebrow rv">And an exploration of what’s next</p>
+              <h2 class="pres-h2 rv" style="--d:.1s">What if users didn’t have to <span class="pres-glow">leave the product</span> to find answers?</h2>
+              <p class="pres-sub rv" style="--d:.2s">A contextual assistant inside the product. Ask why an output waits 15 seconds, and it points to the exact setting.</p>
+              <figure class="pres-media">
+                <div class="pres-frame"><img src="../assets/work/hummingbird/ai-answer.jpg" alt="The assistant answering why the Door Lock output waits 15 seconds before activating, pointing to the Verify Status timer" width="1600" height="932" loading="lazy" decoding="async"></div>
+                <figcaption>An exploration of AI in the product.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="pres-beat">
+            <div class="pres-wrap">
+              <p class="pres-eyebrow rv">What I took from it</p>
+              <p class="pres-quote rv" style="--d:.1s">Redesigning a legacy system isn’t about replacing it. It’s about understanding it well enough to <span class="pres-glow">evolve it without losing trust.</span></p>
+              <div class="pres-end rv" style="--d:.3s">
+                <button class="pres-btn" type="button" data-pres-full>Read the full story</button>
+                <a class="pres-btn pres-btn--ghost" href="hd10m.html">Next: HD10M <span aria-hidden="true">›</span></a>
+              </div>
+              <p class="pres-fin rv" style="--d:.4s">End of summary</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs2-section cs2-more" aria-labelledby="cs2-more">
+        <h2 id="cs2-more">More case studies</h2>
+        <div class="pj-stories cs2-more-stories">
+            <a class="pj-story pj-story--band" href="retina.html" style="--pj-bg:#b590bb;--pj-ink:#1c1c1e">
+              <div class="pj-text"><p class="pj-eyebrow">~5 hours → ~8 minutes</p><h3 class="pj-story-title">Getting a foundation funded, then proving it</h3></div>
+              <div class="pj-shot pj-shot--retina"><img src="../assets/projects/retina-shot.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div class="pj-strip">
+                <span class="pj-icon pj-icon--logo" style="--lb:#ffffff" aria-hidden="true"><img src="../assets/projects/icons/retina.png?v=2" alt=""></span>
+                <span class="pj-strip-text"><strong>Retina UI</strong><span>Paradox · Design system</span></span>
+                <span class="pj-get">View</span>
+              </div>
+            </a>
+            <a class="pj-story pj-story--band" href="scenarios.html" style="--pj-bg:#b590bb;--pj-ink:#1c1c1e">
+              <div class="pj-text"><p class="pj-eyebrow">Trigger, condition, action</p><h3 class="pj-story-title">Designing a framework, not a feature</h3></div>
+              <div class="pj-shot pj-shot--scenarios"><img src="../assets/projects/scenarios-shot.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div class="pj-strip">
+                <span class="pj-icon pj-icon--logo" style="--lb:#ffffff" aria-hidden="true"><img src="../assets/projects/icons/scenarios.png?v=2" alt=""></span>
+                <span class="pj-strip-text"><strong>Scenarios</strong><span>Paradox · Mobile feature</span></span>
+                <span class="pj-get">View</span>
+              </div>
+            </a>
+            <a class="pj-story pj-story--band" href="k70m.html" style="--pj-bg:#b590bb;--pj-ink:#1c1c1e">
+              <div class="pj-text"><p class="pj-eyebrow">Wall-mounted touchscreen</p><h3 class="pj-story-title">Designing for seconds, on hardware built to a price</h3></div>
+              <div class="pj-shot pj-shot--k70m"><img src="../assets/projects/k70m-shot.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div class="pj-strip">
+                <span class="pj-icon pj-icon--logo" style="--lb:#ffffff" aria-hidden="true"><img src="../assets/projects/icons/k70m.png?v=2" alt=""></span>
+                <span class="pj-strip-text"><strong>K70M</strong><span>Paradox · Wall keypad</span></span>
+                <span class="pj-get">View</span>
+              </div>
+            </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <dialog class="cs-lightbox" aria-label="Image">
+    <button class="cs-lightbox-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <img alt="">
+    <p class="cs-lightbox-cap"></p>
+  </dialog>
+
+  <footer class="cs2-footer">
+    <span>© <span data-year>2026</span> Yarden Zafrir</span>
+    <span><a href="../about.html" data-email-link>Get in touch</a> · <a href="https://yardenzafrir.net" target="_blank" rel="noopener">Design portfolio<span class="visually-hidden"> (opens in a new tab)</span></a></span>
+  </footer>
+
+  <script src="../assets/config.js?v=20261205k"></script>
+  <script src="../assets/main.js?v=20261205k"></script>
+  <script src="../assets/case.js?v=20261205k"></script>
+  <script src="../assets/pres.js?v=20261205k"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Presentation summary (test on Hummingbird)
+   In Summary mode the story becomes a full-bleed, black, scroll-driven
+   presentation: start → problem → approach → turning point → outcome.
+   ========================================================================== */
+
+.pres { display: none; }
+body.has-pres { overflow-x: clip; }
+body.has-pres.is-summary .pres { display: block; }
+body.has-pres.is-summary .cs2-cols { display: block; }
+body.has-pres.is-summary .cs2-story > :not(.cs2-section-head),
+body.has-pres.is-summary .cs2-side { display: none; }
+
+.pres {
+  --ink: #f5f5f7; --dim: #86868b; --faint: rgba(255, 255, 255, .16);
+  --glow: 0 0 18px rgba(255, 255, 255, .45), 0 0 70px rgba(130, 170, 255, .28);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  position: relative; width: 100vw; margin: 40px 0 0 calc(50% - 50vw);
+  background: #000; color: var(--ink);
+  font-family: var(--font-display, Inter, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+.pres-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+.pres img { display: block; width: 100%; height: auto; }
+
+/* ---------- Beats ---------- */
+.pres-beat { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 18vh 0; box-sizing: border-box; }
+.pres-beat--tight { min-height: auto; padding: 12vh 0; }
+.pres-eyebrow { margin: 0 0 22px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.pres-eyebrow b { color: var(--ink); font-weight: 600; }
+.pres-h { margin: 0; font-size: clamp(40px, 7.4vw, 96px); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+.pres-h2 { margin: 0; font-size: clamp(32px, 5vw, 64px); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.pres-sub { max-width: 34ch; margin: 28px auto 0; font-size: clamp(19px, 2vw, 24px); font-weight: 500; line-height: 1.45; color: var(--dim); text-wrap: pretty; }
+.pres-sub b { color: var(--ink); font-weight: 600; }
+.pres-glow { color: #fff; text-shadow: var(--glow); }
+.pres-mega { margin: 0; font-size: clamp(96px, 22vw, 300px); font-weight: 800; line-height: .9; letter-spacing: -0.06em; color: #fff; text-shadow: var(--glow); font-variant-numeric: tabular-nums; }
+.pres-grad { background: linear-gradient(100deg, #8fd3ff 0%, #4f86ff 45%, #b48cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Scroll cue */
+.pres-cue { margin-top: 64px; display: inline-flex; flex-direction: column; align-items: center; gap: 10px; font-size: 13px; color: var(--dim); }
+.pres-cue i { width: 1px; height: 46px; background: linear-gradient(var(--dim), transparent); animation: presCue 2.2s var(--ease) infinite; transform-origin: top; }
+@keyframes presCue { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------- Media that grows into place as you scroll ---------- */
+.pres-media { --p: 0; width: 100%; margin: 9vh auto 0; transform: scale(calc(.8 + .2 * var(--p))); opacity: calc(.25 + .75 * var(--p)); transform-origin: center top; will-change: transform; }
+.pres-media .pres-frame { border-radius: calc(28px - 12px * var(--p)); overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 120px -30px rgba(80, 130, 255, calc(.45 * var(--p))); background: #111; }
+.pres-media figcaption { margin-top: 18px; font-size: 14px; color: var(--dim); }
+.pres-media--wide { width: min(1400px, calc(100vw - 48px)); margin-left: 50%; translate: -50% 0; }
+
+/* ---------- Words that light up as you scroll (sticky) ---------- */
+.pres-words { position: relative; height: 240vh; }
+.pres-words__inner { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; }
+.pres-words p { max-width: 22ch; margin: 0 auto; font-size: clamp(30px, 4.6vw, 60px); font-weight: 700; line-height: 1.16; letter-spacing: -0.03em; text-align: center; text-wrap: balance; }
+.pres-words span { color: rgba(255, 255, 255, .16); transition: color .35s ease, text-shadow .35s ease; }
+.pres-words span.on { color: #fff; }
+.pres-words span.hot.on { text-shadow: var(--glow); }
+
+/* ---------- Principle tiles ---------- */
+.pres-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; margin-top: 64px; text-align: left; }
+.pres-tile { padding: 30px 28px 32px; border-radius: 26px; background: linear-gradient(160deg, #1b1b1f, #0d0d10); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+.pres-tile small { display: block; font-size: 13px; font-weight: 600; color: #6ea8ff; letter-spacing: .04em; }
+.pres-tile strong { display: block; margin: 14px 0 10px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.pres-tile p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--dim); }
+
+/* ---------- Turning point: two lines ---------- */
+.pres-turn .pres-h2 + .pres-h { margin-top: 18px; }
+
+/* ---------- In numbers ---------- */
+.pres-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 32px; width: 100%; margin-top: 80px; }
+.pres-num b { display: block; font-size: clamp(54px, 7vw, 88px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: #fff; font-variant-numeric: tabular-nums; }
+.pres-num span { display: block; margin-top: 12px; font-size: 17px; color: var(--dim); }
+
+/* ---------- Ending ---------- */
+.pres-quote { max-width: 24ch; margin: 0 auto; font-size: clamp(30px, 4.4vw, 56px); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance; }
+.pres-end { margin-top: 72px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.pres-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border: 0; border-radius: 999px; background: #0071e3; color: #fff; font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .2s, transform .15s; }
+.pres-btn:hover { background: #0077ed; }
+.pres-btn:active { transform: scale(.97); }
+.pres-btn--ghost { background: transparent; color: #2997ff; box-shadow: inset 0 0 0 1px rgba(41, 151, 255, .6); }
+.pres-btn--ghost:hover { background: rgba(41, 151, 255, .12); }
+.pres-btn:focus-visible { outline: 2px solid #2997ff; outline-offset: 3px; }
+.pres-fin { margin-top: 18vh; padding-bottom: 6vh; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #48484d; }
+
+/* ---------- Reveal on enter ---------- */
+.pres .rv { opacity: 0; transform: translateY(44px); filter: blur(10px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease), filter 1.1s var(--ease); transition-delay: var(--d, 0s); }
+.pres .rv.is-in { opacity: 1; transform: none; filter: none; }
+
+/* ---------- Progress: start → outcome ---------- */
+.pres-hud {
+  position: fixed; left: 50%; bottom: 22px; z-index: 60; translate: -50% 0;
+  display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px;
+  background: rgba(30, 30, 34, .72); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 18px 40px -12px rgba(0, 0, 0, .6);
+  opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+.pres-hud.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.pres-hud button { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 0; border-radius: 999px; background: transparent; color: #a1a1a6; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .25s, color .25s; }
+.pres-hud button:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.pres-hud button i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .5; }
+.pres-hud button.is-done i { background: #2997ff; opacity: 1; }
+.pres-hud button[aria-current="step"] { background: #f5f5f7; color: #111; }
+.pres-hud button[aria-current="step"] i { background: #0071e3; opacity: 1; }
+.pres-hud button:focus-visible { outline: 2px solid #2997ff; outline-offset: 2px; }
+.pres-bar { position: fixed; left: 0; top: 0; z-index: 61; height: 2px; width: 100%; transform-origin: left; transform: scaleX(var(--pp, 0)); background: linear-gradient(90deg, #4f86ff, #b48cff); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.pres-bar.is-on { opacity: 1; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  .pres-wrap { padding: 0 20px; }
+  .pres-beat { padding: 14vh 0; }
+  .pres-tiles { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 44px; }
+  .pres-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 20px; margin-top: 56px; }
+  .pres-num b { font-size: clamp(36px, 11vw, 54px); }
+  .pres-media--wide { width: calc(100vw - 32px); }
+  .pres-hud { bottom: 16px; max-width: calc(100vw - 24px); }
+  .pres-hud button { padding: 8px 10px; }
+  .pres-hud button:not([aria-current="step"]) span { display: none; }
+  .pres-hud button:not([aria-current="step"]) { padding: 8px 7px; }
+}
+
+/* ---------- Reduced motion: everything visible, nothing moving ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pres .rv { opacity: 1; transform: none; filter: none; transition: none; }
+  .pres-media { transform: none; opacity: 1; }
+  .pres-media .pres-frame { border-radius: 16px; }
+  .pres-words { height: auto; }
+  .pres-words__inner { position: static; height: auto; padding: 16vh 0; }
+  .pres-words span { color: #fff; transition: none; }
+  .pres-cue i { animation: none; }
+}
+/* Hidden progress bar is out of the tab order too */
+.pres-hud { visibility: hidden; transition: opacity .4s var(--ease), transform .4s var(--ease), visibility 0s linear .4s; }
+.pres-hud.is-on { visibility: visible; transition: opacity .4s var(--ease), transform .4s var(--ease), visibility 0s; }
+/* With the header outside the columns, Summary hides the columns entirely */
+body.has-pres.is-summary .cs2-cols { display: none; }
+body.has-pres .pres { margin-top: 24px; }
+
+/* ---------- Shared additions for the other case studies ---------- */
+.pres-grad { background-image: linear-gradient(100deg, var(--g1, #8fd3ff) 0%, var(--g2, #4f86ff) 45%, var(--g3, #b48cff) 100%); }
+.pres-media--narrow { max-width: 520px; }
+.pres-media--mid { max-width: 760px; }
+.pres-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100%; max-width: 760px; margin: 9vh auto 0; }
+.pres-pair .pres-media { margin: 0; }
+.pres-pair figcaption b { color: var(--ink); font-weight: 600; }
+.pres-tiles--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pres-tiles--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 820px; margin-left: auto; margin-right: auto; }
+.pres-vs { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6vw; margin-top: 8px; }
+.pres-vs .pres-mega { font-size: clamp(80px, 15vw, 210px); }
+.pres-vs .pres-mega--dim { color: #3a3a3f; text-shadow: none; }
+.pres-vs .pres-arrow { font-size: clamp(32px, 4vw, 56px); color: var(--dim); }
+.pres-note { max-width: 60ch; margin: 56px auto 0; font-size: 13.5px; line-height: 1.55; color: #6e6e73; }
+.pres-num b small { font-size: .55em; letter-spacing: -0.02em; }
+@media (max-width: 1000px) { .pres-tiles--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .pres-tiles--4, .pres-tiles--2 { grid-template-columns: minmax(0, 1fr); }
+  .pres-pair { gap: 12px; }
+  .pres-vs { flex-direction: column; align-items: center; gap: 4px; }
+  .pres-vs .pres-arrow { transform: rotate(90deg); }
+}
+
+/* long single words (e.g. "Approved.") must fit a phone */
+.pres-mega--long { font-size: clamp(64px, 17vw, 240px); }
+
+/* spotlight: once the <strong> phrase lights up, everything else in the sentence goes dark grey */
+.pres-words.is-spot span:not(.spot) { color: #3a3a3f; text-shadow: none; }
+
+/* a headline number that spans the whole numbers grid */
+.pres-num--lead { grid-column: 1 / -1; }
+.pres-num--lead b { display: inline-block; font-size: clamp(88px, 13vw, 180px); }
+.pres-num--lead > span { font-size: 19px; }
+.pres-num--lead b.pres-grad { color: transparent; text-shadow: none; filter: drop-shadow(0 0 28px color-mix(in srgb, var(--g2, #4f86ff) 45%, transparent)); }
+
+/* three images side by side (e.g. HD10M: user, owner, installer) */
+.pres-pair--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1100px; align-items: start; }
+@media (max-width: 760px) { .pres-pair--3 { grid-template-columns: minmax(0, 1fr); max-width: 360px; gap: 28px; } }
+
+/* Portrait video in a presentation beat */
+.pres-video { max-width: 340px; }
+.pres-video video { display: block; width: 100%; height: auto; background: #000; }

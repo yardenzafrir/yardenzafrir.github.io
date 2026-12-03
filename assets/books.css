@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Books (books.html): a shelf of covers with language filters. Tapping a book opens
+   a card with a bigger cover and a link to find it. Covers are typographic (title and
+   author only); Hebrew titles are set right to left.
+   Builds on home.css (tokens, nav, chips colours).
+   ========================================================================== */
+.books-page { --bk-chip: var(--tile); --bk-chip-line: var(--line); --bk-chip-on: var(--text); --bk-chip-on-text: var(--bg, #fff); --bk-card: var(--tile); }
+.bs { max-width: 1400px; margin: 0 auto; padding: 110px 16px 24px; box-sizing: border-box; }
+.books-page a:focus-visible, .books-page button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.books-page [lang="he"] { font-family: "Heebo", var(--font-display), sans-serif; }
+
+/* ---------- Header ---------- */
+.bs-head { max-width: 640px; margin-bottom: 20px; }
+.bs-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--body-text); }
+.bs-kicker-icon { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; background: linear-gradient(160deg, #ffb340, #ff8a00); }
+.bs-kicker-icon svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+.bs-h1 { margin: 0 0 12px; font-family: var(--font-display); font-size: clamp(32px, 3vw, 40px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); }
+.bs-sub { margin: 0 0 12px; font-size: 16px; line-height: 1.5; color: var(--body-text); }
+.bs-meta { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* ---------- Filter chips ---------- */
+.bs-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.bs-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--bk-chip-line); border-radius: 999px; background: var(--bk-chip); color: var(--text); font: 500 13px/1 var(--font-body, inherit); cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s var(--ease-spring); }
+.bs-chip:hover { border-color: var(--muted); }
+.bs-chip:active { transform: scale(.96); }
+.bs-chip-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.bs-chip[aria-pressed="true"] { background: var(--bk-chip-on); border-color: var(--bk-chip-on); color: var(--bk-chip-on-text); }
+.bs-chip[aria-pressed="true"] .bs-chip-n { color: inherit; opacity: .6; }
+
+/* ---------- Shelf ---------- */
+.bs-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, 150px); justify-content: start; gap: 32px 24px; margin: 0; padding: 0; }
+.bs-item[hidden] { display: none; }
+/* Category shelves */
+.bs-shelves { display: flex; flex-direction: column; gap: 44px; }
+.bs-shelf[hidden] { display: none; }
+.bs-shelf-h { display: flex; align-items: baseline; gap: 8px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.015em; color: var(--text); }
+.bs-shelf-n { font-size: 14px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bs-link { display: flex; flex-direction: column; gap: 3px; color: var(--text); text-decoration: none; }
+.bs-title { margin-top: 10px; font-size: 14px; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bs-author { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bs-title[dir="rtl"], .bs-author[dir="rtl"] { text-align: right; }
+
+/* Typographic cover: the book's colour, its title and author, a soft spine on the left */
+.bs-cover {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  width: 100%; aspect-ratio: 2 / 3; padding: 14px 12px 12px 18px; box-sizing: border-box; overflow: hidden;
+  border-radius: 3px 7px 7px 3px; background: var(--bk-bg); color: var(--bk-ink);
+  box-shadow: 0 16px 28px -14px rgba(0, 0, 0, .5), 0 2px 4px rgba(0, 0, 0, .12), inset 0 0 0 1px rgba(0, 0, 0, .06);
+  transition: transform .35s var(--ease-spring), box-shadow .35s;
+}
+.bs-cover::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 10px; background: linear-gradient(90deg, rgba(0, 0, 0, .22), rgba(255, 255, 255, .12) 55%, rgba(0, 0, 0, 0)); pointer-events: none; }
+.bs-cover-title { font-family: var(--font-display); font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; overflow-wrap: anywhere; text-wrap: balance; }
+.bs-cover-author { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+.bs-cover [dir="rtl"] { text-align: right; letter-spacing: 0; }
+@media (hover: hover) {
+  .bs-link:hover .bs-cover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 24px 36px -16px rgba(0, 0, 0, .55), 0 2px 4px rgba(0, 0, 0, .12), inset 0 0 0 1px rgba(0, 0, 0, .06); }
+}
+/* Real cover: the picture keeps its own shape and sits on the bottom of the 2:3 slot, so the shelf lines up */
+.bs-cover--img { padding: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; flex-direction: row; align-items: flex-end; justify-content: flex-start; }
+.bs-cover--img::before { content: none; }
+.bs-cover--img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 3px 6px 6px 3px; box-shadow: 0 16px 28px -14px rgba(0, 0, 0, .5), 0 2px 4px rgba(0, 0, 0, .12), 0 0 0 1px rgba(0, 0, 0, .06); }
+@media (hover: hover) { .bs-link:hover .bs-cover--img { box-shadow: none; } }
+.bs-card-cover .bs-cover--img { padding: 0; }
+.bs-empty { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- Book card ---------- */
+.bs-card { width: min(640px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: 24px; background: var(--bk-card); color: var(--text); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5); overflow: auto; }
+.bs-card::backdrop { background: rgba(0, 0, 0, .55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.bs-card[open] { animation: bs-in .3s var(--ease-arrive, ease-out); }
+@keyframes bs-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.bs-card-inner { position: relative; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; padding: 28px; }
+.bs-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--line); color: var(--text); cursor: pointer; }
+.bs-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.bs-card-cover .bs-cover { padding: 20px 16px 16px 24px; }
+.bs-card-cover .bs-cover-title { font-size: 26px; }
+.bs-card-cover .bs-cover-author { font-size: 12px; }
+.bs-card-body { display: flex; flex-direction: column; align-items: flex-start; padding-top: 4px; padding-right: 40px; }
+.bs-card-lang { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.bs-card-title { margin: 0 0 6px; font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; outline: none; }
+.books-page .bs-card-title:focus, .books-page .bs-card-title:focus-visible { outline: none; }
+.bs-card-author { margin: 0 0 24px; font-size: 15px; color: var(--body-text); }
+.bs-card-title[dir="rtl"], .bs-card-author[dir="rtl"] { align-self: stretch; text-align: right; }
+.bs-card-orig { margin: -14px 0 24px; font-size: 13px; color: var(--muted); }
+.bs-card-orig span { font-family: "Heebo", var(--font-display), sans-serif; unicode-bidi: isolate; }
+.home .bs-card-find { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding: 10px 18px; border-radius: 999px; background: var(--text); color: var(--bk-chip-on-text); font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .2s var(--ease-spring); }
+.home .bs-card-find:hover { transform: scale(1.03); }
+.bs-card-find svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+.bs-footer { max-width: 1400px; margin: 0 auto; padding: 48px 16px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); box-sizing: border-box; }
+.home .bs-footer a { color: var(--text); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 720px) {
+  .bs { padding-top: 88px; }
+  .bs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 14px; }
+  .bs-cover { padding: 10px 8px 8px 13px; }
+  .bs-cover-title { font-size: 14px; }
+  .bs-cover-author { font-size: 9px; }
+  .bs-title { font-size: 13px; }
+  .bs-shelves { gap: 32px; }
+  .bs-shelf-h { font-size: 19px; margin-bottom: 14px; }
+  .bs-card { width: 100%; max-width: 100%; max-height: calc(100% - 24px); margin: auto 0 0; border-radius: 24px 24px 0 0; }
+  .bs-card[open] { animation-name: bs-up; }
+  @keyframes bs-up { from { transform: translateY(40px); opacity: 0; } }
+  .bs-card-inner { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px 20px 28px; }
+  .bs-card-cover { width: 140px; }
+  .bs-card-cover .bs-cover-title { font-size: 18px; }
+  .bs-card-body { padding-right: 0; }
+}
+@media (max-width: 360px) { .bs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) {
+  .bs-cover, .bs-chip, .bs-card-find { transition: none; }
+  .bs-card[open] { animation: none; }
+}

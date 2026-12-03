@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retina UI — Yarden Zafrir</title>
+  <meta name="description" content="Retina UI at Paradox: building the business case for an unglamorous investment, winning it after several rejections, and proving it by cutting a complex flow from about five hours to about eight minutes.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23111'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("yz-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/styles.css?v=20261205k">
+  <link rel="stylesheet" href="../assets/home.css?v=20261205k">
+  <link rel="stylesheet" href="../assets/projects.css?v=20261205k">
+  <link rel="stylesheet" href="../assets/case.css?v=20261205k">
+  <link rel="stylesheet" href="../assets/pres.css?v=20261205k">
+</head>
+<body class="home case-page" data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+
+  <nav class="topnav" aria-label="Main">
+    <a class="topnav-link" href="../index.html">Home</a>
+    <a class="topnav-link" href="../about.html">About</a>
+    <a class="topnav-link" href="../writing.html">Writing</a>
+    <a class="topnav-link is-active" href="../projects.html" aria-current="page">Projects</a>
+    <a class="topnav-link" href="../archive.html">Archive</a>
+    <a class="topnav-link" href="../about.html" data-email-link>Contact<span class="dot" aria-hidden="true"></span></a>
+  </nav>
+
+  <main class="cs2" id="main">
+    <article>
+      <a class="cs2-back" href="../projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Projects</a>
+
+      <header class="cs2-head">
+        <span class="cs2-icon cs2-icon--logo cs2-icon--lg" style="--cs-lb:#ffffff" aria-hidden="true"><img src="../assets/projects/icons/retina.png?v=2" alt=""></span>
+        <div class="cs2-head-text">
+          <h1>Retina UI</h1>
+          <p class="cs2-sub">Getting a foundation funded, then proving it</p>
+          <p class="cs2-meta">Paradox Security Systems · Design system · 2026</p>
+          <div class="cs2-actions">
+            <button class="cs2-btn" type="button" data-read-mode="full" data-jump="#story">Read the story</button>
+            <button class="cs2-btn cs2-btn--soft" type="button" data-read-mode="summary" data-jump="#story">Quick summary</button>
+          </div>
+        </div>
+      </header>
+
+      <dl class="cs2-facts">
+          <div><dt>Handoff before</dt><dd class="cs2-fact-value">~5 h</dd><dd class="cs2-fact-note">a complex flow, design to dev-ready</dd></div>
+          <div><dt>With Retina</dt><dd class="cs2-fact-value">~8 min</dd><dd class="cs2-fact-note">the same flow, measured</dd></div>
+          <div><dt>Buy-in</dt><dd class="cs2-fact-value">Won</dd><dd class="cs2-fact-note">after several rejected proposals</dd></div>
+          <div><dt>Themes</dt><dd class="cs2-fact-value">2 × 2</dd><dd class="cs2-fact-note">brands × light and dark</dd></div>
+          <div><dt>Design team</dt><dd class="cs2-fact-value">4</dd><dd class="cs2-fact-note">product designers</dd></div>
+          <div><dt>Status</dt><dd class="cs2-fact-value">In use</dd><dd class="cs2-fact-note">for new features</dd></div>
+      </dl>
+
+      <section class="cs2-section" aria-labelledby="cs2-preview">
+        <h2 id="cs2-preview">Preview</h2>
+        <div class="cs2-preview">
+          <figure class="cs2-shot cs2-shot--img">
+            <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/hero.jpg">
+              <img src="../assets/work/retina/hero.jpg" alt="A dark card reading “Paradox · Design System · Retina UI” on a lilac background" width="2000" height="1333" decoding="async" fetchpriority="high">
+              <span class="visually-hidden">View larger</span>
+            </button>
+          </figure>
+          <div class="cs2-swatch" style="--cs-bg:#3a3fd4;--cs-sink:#ffffff"><span class="cs2-eyebrow">The problem</span><p>Years of design debt slowed every feature, but the fix kept losing to the feature roadmap.</p></div>
+          <div class="cs2-swatch cs2-swatch--plain"><span class="cs2-eyebrow">The outcome</span><p>Buy-in won, the system rebuilt, and a complex flow cut from ~5 hours to ~8 minutes, design to dev-ready.</p></div>
+        </div>
+      </section>
+
+      <div class="cs2-section-head cs2-story-head" id="story">
+        <h2 id="cs2-story-h">The story</h2>
+        <div class="segmented" role="group" aria-label="Reading mode">
+          <button type="button" data-read-mode="summary" aria-pressed="false">Summary</button>
+          <button type="button" data-read-mode="full" aria-pressed="true">Full story</button>
+        </div>
+      </div>
+
+      <div class="cs2-cols">
+        <section class="cs2-section cs2-story" aria-labelledby="cs2-story-h">
+          <p class="cs2-lede">Paradox’s design library had become a pile of components, not a system, and the cost showed up in every feature. The hard part wasn’t designing a better system. It was getting a feature-first organization to invest in something users would never see directly, then proving it was worth it.</p>
+          <ol class="cs2-chapters" aria-label="Chapters">
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#case">Building the case</a></li>
+            <li><a href="#discovery">Discovery: the audit</a></li>
+            <li><a href="#decisions">Decisions and sequencing</a></li>
+            <li><a href="#rollout">Rollout and adoption</a></li>
+            <li><a href="#result">Result</a></li>
+            <li><a href="#learned">What I learned</a></li>
+          </ol>
+          <div class="cs-body">
+
+          <section class="cs-section" id="problem" aria-labelledby="h-problem">
+            <h2 id="h-problem"><span class="n">01</span>The problem</h2>
+            <p class="key-point">“M Library” was a component repository with no shared foundations, and the debt was slowing everyone down.</p>
+            <p class="detail">As products and features were added, components were duplicated with small variations, the same colors existed under different names, spacing and typography drifted, and similar patterns were rebuilt instead of reused.</p>
+            <p>This wasn’t a visual problem. It <strong>slowed feature development, complicated implementation, and made a cohesive experience across the product ecosystem hard to deliver.</strong> Adding more components wouldn’t fix it. The foundation itself needed rebuilding.</p>
+            <figure class="cs-fig detail">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/m-library.jpg">
+                <img src="../assets/work/retina/m-library.jpg" alt="The old M Library in Figma: separate pages of buttons, inputs, icons, list items and device images" width="2000" height="1181" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>M Library, the existing design library when I joined.</figcaption>
+            </figure>
+          </section>
+
+          <section class="cs-section" id="case" aria-labelledby="h-case">
+            <h2 id="h-case"><span class="n">02</span>Building the case</h2>
+            <p class="key-point">For months the rebuild lost to feature work. We won it by making the cost of not doing it visible.</p>
+            <p>Feature delivery always came first, and there never seemed to be time. Rather than drop the idea, we kept documenting the growing design debt, its impact on design and engineering, and the long-term cost of maintaining the old library.</p>
+            <ul class="bullets bullets--cards">
+              <li><strong>Framed in the organization’s terms:</strong> slower delivery and repeated engineering effort, not visual inconsistency.</li>
+              <li><strong>Persistent, not one pitch:</strong> after many discussions and several rejected proposals, we got stakeholder alignment to rebuild from the ground up.</li>
+            </ul>
+          </section>
+
+          <section class="cs-section" id="discovery" aria-labelledby="h-discovery">
+            <h2 id="h-discovery"><span class="n">03</span>Discovery: the audit</h2>
+            <p class="key-point">I audited every foundation, component and pattern, alongside the products that depended on them, and turned it into the roadmap.</p>
+            <ul class="bullets bullets--cards">
+              <li><strong>Duplication</strong> across colors, typography, spacing and components.</li>
+              <li><strong>Inconsistent color scales</strong> and <strong>missing design tokens.</strong></li>
+              <li><strong>Inconsistent naming and missing documentation,</strong> which made the library hard to maintain.</li>
+            </ul>
+            <figure class="cs-fig detail">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/audit.jpg">
+                <img src="../assets/work/retina/audit.jpg" alt="A drop-down component with 11 near-identical variants next to a list of duplicated selection colors with different names" width="2000" height="1027" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>From the audit: one drop-down with 11 variants, and the same colors saved under different names.</figcaption>
+            </figure>
+            <p class="pull">The problem wasn’t the quality of individual components. It was the absence of a shared foundation.</p>
+            <p class="detail">Designers and developers were solving the same problems in different ways. So instead of expanding the library, we set out to build a real system: standard foundations, scalable components and clear documentation that every product could use.</p>
+          </section>
+
+          <section class="cs-section" id="decisions" aria-labelledby="h-decisions">
+            <h2 id="h-decisions"><span class="n">04</span>Decisions and sequencing</h2>
+            <p class="key-point">We agreed on principles first, then foundations, then components, so every later decision had the same yardstick.</p>
+
+            <div class="decision">
+              <p class="decision__title">Expand the library, or rebuild it?</p>
+              <div class="decision__grid">
+                <div class="decision__opt"><b>Considered</b>Keep adding and fixing components in M Library.</div>
+                <div class="decision__opt decision__opt--chosen"><b>Chosen</b>Rebuild as a real system: tokens, architecture, standard patterns.</div>
+              </div>
+              <p class="decision__why"><strong>Why:</strong> More components on a broken foundation would only add to the debt.</p>
+            </div>
+
+            <div class="decision">
+              <p class="decision__title">What to agree on before building</p>
+              <ul class="bullets" style="margin:0">
+                <li><strong>Foundation first:</strong> shared foundations as one consistent baseline.</li>
+                <li><strong>Consolidate, don’t duplicate:</strong> merge similar components, styles and patterns into reusable building blocks.</li>
+                <li><strong>Built for scale:</strong> support multiple products, platforms and teams.</li>
+              </ul>
+              <p class="decision__why"><strong>Why:</strong> One framework for decisions instead of individual preference or one-off fixes. It aligned designers, developers and stakeholders, and made later decisions faster.</p>
+            </div>
+
+            <div class="decision">
+              <p class="decision__title">Sequencing the build</p>
+              <div class="decision__grid">
+                <div class="decision__opt"><b>Considered</b>Redesign components one by one.</div>
+                <div class="decision__opt decision__opt--chosen"><b>Chosen</b>Foundations first (color, type, spacing, radii, elevation, tokens), then components that inherit them.</div>
+              </div>
+              <p class="decision__why"><strong>Why:</strong> Every component built afterwards speaks the same language, so the team stops solving the same problem twice.</p>
+            </div>
+            <div class="cs-fig-pair detail">
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/foundations-grid.jpg">
+                <img src="../assets/work/retina/foundations-grid.jpg" alt="Documentation pages for atomic design and the grid structure" width="1800" height="1832" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Foundations: atomic design and the grid.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/foundations-type-color.jpg">
+                <img src="../assets/work/retina/foundations-type-color.jpg" alt="Documentation pages for the typography scale and the semantic color system" width="1500" height="2056" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Foundations: typography and semantic colors.</figcaption>
+            </figure>
+            </div>
+
+            <div class="decision">
+              <p class="decision__title">Name the new design system?</p>
+              <div class="decision__grid">
+                <div class="decision__opt"><b>Context</b>We were replacing the design system, M Library, not the app. The app, BlueEYE, has a long tradition of eyes.</div>
+                <div class="decision__opt decision__opt--chosen"><b>Proposed</b>“Retina”, the part of the eye that turns light into meaningful information.</div>
+              </div>
+              <p class="decision__why"><strong>Why:</strong> It pays respect to the eye tradition in BlueEYE, and what a retina does gives the name its meaning.</p>
+            </div>
+
+            <h3 class="detail">Built to be maintained</h3>
+            <p class="detail">M Library’s components were built for looks, so even small updates meant editing many components by hand. Retina’s components use Auto Layout, variables, component properties, nested components and consistent naming. One button component now covers every variant, state and size.</p>
+            <div class="cs-fig-pair detail">
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/button-variants.jpg">
+                <img src="../assets/work/retina/button-variants.jpg" alt="A grid of every button variant: styles across full, large, medium and small sizes with their states" width="1800" height="1485" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>One button component holds every variant, state and size.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/button-properties.jpg">
+                <img src="../assets/work/retina/button-properties.jpg" alt="A green button next to its Figma property panel with style, size, state toggles, label and icons" width="2000" height="1030" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Its properties: configure, don’t rebuild.</figcaption>
+            </figure>
+            </div>
+          </section>
+
+          <section class="cs-section" id="rollout" aria-labelledby="h-rollout">
+            <h2 id="h-rollout"><span class="n">05</span>Rollout and adoption</h2>
+            <p class="key-point">A system only pays off if it changes how products are built. Retina turned long-debated changes into product-wide standards.</p>
+            <p>Before Retina, one visual improvement meant four designers manually tracking every screen on every platform for weeks, on top of feature work. So many improvements were discussed again and again but rarely reached production consistently. With Retina, we could enforce them:</p>
+            <ul class="bullets">
+              <li>Edge-to-edge (“coast-to-coast”) containers instead of floating cards.</li>
+              <li>A standardized LED status indicator replacing the legacy “eye”, closer to how the physical devices show status.</li>
+              <li>Consistent spacing, corner radius, typography and component behaviour on every platform.</li>
+              <li class="detail">Dozens of legacy visual patterns removed.</li>
+            </ul>
+            <div class="cs-fig-pair cs-fig-pair--wide">
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/before.jpg?v=2">
+                <img src="../assets/work/retina/before.jpg?v=2" alt="Before: the device list with rounded cards inside a frame and a purple installation banner" width="853" height="1195" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Before: framed cards and one-off patterns.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/after.jpg?v=2">
+                <img src="../assets/work/retina/after.jpg?v=2" alt="After: the same device list running edge to edge, with a search field, tabs and LED status indicators" width="853" height="1195" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>After: coast-to-coast layout and the new LED status indicators.</figcaption>
+            </figure>
+            </div>
+            <ul class="bullets bullets--cards">
+              <li><strong>A shared language with engineering:</strong> foundation tokens map to component tokens, so naming, variants and states follow one structure in design and code.</li>
+              <li><strong>Better conversations:</strong> instead of debating visual details for each feature, discussions moved to product behaviour and user experience.</li>
+              <li class="detail"><strong>Easy to adopt:</strong> clear naming, organized groups and predictable properties, so the library works for someone who joined yesterday as well as for long-time team members.</li>
+            </ul>
+            <figure class="cs-fig detail">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/tokens.jpg">
+                <img src="../assets/work/retina/tokens.jpg" alt="Diagram: raw value #40B26E becomes base token base-green-500, then component token comp-bg-btn-primary-idle, then a green button" width="2000" height="781" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>How a raw value becomes a component token: one language for design and code.</figcaption>
+            </figure>
+            <figure class="cs-fig detail">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/structure.jpg">
+                <img src="../assets/work/retina/structure.jpg" alt="Side by side: the short M Library page list, an arrow, and the much more organized Retina UI page list" width="2000" height="1329" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>M Library’s structure compared with Retina UI’s.</figcaption>
+            </figure>
+          </section>
+
+          <section class="cs-section" id="result" aria-labelledby="h-result">
+            <h2 id="h-result"><span class="n">06</span>Result</h2>
+            <p class="key-point">The clearest measure was the team’s day-to-day workflow: building a flow became assembly, not reconstruction.</p>
+            <div class="stat-row">
+              <div class="stat"><div class="stat__val">~5 h</div><div class="stat__label">To take a complex flow from first design to developer-ready handoff, before</div></div>
+              <div class="stat"><div class="stat__val stat__val--green">~8 min</div><div class="stat__label">To recreate, review and hand off the same flow with Retina</div></div>
+              <div class="stat"><div class="stat__val">2 × 2</div><div class="stat__label">Brand themes, each in light and dark mode, through component tokens</div></div>
+            </div>
+            <p class="detail">Every new feature now inherits the same foundations and patterns, which makes the experience more consistent and handoff smoother, and makes the system more valuable each time it’s used.</p>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/complex-flow.jpg">
+                <img src="../assets/work/retina/complex-flow.jpg" alt="A Control Center screen from a core security flow next to two long panels of its component properties" width="1740" height="963" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>One of our core security flows, configured entirely through component properties.</figcaption>
+            </figure>
+            <div class="cs-fig-pair cs-fig-pair--wide detail">
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/theme-dark.jpg">
+                <img src="../assets/work/retina/theme-dark.jpg" alt="The device list screen in dark mode" width="870" height="1366" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Dark mode…</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/retina/theme-light.jpg">
+                <img src="../assets/work/retina/theme-light.jpg" alt="The same device list screen in light mode" width="870" height="1366" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>…and light mode, from the same components.</figcaption>
+            </figure>
+            </div>
+            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v5h1"/></svg><p>These times were measured. We timed how long it took to build a new, complex flow with the old design system, then I built the same flow with Retina UI.</p></div>
+          </section>
+
+          <section class="cs-section" id="learned" aria-labelledby="h-learned">
+            <h2 id="h-learned"><span class="n">07</span>What I learned</h2>
+            <p class="pull">Infrastructure work gets funded when you make its cost visible in the organization’s own terms.</p>
+            <p class="detail">A design system isn’t measured by how many components it has, but by how well it helps teams make consistent decisions together. Investing in foundations paid off, but it needed time and buy-in first.</p>
+            <p>Shipping the system was only half the job. <strong>Aligning stakeholders, driving adoption and evolving it from real product needs</strong> mattered just as much. Retina moved the team from solving individual UI problems to building a foundation for future products.</p>
+          </section>
+
+          </div>
+        </section>
+
+        <aside class="cs2-side" aria-label="At a glance">
+          <section class="cs2-section" aria-labelledby="cs2-notes">
+            <div class="cs2-section-head"><h2 id="cs2-notes">Notes from the product side</h2><span>3 notes</span></div>
+            <div class="cs2-note"><div><strong>Constraint</strong><span>Yarden Zafrir</span></div><p>Feature delivery always came first. The proposal was rejected several times.</p></div>
+            <div class="cs2-note"><div><strong>Key call</strong><span>Yarden Zafrir</span></div><p>Make the cost of design debt visible in delivery terms, then rebuild the foundations.</p></div>
+            <div class="cs2-note"><div><strong>The proof</strong><span>Yarden Zafrir</span></div><p>A complex flow: about 5 hours before, about 8 minutes with Retina.</p></div>
+          </section>
+          <section class="cs2-section" aria-labelledby="cs2-info">
+            <h2 id="cs2-info">Information</h2>
+            <dl class="cs2-info">
+            <div><dt>My role</dt><dd>Senior Product Designer: built the case and led stakeholder alignment, led the audit, co-built the system, proposed the Retina name</dd></div>
+            <div><dt>Team</dt><dd>Four product designers, working with engineering</dd></div>
+            <div><dt>Scope</dt><dd>Mobile app ecosystem, two brand themes, light and dark</dd></div>
+            <div><dt>Status</dt><dd>In use for new features</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Summary mode: the story as a presentation (start → problem → progress → solution → outcome) -->
+      <section class="pres" style="--g1:#f0c6ff;--g2:#a78bff;--g3:#6fb6ff" aria-label="Retina UI, the summary as a presentation"><div data-act="Start"><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">Paradox Security Systems · <b>Retina UI</b></p><h2 class="pres-h rv" style="--d:0.1s">Getting a foundation funded, <span class="pres-glow">then proving it.</span></h2><p class="pres-sub rv" style="--d:0.25s">The hard part wasn’t designing a better system. It was getting a feature-first company to <b>invest in something users would never see.</b></p><div class="pres-cue rv" style="--d:.5s" aria-hidden="true">Scroll to begin<i></i></div></div></div></div><div data-act="The problem"><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">Where it started</p><h2 class="pres-h2 rv" style="--d:0.1s">A pile of components. <span class="pres-glow">Not a system.</span></h2><p class="pres-sub rv" style="--d:0.2s">M Library had no shared foundations. As features were added, components were duplicated, colors drifted and patterns were rebuilt instead of reused.</p><figure class="pres-media pres-media--wide"><div class="pres-frame"><img src="../assets/work/retina/m-library.jpg" alt="The old M Library in Figma: separate pages of buttons, inputs, icons and list items" width="2000" height="1181" loading="lazy" decoding="async"></div><figcaption>M Library, the existing design library.</figcaption></figure></div></div><div class="pres-words"><div class="pres-words__inner"><div class="pres-wrap"><p>One drop-down with eleven variants. The same colors saved under different names. <em>Every feature paid for it,</em> in design time and in engineering time.</p></div></div></div><div class="pres-beat"><div class="pres-wrap"><h2 class="pres-h2 rv" style="color:var(--dim)">And the fix kept losing.</h2><p class="pres-h rv pres-glow" style="--d:.35s">For months.</p><p class="pres-sub rv" style="--d:0.55s">Feature delivery always came first. The rebuild proposal was <b>rejected several times.</b></p></div></div></div><div data-act="Progress"><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">Building the case</p><h2 class="pres-h2 rv" style="--d:0.1s">So we made the cost <span class="pres-glow">impossible to ignore.</span></h2><p class="pres-sub rv" style="--d:0.2s">We kept documenting the debt in the organization’s terms: <b>slower delivery and repeated engineering effort,</b> not visual inconsistency. After several rejections, the rebuild was approved.</p></div></div><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">Discovery</p><h2 class="pres-h2 rv" style="--d:0.1s">The audit <span class="pres-glow">became the roadmap.</span></h2><p class="pres-sub rv" style="--d:0.2s">Duplication, inconsistent color scales, missing tokens and missing documentation. The problem wasn’t any one component. It was the absence of a shared foundation.</p><figure class="pres-media pres-media--wide"><div class="pres-frame"><img src="../assets/work/retina/audit.jpg" alt="A drop-down component with 11 near-identical variants next to a list of duplicated selection colors" width="2000" height="1027" loading="lazy" decoding="async"></div><figcaption>From the audit: one drop-down, eleven variants.</figcaption></figure></div></div><div class="pres-beat"><div class="pres-wrap"><h2 class="pres-h rv">Foundation <span class="pres-glow">first.</span></h2><div class="pres-tiles"><div class="pres-tile rv" style="--d:0.05s"><small>01</small><strong>Foundation first</strong><p>Shared foundations as one consistent baseline.</p></div><div class="pres-tile rv" style="--d:0.15s"><small>02</small><strong>Consolidate, don’t duplicate</strong><p>Merge similar components and patterns into reusable building blocks.</p></div><div class="pres-tile rv" style="--d:0.25s"><small>03</small><strong>Built for scale</strong><p>Support multiple products, platforms and teams.</p></div></div></div></div></div><div data-act="Solution"><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">One language</p><h2 class="pres-h2 rv" style="--d:0.1s">From a raw value <span class="pres-glow">to a button.</span></h2><p class="pres-sub rv" style="--d:0.2s">Foundation tokens map to component tokens, so naming, variants and states follow one structure in design and in code.</p><figure class="pres-media pres-media--wide"><div class="pres-frame"><img src="../assets/work/retina/tokens.jpg" alt="Diagram: #40B26E becomes base-green-500, then comp-bg-btn-primary-idle, then a green button" width="2000" height="781" loading="lazy" decoding="async"></div><figcaption>One language for design and engineering.</figcaption></figure></div></div><div class="pres-beat"><div class="pres-wrap"><h2 class="pres-h2 rv">One button. <span class="pres-glow">Every variant.</span></h2><p class="pres-sub rv" style="--d:0.15s">Auto Layout, variables and properties: configure, don’t rebuild.</p><figure class="pres-media pres-media--wide"><div class="pres-frame"><img src="../assets/work/retina/button-properties.jpg" alt="A green button next to its Figma property panel with style, size, state toggles, label and icons" width="2000" height="1030" loading="lazy" decoding="async"></div><figcaption>One component, configured through its properties.</figcaption></figure></div></div><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">A new name</p><p class="pres-mega rv" style="--d:.1s"><span class="pres-grad">Retina.</span></p><p class="pres-sub rv" style="--d:0.2s">My name for the new design system, replacing M Library. A nod to the eye tradition in the BlueEYE app, and <b>the part of the eye that turns light into meaningful information.</b></p></div></div><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">Adoption</p><h2 class="pres-h2 rv" style="--d:0.1s">What took four designers weeks <span class="pres-glow">became a standard.</span></h2><p class="pres-sub rv" style="--d:0.2s">Coast-to-coast layouts, an LED status indicator replacing the legacy “eye”, and dozens of legacy patterns removed, product-wide.</p><div class="pres-pair"><figure class="pres-media"><div class="pres-frame"><img src="../assets/work/retina/before.jpg?v=2" alt="Before: the device list with rounded cards inside a frame and a purple banner" width="853" height="1195" loading="lazy" decoding="async"></div><figcaption><b>Before</b></figcaption></figure><figure class="pres-media"><div class="pres-frame"><img src="../assets/work/retina/after.jpg?v=2" alt="After: the same device list running edge to edge, with LED status indicators" width="853" height="1195" loading="lazy" decoding="async"></div><figcaption><b>After</b></figcaption></figure></div></div></div></div><div data-act="Outcome"><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">A complex flow, design to developer-ready</p><div class="pres-vs"><p class="pres-mega pres-mega--dim rv">~5 h</p><span class="pres-arrow rv" style="--d:.2s" aria-hidden="true">→</span><p class="pres-mega rv" style="--d:.35s"><span class="pres-grad">~8 min</span></p></div><p class="pres-sub rv" style="--d:0.5s">Measured: we timed the same complex flow with the old library, then with Retina. <b>Building became assembly, not reconstruction.</b></p><figure class="pres-media pres-media--wide"><div class="pres-frame"><img src="../assets/work/retina/complex-flow.jpg" alt="A Control Center screen from a core security flow next to two long panels of its component properties" width="1740" height="963" loading="lazy" decoding="async"></div><figcaption>A core security flow, configured entirely through component properties.</figcaption></figure></div></div><div class="pres-beat"><div class="pres-wrap"><h2 class="pres-h2 rv">Retina, in numbers.</h2><div class="pres-nums"><div class="pres-num rv"><b>~8 min</b><span>for a flow that took ~5 hours</span></div><div class="pres-num rv" style="--d:0.08s"><b data-count="2">2</b><span>brand themes</span></div><div class="pres-num rv" style="--d:0.16s"><b data-count="2">2</b><span>modes: light and dark</span></div><div class="pres-num rv"><b data-count="3">3</b><span>principles to decide with</span></div><div class="pres-num rv" style="--d:0.08s"><b data-count="4">4</b><span>product designers</span></div><div class="pres-num rv" style="--d:0.16s"><b>1</b><span>button for every variant</span></div></div></div></div><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">What I took from it</p><p class="pres-quote rv" style="--d:.1s">Infrastructure work gets funded when you make its cost <span class="pres-glow">visible in the organization’s own terms.</span></p><div class="pres-end rv" style="--d:.3s"><button class="pres-btn" type="button" data-pres-full>Read the full story</button><a class="pres-btn pres-btn--ghost" href="scenarios.html">Next: Scenarios <span aria-hidden="true">›</span></a></div><p class="pres-fin rv" style="--d:.4s">End of summary</p></div></div></div></section>
+
+      <section class="cs2-section cs2-more" aria-labelledby="cs2-more">
+        <h2 id="cs2-more">More case studies</h2>
+        <div class="pj-stories cs2-more-stories">
+            <a class="pj-story pj-story--band" href="scenarios.html" style="--pj-bg:#b590bb;--pj-ink:#1c1c1e">
+              <div class="pj-text"><p class="pj-eyebrow">Trigger, condition, action</p><h3 class="pj-story-title">Designing a framework, not a feature</h3></div>
+              <div class="pj-shot pj-shot--scenarios"><img src="../assets/projects/scenarios-shot.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div class="pj-strip">
+                <span class="pj-icon pj-icon--logo" style="--lb:#ffffff" aria-hidden="true"><img src="../assets/projects/icons/scenarios.png?v=2" alt=""></span>
+                <span class="pj-strip-text"><strong>Scenarios</strong><span>Paradox · Mobile feature</span></span>
+                <span class="pj-get">View</span>
+              </div>
+            </a>
+            <a class="pj-story pj-story--band" href="k70m.html" style="--pj-bg:#b590bb;--pj-ink:#1c1c1e">
+              <div class="pj-text"><p class="pj-eyebrow">Wall-mounted touchscreen</p><h3 class="pj-story-title">Designing for seconds, on hardware built to a price</h3></div>
+              <div class="pj-shot pj-shot--k70m"><img src="../assets/projects/k70m-shot.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div class="pj-strip">
+                <span class="pj-icon pj-icon--logo" style="--lb:#ffffff" aria-hidden="true"><img src="../assets/projects/icons/k70m.png?v=2" alt=""></span>
+                <span class="pj-strip-text"><strong>K70M</strong><span>Paradox · Wall keypad</span></span>
+                <span class="pj-get">View</span>
+              </div>
+            </a>
+            <a class="pj-story pj-story--band" href="hd10m.html" style="--pj-bg:#b590bb;--pj-ink:#1c1c1e">
+              <div class="pj-text"><p class="pj-eyebrow">Roles and permissions</p><h3 class="pj-story-title">One camera, many roles</h3></div>
+              <div class="pj-shot pj-shot--hd10m"><img src="../assets/projects/hd10m-shot.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div class="pj-strip">
+                <span class="pj-icon pj-icon--logo" style="--lb:#ffffff" aria-hidden="true"><img src="../assets/projects/icons/hd10m.png?v=2" alt=""></span>
+                <span class="pj-strip-text"><strong>HD10M</strong><span>Paradox · Security camera</span></span>
+                <span class="pj-get">View</span>
+              </div>
+            </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <dialog class="cs-lightbox" aria-label="Image">
+    <button class="cs-lightbox-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <img alt="">
+    <p class="cs-lightbox-cap"></p>
+  </dialog>
+
+  <footer class="cs2-footer">
+    <span>© <span data-year>2026</span> Yarden Zafrir</span>
+    <span><a href="../about.html" data-email-link>Get in touch</a> · <a href="https://yardenzafrir.net" target="_blank" rel="noopener">Design portfolio<span class="visually-hidden"> (opens in a new tab)</span></a></span>
+  </footer>
+
+  <script src="../assets/config.js?v=20261205k"></script>
+  <script src="../assets/main.js?v=20261205k"></script>
+  <script src="../assets/case.js?v=20261205k"></script>
+  <script src="../assets/pres.js?v=20261205k"></script>
+</body>
+</html>

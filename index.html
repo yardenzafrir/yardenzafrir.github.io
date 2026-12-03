@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yarden Zafrir | Product Designer moving into Product</title>
+  <meta name="description" content="Yarden Zafrir's personal website: a bento box of small, clickable widgets.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23111'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("yz-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <!-- Remember the page transition (if any) so the studio embed can wait for it to finish -->
+  <script>addEventListener("pagereveal",function(e){window.yzReveal=e.viewTransition?e.viewTransition.finished:null;});</script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261205k">
+  <link rel="stylesheet" href="assets/home.css?v=20261205k">
+</head>
+<body class="home" data-root="">
+  <a class="skip-link" href="#grid">Skip to content</a>
+  <!-- App icons (drawn as SVG, used across the tiles) -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-mail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F9BFF"/><stop offset="1" stop-color="#0A60FF"/></linearGradient>
+      <linearGradient id="g-books" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA92E"/><stop offset="1" stop-color="#FF7A00"/></linearGradient>
+      <linearGradient id="g-booth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5E57"/><stop offset="1" stop-color="#D9202A"/></linearGradient>
+      <linearGradient id="g-findmy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4CD964"/><stop offset="1" stop-color="#20A84A"/></linearGradient>
+      <linearGradient id="g-notes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFC92E"/></linearGradient>
+      <linearGradient id="g-preview" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDFDFD"/><stop offset="1" stop-color="#E4E6EA"/></linearGradient>
+      <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AC8FA"/><stop offset="1" stop-color="#B8E6FF"/></linearGradient>
+      <linearGradient id="g-files" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F8CFF"/><stop offset="1" stop-color="#1C6FE8"/></linearGradient>
+      <linearGradient id="g-files2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6CB8FF"/><stop offset="1" stop-color="#3A97FF"/></linearGradient>
+    </defs>
+    <symbol id="i-files" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.4" fill="#fff"/><path d="M4 7.6c0-.9.7-1.6 1.6-1.6h4.1l1.7 1.8h7c.9 0 1.6.7 1.6 1.6v8.2c0 .9-.7 1.6-1.6 1.6H5.6c-.9 0-1.6-.7-1.6-1.6z" fill="url(#g-files)"/><path d="M4 10h16v7.6c0 .9-.7 1.6-1.6 1.6H5.6c-.9 0-1.6-.7-1.6-1.6z" fill="url(#g-files2)"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 2.5h8.5L19 7v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5z" fill="#fff" stroke="#c9c9cf"/><path d="M14.5 2.5V7H19" fill="#ececf0" stroke="#c9c9cf" stroke-linejoin="round"/><rect x="3" y="12" width="13" height="6" rx="1.2" fill="#E5484D"/><text x="9.5" y="16.6" font-family="-apple-system,Arial" font-size="4.6" font-weight="800" fill="#fff" text-anchor="middle">PDF</text></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2.5 6.5c0-1 .8-1.8 1.8-1.8h5l2 2.1h8.4c1 0 1.8.8 1.8 1.8v9.6c0 1-.8 1.8-1.8 1.8H4.3c-1 0-1.8-.8-1.8-1.8z" fill="#4AA8FF"/><path d="M2.5 9.6h19v8.6c0 1-.8 1.8-1.8 1.8H4.3c-1 0-1.8-.8-1.8-1.8z" fill="#7CC2FF"/></symbol>
+    <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1ED760"/><path d="M5.9 9.1c4-1.2 8.6-.9 12.1 1.2M6.6 12.5c3.3-1 7-.7 9.9 1M7.3 15.7c2.6-.8 5.4-.6 7.7.8" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.4" fill="#0A66C2"/><circle cx="7.3" cy="7.2" r="1.7" fill="#fff"/><path d="M5.8 10h3v8.4h-3zM10.6 10h2.9v1.2c.5-.8 1.5-1.4 2.9-1.4 2.3 0 3.3 1.4 3.3 3.9v4.7h-3v-4.2c0-1.1-.3-1.9-1.4-1.9s-1.7.8-1.7 1.9v4.2h-3z" fill="#fff"/></symbol>
+    <symbol id="i-framer" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.4" fill="#111"/><path d="M7.5 4.5h9v5h-4.5zM7.5 9.5H12l4.5 5h-9zM7.5 14.5H12v5z" fill="#fff"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.4" fill="#fff"/><path d="M0 5.4A5.4 5.4 0 0 1 5.4 0h13.2A5.4 5.4 0 0 1 24 5.4V8H0z" fill="url(#g-notes)"/><path d="M3.5 12h17M3.5 15.5h17M3.5 19h17" stroke="#d6d6db" stroke-width=".8"/><path d="M3 10.2h18" stroke="#c9c9cf" stroke-width=".5" stroke-dasharray="1 1"/></symbol>
+    <symbol id="i-preview" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.4" fill="url(#g-preview)"/><rect x="4" y="5" width="13" height="10" rx="1.2" fill="url(#g-sky)" stroke="#fff" stroke-width="1"/><path d="M4.5 14.5l4-4 3 3 2-2 3.5 3.5z" fill="#34C759"/><circle cx="15" cy="15" r="4" fill="rgba(255,255,255,.55)" stroke="#5c5c66" stroke-width="1.4"/><path d="M17.9 17.9l2.6 2.6" stroke="#5c5c66" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.4" fill="url(#g-mail)"/><rect x="4.5" y="7" width="15" height="10.5" rx="1.6" fill="#fff"/><path d="M5 7.8l7 5.2 7-5.2" fill="none" stroke="#1F7BFF" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-books" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.4" fill="url(#g-books)"/><path d="M12 7.6c-1.7-1.2-4-1.6-6.5-1.4v10.6c2.5-.2 4.8.2 6.5 1.4 1.7-1.2 4-1.6 6.5-1.4V6.2c-2.5-.2-4.8.2-6.5 1.4z" fill="#fff"/><path d="M12 7.6v10.6" stroke="#FF8A00" stroke-width=".9"/></symbol>
+    <symbol id="i-booth" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.4" fill="url(#g-booth)"/><rect x="5" y="6" width="11" height="9" rx="1" fill="#fff" transform="rotate(-10 10.5 10.5)"/><circle cx="10.2" cy="9.6" r="1.8" fill="#D9202A"/><path d="M7 14.2c.8-1.8 2-2.6 3.4-2.6s2.6.8 3.2 2.2" fill="#D9202A" transform="rotate(-10 10.5 10.5)"/><circle cx="16.6" cy="16.6" r="4.2" fill="#1c1c1e" stroke="#5a5a60" stroke-width=".8"/><circle cx="16.6" cy="16.6" r="2.2" fill="#5b5bff"/><circle cx="15.8" cy="15.8" r=".7" fill="#fff"/></symbol>
+    <symbol id="i-findmy" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.4" fill="url(#g-findmy)"/><circle cx="12" cy="12" r="7" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></symbol>
+    <symbol id="i-freeform" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.4" fill="#fff"/><path d="M4.5 15c2-5 4-6 5.5-3s3 2.5 4.5-1 3-3.5 5-1" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round"/><circle cx="7" cy="7" r="2.2" fill="#FF9F0A"/><rect x="14" y="14.5" width="5.5" height="5" rx="1" fill="#FFD60A"/></symbol>
+  </svg>
+
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+
+  <nav class="topnav" aria-label="Main">
+    <a class="topnav-link is-active" href="index.html" aria-current="page">Home</a>
+    <a class="topnav-link" href="about.html">About</a>
+    <a class="topnav-link" href="writing.html">Writing</a>
+    <a class="topnav-link" href="projects.html">Projects</a>
+    <a class="topnav-link" href="archive.html">Archive</a>
+    <a class="topnav-link" href="about.html" data-email-link>Contact<span class="dot" aria-hidden="true"></span></a>
+  </nav>
+
+  <main class="page">
+    <div class="grid" id="grid">
+
+      <!-- 1. Intro -->
+      <section class="tile tile--intro" data-id="intro" aria-labelledby="intro-h">
+        <h1 id="intro-h">Hey, I’m <b>Yarden</b> – a Product Manager with a UX background, based in <b>Israel</b></h1>
+        <hr>
+        <div class="intro-body">
+          <p class="intro-lead">This is my little corner of the internet: a collection of projects, thoughts, interests, and little bits of life I’ve picked up along the way, all tucked into a few widgets.</p>
+          <p>I’ve spent the last few years designing products, most recently at Paradox Security Systems. Before that, I led design at FACTS and managed two designers. I’ve also worked with all kinds of teams, from startups to bigger companies like Bank Mizrahi Tefahot, Discount Bank, DAZN, Ivory Software, and Arcademy.</p>
+          <p>Now I’m bringing that design experience into product management.</p>
+          <p>Want to see what I’ve been working on? Have a look at my <a href="projects.html">case studies</a>. And feel free to click around. It’s pretty hard to break. Probably. If something does go wrong, Claude will (fix it) help me figure it out.</p>
+        </div>
+      </section>
+
+      <!-- 2. Avatar -->
+      <section class="tile tile--avatar" data-id="avatar" data-look="photo" aria-label="Portrait of Yarden">
+        <img class="avatar-pixel" src="assets/yarden-pixel.jpg" alt="">
+        <img class="avatar-photo" src="assets/yarden-portrait.jpg" alt="Photo of Yarden">
+        <!-- Always opens on the photo. Only when arriving straight from About with the pixel portrait showing does it open on the pixel art, so the portrait lands on the same picture -->
+        <script>try{var n=performance.getEntriesByType("navigation")[0];if(sessionStorage.getItem("yz-look")==="pixel"&&n&&n.type!=="reload"&&new RegExp("/about\\.html([?#]|$)").test(document.referrer))document.currentScript.parentNode.dataset.look="pixel";}catch(e){}</script>
+        <div class="siri-shimmer" aria-hidden="true"></div>
+        <div class="siri-glow" aria-hidden="true"><span class="siri-haze"></span></div>
+        <div class="siri-bar" aria-hidden="true">
+          <span class="siri-field"><span class="siri-text"></span><span class="siri-caret"></span><span class="siri-placeholder">Ask Siri…</span></span>
+          <span class="siri-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <button class="siri-button" type="button" aria-pressed="true" aria-label="Ask Siri to show the pixel portrait">
+          <svg class="siri-orb" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <radialGradient id="yz-siri-ball" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#23264a"/><stop offset=".65" stop-color="#0c0d1c"/><stop offset="1" stop-color="#020207"/></radialGradient>
+              <linearGradient id="yz-siri-pink" x1="0" x2="1"><stop offset="0" stop-color="#ff2d8e" stop-opacity="0"/><stop offset=".5" stop-color="#ff4fa8"/><stop offset="1" stop-color="#ff2d8e" stop-opacity="0"/></linearGradient>
+              <linearGradient id="yz-siri-blue" x1="0" x2="1"><stop offset="0" stop-color="#1fb5ff" stop-opacity="0"/><stop offset=".5" stop-color="#37c8ff"/><stop offset="1" stop-color="#3d6bff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="yz-siri-green" x1="0" x2="1"><stop offset="0" stop-color="#2fe39c" stop-opacity="0"/><stop offset=".5" stop-color="#3cf0b0"/><stop offset="1" stop-color="#2fe39c" stop-opacity="0"/></linearGradient>
+              <radialGradient id="yz-siri-core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <filter id="yz-siri-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".9"/></filter>
+              <clipPath id="yz-siri-clip"><circle cx="50" cy="50" r="48"/></clipPath>
+            </defs>
+            <circle cx="50" cy="50" r="48" fill="url(#yz-siri-ball)"/>
+            <g class="siri-ribbons" clip-path="url(#yz-siri-clip)" filter="url(#yz-siri-soft)">
+              <path d="M6 50C22 22 38 22 50 50S78 78 94 50C78 36 64 38 50 50S22 64 6 50Z" fill="url(#yz-siri-blue)" opacity=".95"/>
+              <path d="M6 50C22 76 38 78 50 50S78 20 94 50C78 64 64 62 50 50S22 38 6 50Z" fill="url(#yz-siri-pink)" opacity=".95"/>
+              <path d="M10 50C26 32 40 34 50 50S74 68 90 50C74 60 62 58 50 50S26 42 10 50Z" fill="url(#yz-siri-green)" opacity=".9"/>
+            </g>
+            <ellipse class="siri-core" cx="50" cy="50" rx="16" ry="6" fill="url(#yz-siri-core)" opacity=".7"/>
+            <circle cx="50" cy="50" r="47.5" fill="none" stroke="#fff" stroke-opacity=".18"/>
+            <ellipse cx="50" cy="22" rx="28" ry="12" fill="#fff" opacity=".08"/>
+          </svg>
+          <span class="siri-label" aria-hidden="true">Show Yarden</span>
+        </button>
+        <span class="visually-hidden" role="status" aria-live="polite" id="avatar-status"></span>
+      </section>
+
+      <!-- 11. Contact -->
+      <section class="tile tile--contact" data-id="contact" aria-labelledby="ct-h">
+        <img class="ct-avatar" src="assets/yarden-pixel.jpg" alt="" data-avatar>
+        <h2 id="ct-h">Yarden Zafrir</h2>
+        <p>Got a product problem worth untangling?</p>
+        <div class="ct-actions">
+          <a data-email-link href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>mail</span></a>
+          <a href="https://www.linkedin.com/in/yardenzafrir" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><b>in</b><span>linkedin</span></a>
+          <a data-phone-link href="#" aria-label="Call Yarden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>call</span></a>
+          <button type="button" data-vcard aria-label="Save contact card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg><span>save</span></button>
+        </div>
+        <div class="ct-email">
+          <a class="ct-email-link" data-email-link href="#"><small>email</small><span data-email-text>yarden916@gmail.com</span></a>
+          <button type="button" data-copy-email aria-label="Copy email address">
+            <svg class="ct-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+            <svg class="ct-done-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. The short version, for… (moved from the old profile page; tabs in assets/home.js) -->
+      <section class="tile tile--short" data-id="short" aria-labelledby="sv-h">
+        <span class="tile-head"><span class="hm-ic hm-ic--indigo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span id="sv-h">The short version, for</span></span>
+        <div class="sv-tabs" role="tablist" aria-label="Choose your role">
+          <button role="tab" type="button" id="sv-tab-rec" aria-controls="sv-rec" aria-selected="true">Recruiters</button>
+          <button role="tab" type="button" id="sv-tab-hm" aria-controls="sv-hm" aria-selected="false" tabindex="-1">Hiring managers</button>
+          <button role="tab" type="button" id="sv-tab-eng" aria-controls="sv-eng" aria-selected="false" tabindex="-1">Engineers</button>
+        </div>
+        <div class="sv-panel" role="tabpanel" id="sv-rec" aria-labelledby="sv-tab-rec" tabindex="0">
+          <h3>Four years in product design, two of them leading.</h3>
+          <ul class="sv-list">
+            <li>Senior Product Designer at Paradox Security Systems since 2025, across mobile, web, desktop and embedded devices.</li>
+            <li>Hands-on PM and design lead at FACTS (2023–2025): roadmap, feature proposals and product decisions, managing two product designers.</li>
+            <li>Agency and studio work before that, for clients ranging from government offices to consumer brands.</li>
+          </ul>
+        </div>
+        <div class="sv-panel" role="tabpanel" id="sv-hm" aria-labelledby="sv-tab-hm" tabindex="0" hidden>
+          <h3>I already do much of the product work from the design seat.</h3>
+          <ul class="sv-list">
+            <li>Set success criteria before designing, then measured against them: <a href="work/facts-commando.html">FACTS</a>.</li>
+            <li>Built the case for unglamorous investment and won it after several rejections: <a href="work/retina.html">Retina UI</a>.</li>
+            <li>Broke a stalled iteration loop by anchoring decisions in shared principles: <a href="work/hummingbird.html">Hummingbird</a>.</li>
+          </ul>
+        </div>
+        <div class="sv-panel" role="tabpanel" id="sv-eng" aria-labelledby="sv-tab-eng" tabindex="0" hidden>
+          <h3>I design inside the constraints, not around them.</h3>
+          <ul class="sv-list">
+            <li>Simplified the K70M interface to fit a cheaper, more limited code infrastructure: <a href="work/k70m.html">K70M</a>.</li>
+            <li>Documented every trigger, condition and action before designing screens: <a href="work/scenarios.html">Scenarios</a>.</li>
+            <li>Mapped foundation tokens to component tokens so design and code share one language: <a href="work/retina.html">Retina UI</a>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Yarden's studio: the interactive pixel room (embedded from studio/, as in the Framer site).
+           Sandboxed: a same-origin embed that's running stops the page transition to About from playing. -->
+      <section class="tile tile--studio" data-id="studio" aria-label="Yarden's pixel studio">
+        <iframe data-src="studio/index.html" title="Yarden's pixel studio: drag his twin around and visit the stations"></iframe>
+      </section>
+
+      <!-- 4. Where to find me -->
+      <section class="tile tile--switcher" data-id="switcher" aria-label="Where to find me">
+        <p class="tile-head sw-label" aria-live="polite"><span class="sw-label-icon" aria-hidden="true"></span><span class="sw-label-name">LinkedIn</span></p>
+        <div class="sw-cards"></div>
+        <div class="sw-dock" data-own-tabs role="tablist" aria-label="Where to find me">
+          <button class="sw-app is-active" role="tab" aria-selected="true" data-app="linkedin" aria-label="LinkedIn"><svg class="appicon" aria-hidden="true"><use href="#i-linkedin"/></svg></button>
+          <button class="sw-app" role="tab" aria-selected="false" tabindex="-1" data-app="dia" aria-label="Dia"><img src="assets/apps/dia.png" alt=""></button>
+          <button class="sw-app" role="tab" aria-selected="false" tabindex="-1" data-app="files" aria-label="Files"><svg class="appicon" aria-hidden="true"><use href="#i-files"/></svg></button>
+          <button class="sw-app" role="tab" aria-selected="false" tabindex="-1" data-app="podcasts" aria-label="Spotify podcasts"><svg class="appicon" aria-hidden="true"><use href="#i-spotify"/></svg></button>
+        </div>
+      </section>
+
+      <!-- 6. Mail -->
+      <section class="tile tile--newsletter" data-id="newsletter" aria-label="Inbox">
+        <aside class="mail-side">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="mail-app"><svg class="appicon" aria-hidden="true"><use href="#i-mail"/></svg>Mail</span>
+          <small>Favourites</small>
+          <div class="mail-boxes" data-own-tabs role="tablist" aria-label="Mailboxes" aria-orientation="vertical">
+            <button role="tab" aria-selected="true" data-box="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z"/></svg>Inbox<span class="n">8</span></button>
+            <button role="tab" aria-selected="false" tabindex="-1" data-box="kind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Kind words</button>
+            <button role="tab" aria-selected="false" tabindex="-1" data-box="sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3L3 11l7 3 3 7z"/></svg>Sent</button>
+          </div>
+        </aside>
+        <div class="mail-main">
+          <header class="mail-head">
+            <div><b class="mail-title">Inbox</b><span class="mail-sub">8 messages</span></div>
+            <a class="mail-cta" href="https://www.linkedin.com/in/yardenzafrir" target="_blank" rel="noopener">Follow on LinkedIn<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+          </header>
+          <div class="mail-list" role="tabpanel" aria-label="Messages">
+            <!-- Inbox: short notes in Yarden's voice. Each one opens to show the full text. -->
+            <button type="button" class="msg msg--open is-unread" data-box="inbox" aria-expanded="false">
+              <span class="msg-row"><b>Yarden Zafrir</b><time>Pinned</time></span>
+              <span class="msg-subj">A quick intro (before this turns into a meeting)</span>
+              <span class="msg-prev">Hi, I’m Yarden. I work on product, UX, and figuring out what we should build before everyone opens Figma. This site is where I keep some of that work, plus a few things from life outside it. Feel free to look around. I think everything works.</span>
+            </button>
+            <button type="button" class="msg msg--open" data-box="inbox" aria-expanded="false">
+              <span class="msg-row"><b>Yarden Zafrir</b><time>Inbox</time></span>
+              <span class="msg-subj">Re: Can we add just one more setting?</span>
+              <span class="msg-prev">We can. Before we do, can we figure out who needs it, what it changes, and whether it creates 14 new questions elsewhere? Asking for the settings menu.</span>
+            </button>
+            <button type="button" class="msg msg--open" data-box="inbox" aria-expanded="false">
+              <span class="msg-row"><b>Yarden Zafrir</b><time>Meeting invite</time></span>
+              <span class="msg-subj">Project sync · 12:00 PM</span>
+              <span class="msg-prev">Hi all, I’ve put 30 minutes on the calendar to review the flow and agree on next steps. Calendar Tetris has claimed another victim.</span>
+            </button>
+            <button type="button" class="msg msg--open" data-box="inbox" aria-expanded="false">
+              <span class="msg-row"><b>Yarden Zafrir</b><time>Sent</time></span>
+              <span class="msg-subj">Small update: that flow now takes 8 minutes</span>
+              <span class="msg-prev">The design system took a complex flow from about five hours to eight minutes to build. Which means less time rebuilding the same things, and more time for the interesting decisions. A rare meeting-free win.</span>
+            </button>
+            <button type="button" class="msg msg--open" data-box="inbox" aria-expanded="false">
+              <span class="msg-row"><b>Yarden Zafrir</b><time>Inbox</time></span>
+              <span class="msg-subj">Re: Can we fit this into the sprint?</span>
+              <span class="msg-prev">Probably. Let’s agree what “this” includes first, before it quietly becomes three projects wearing a trench coat.</span>
+            </button>
+            <button type="button" class="msg msg--open" data-box="inbox" aria-expanded="false">
+              <span class="msg-row"><b>Yarden Zafrir</b><time>Sent</time></span>
+              <span class="msg-subj">Quick recap and next steps</span>
+              <span class="msg-prev">We agreed to focus on the onboarding issue first. I’ve added owners and dates to the doc so “someone should probably do this” becomes an actual plan.</span>
+            </button>
+            <button type="button" class="msg msg--open" data-box="inbox" aria-expanded="false">
+              <span class="msg-row"><b>Yarden Zafrir</b><time>Inbox</time></span>
+              <span class="msg-subj">What are we trying to improve here?</span>
+              <span class="msg-prev">Before we jump into solutions, can we agree on the problem and how we’ll know it’s getting better? “Make it easier” is a good start, but analytics needs a little more to work with.</span>
+            </button>
+            <button type="button" class="msg msg--open msg--spam" data-box="inbox" aria-expanded="false">
+              <span class="msg-row"><b>Nigerian Prince</b><time>Inbox</time></span>
+              <span class="msg-subj">i hav many money to giv, what your credit card</span>
+            </button>
+            <!-- Kind words: testimonials, word for word as given. Each one opens to show the full text. -->
+            <button type="button" class="msg msg--kind" data-box="kind" aria-expanded="false" hidden>
+              <span class="msg-row"><b>Aviram Lagrisi</b><time>Testimonial</time></span>
+              <span class="msg-subj">Design Lead @ Paradox Security</span>
+              <span class="msg-prev">Yarden is a designer with a strong visual eye and deep UX thinking, who always strives to understand not only the user experience, but also what is best for the product and the business. He brings great energy to the team, a positive attitude, and a genuine drive to move things forward. Working with him is enjoyable, open, and ego-free, which makes him an excellent partner in complex design processes.</span>
+            </button>
+            <button type="button" class="msg msg--kind" data-box="kind" aria-expanded="false" hidden>
+              <span class="msg-row"><b>Moran Yona</b><time>Testimonial</time></span>
+              <span class="msg-subj">CTO @ Paradox Security</span>
+              <span class="msg-prev">I’m happy to recommend Yarden and believe he would be a valuable addition to any product or design team.
+
+I had the opportunity to see the quality of his work and his contribution to our UI/UX team. He demonstrated strong design skills, attention to detail, and a professional, collaborative approach.
+
+He showed a good understanding of both product requirements and user needs, and was able to contribute to clear, practical, and user-friendly design solutions.</span>
+            </button>
+            <button type="button" class="msg msg--kind" data-box="kind" aria-expanded="false" hidden>
+              <span class="msg-row"><b>Boaz Deri</b><time>Testimonial</time></span>
+              <span class="msg-subj">CEO @ FACTS</span>
+              <span class="msg-prev">At a time when the product was still in its early stages, he played a key role in the planning and design of the product, helping transform an evolving idea into a clearer, more intuitive, and functional system.
+
+Working with Yarden was a pleasure. He consistently demonstrated professionalism, responsibility, curiosity, the ability to learn quickly, and integrated seamlessly into a constantly evolving project.
+
+I highly recommend Yarden for any Product Design, UX/UI, or product strategy role. I am confident he will bring significant value to any team he joins.</span>
+            </button>
+            <button type="button" class="msg msg--kind" data-box="kind" aria-expanded="false" hidden>
+              <span class="msg-row"><b>Alex Gold</b><time>Testimonial</time></span>
+              <span class="msg-subj">CEO @ Arcademy</span>
+              <span class="msg-prev">We worked with Yarden to create a design prototype for our product, and it felt like we added a new partner to the team. Yarden guided us, advised us, and built the product's visual language in an exceptional way, and the result was fantastic. Thank you man 🙏</span>
+            </button>
+            <button type="button" class="msg msg--kind" data-box="kind" aria-expanded="false" hidden>
+              <span class="msg-row"><b>Tamir Goren</b><time>Testimonial</time></span>
+              <span class="msg-subj">Full-Stack Developer &amp; Product Owner @ Moosh</span>
+              <span class="msg-prev">Yarden and I worked in the same team for a long time and I got to say that anyone who will get to work with him will get an amazing friend and an exceptional designer!
+
+Always asking questions and trying to get to the source just so the customer will get the best product possible!</span>
+            </button>
+            <button type="button" class="msg msg--kind" data-box="kind" aria-expanded="false" hidden>
+              <span class="msg-row"><b>Kobi Berlinger</b><time>Testimonial</time></span>
+              <span class="msg-subj">Designer @ Moosh</span>
+              <span class="msg-prev">I worked with Yarden for a few months, Yarden is a funny, friendly and caring guy, when I joined the team immediately he helped me get into the spirit of the place and the work, with a smile and a homeristic spirit It's fun to work with him, he has a lot of knowledge and talent, thanks Yarden🙏❤</span>
+            </button>
+            <a class="msg" data-box="sent" data-email-link href="#" hidden>
+              <span class="msg-row"><b>To: you</b><time>Draft</time></span>
+              <span class="msg-subj">Got a product problem? Say hi.</span>
+              <span class="msg-prev">Click to open a new email to me.</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Freeform -->
+      <section class="tile tile--freeform" data-id="freeform" aria-label="Career board">
+        <div class="ff-bar" role="toolbar" aria-label="Freeform board tools">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="ff-title"><svg class="appicon" aria-hidden="true"><use href="#i-freeform"/></svg>Freeform</span>
+          <div class="ff-tools">
+            <button type="button" data-ff="sticky" aria-label="Add a sticky note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v10l-6 6H4z"/><path d="M14 20v-6h6"/></svg></button>
+            <span class="ff-shape-wrap">
+              <button type="button" data-ff="shape" aria-label="Add a shape" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="10" height="12" rx="2"/><circle cx="16" cy="8" r="5"/></svg></button>
+              <span class="ff-shapes" hidden role="menu" aria-label="Shapes">
+                <button type="button" role="menuitem" data-shape="square" aria-label="Square"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor"/></svg></button>
+                <button type="button" role="menuitem" data-shape="circle" aria-label="Circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor"/></svg></button>
+                <button type="button" role="menuitem" data-shape="triangle" aria-label="Triangle"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="currentColor"/></svg></button>
+                <button type="button" role="menuitem" data-shape="star" aria-label="Star"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/></svg></button>
+                <button type="button" role="menuitem" data-shape="bubble" aria-label="Speech bubble"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="currentColor"/></svg></button>
+              </span>
+            </span>
+            <button type="button" data-ff="text" aria-label="Add a text box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 17l4-10 4 10M9.5 13.5h5"/></svg></button>
+            <button type="button" data-ff="photo" aria-label="Add a photo from your device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></button>
+            <button type="button" data-ff="pen" aria-label="Draw with the pen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></button>
+            <input type="file" accept="image/*" class="ff-file" hidden>
+          </div>
+          <div class="ff-tools ff-tools--right">
+            <button type="button" data-ff="undo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+            <button type="button" data-ff="redo" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+            <button type="button" data-ff="reset" aria-label="Reset the board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 3v5.5h5.5"/></svg></button>
+            <button type="button" data-ff="expand" aria-label="Expand the board" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+          </div>
+        </div>
+        <div class="ff-viewport" tabindex="0" aria-label="Career board canvas. Drag to pan.">
+          <div class="ff-world"></div>
+          <svg class="ff-ink" aria-hidden="true"></svg>
+        </div>
+        <div class="ff-zoom" aria-label="Zoom">
+          <button type="button" data-ff="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" data-ff="zoom-reset" aria-label="Zoom to 100%" class="ff-pct">100%</button>
+          <button type="button" data-ff="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" data-ff="zoom-fit" aria-label="Zoom to fit the whole board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </section>
+
+      <!-- 7. Photo booth -->
+      <button class="tile tile--photobooth" type="button" data-id="photobooth" aria-label="Take a selfie. Opens your camera; nothing is saved or uploaded.">
+        <span class="tile-head"><svg class="appicon" aria-hidden="true"><use href="#i-booth"/></svg>Photo Booth</span>
+        <span class="booth-icon" aria-hidden="true"><svg class="appicon" aria-hidden="true"><use href="#i-booth"/></svg></span>
+        <span class="tile-foot"><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></span><span class="chip">📸 Go on, take a selfie</span></span>
+      </button>
+
+      <!-- 8. Photos (photo list and details live in assets/home.js) -->
+      <section class="tile tile--photos" data-id="photos" aria-roledescription="slideshow" aria-label="Photos">
+        <div class="ph-slides"></div>
+        <div class="ph-dots" aria-hidden="true"></div>
+        <span class="ph-app" aria-hidden="true"><span class="petals"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <button class="ph-next" type="button" aria-label="Show next photo"></button>
+        <button class="ph-info-button" type="button" aria-label="Photo details" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+        <div class="ph-info" hidden>
+          <p class="ph-info-date"></p>
+          <div class="ph-info-card"><p class="ph-info-device"></p><p class="ph-info-lens"></p><p class="ph-info-mp"></p></div>
+        </div>
+      </section>
+
+      <!-- 9. Spotify: public playlists (data lives in assets/home.js) -->
+      <section class="tile tile--spotify" data-id="spotify" aria-labelledby="sp-h">
+        <div class="sp-head">
+          <span class="tile-head"><svg class="appicon" aria-hidden="true"><use href="#i-spotify"/></svg><span id="sp-h">Spotify</span></span>
+          <a class="sp-open" href="https://open.spotify.com/user/21ohfznccvwrs3atjmtygftqi/playlists" target="_blank" rel="noopener">Open in Spotify ↗<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+        <div class="sp-hero">
+          <div class="sp-cover" aria-hidden="true"></div>
+          <div class="sp-meta">
+            <small>Personal playlist</small>
+            <strong class="sp-name" dir="auto">Playlist</strong>
+            <span><b>Yarden Zafrir</b> · <span class="sp-count"></span></span>
+          </div>
+          <button class="sp-play" type="button" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
+        </div>
+        <div class="sp-table">
+          <div class="sp-th" aria-hidden="true"><span>#</span><span>Title</span><span>Songs</span></div>
+          <ol class="sp-list"></ol>
+        </div>
+        <div class="sp-player">
+          <div class="sp-now"><span class="sp-cover sp-cover--sm" aria-hidden="true"></span><span><b class="sp-name2" dir="auto">Playlist</b><small>Yarden Zafrir</small></span></div>
+          <div class="sp-ctrls">
+            <button type="button" data-sp="prev" aria-label="Previous playlist"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+            <button type="button" data-sp="toggle" class="sp-pp" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
+            <button type="button" data-sp="next" aria-label="Next playlist"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+          </div>
+          <div class="sp-progress" aria-hidden="true"><i></i></div>
+        </div>
+      </section>
+
+      <!-- 10. Find My: Yarden's thinking route around central Afula (map data © OpenStreetMap contributors) -->
+      <section class="tile tile--findmy" data-id="findmy" aria-label="Map of central Afula showing Yarden's thinking route, a loop along Moshe Sharet, HaNasi Weizmann, Arlozorov, HaBanim and HaKongres HaTzioni">
+        <div class="fm-map" data-src="assets/map-afula.svg"></div>
+        <span class="fm-pin" aria-hidden="true"><span class="fm-halo"></span><img src="assets/yarden-pixel.jpg" alt="" data-avatar></span>
+        <span class="fm-dot" aria-hidden="true"></span>
+        <a class="fm-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+        <div class="fm-card"><img src="assets/yarden-pixel.jpg" alt="" data-avatar><span><b>Yarden Zafrir</b><small>My thinking route</small></span></div>
+        <span class="fm-compass" aria-hidden="true">N</span>
+        <div class="fm-zoom"><button type="button" data-fm="in" aria-label="Zoom in">+</button><button type="button" data-fm="out" aria-label="Zoom out">−</button></div>
+      </section>
+
+      <!-- 3. Office hours (styled as the Calendar "Up Next" widget) -->
+      <section class="tile tile--office" data-id="office" aria-label="Office hours">
+        <div class="ch-head">
+          <div><p class="ch-weekday" data-cal-day>Office hours</p><p class="ch-date" data-cal-date hidden></p></div>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></span>
+        </div>
+        <!-- PLACEHOLDER: topics and availability are examples. Edit them to match the chats you actually offer. -->
+        <ul class="ch-events">
+          <li class="ch-event ch-event--booked"><span class="ch-title">Portfolio review</span><span class="ch-time">Booked</span></li>
+          <li class="ch-event ch-event--booked"><span class="ch-title">Design critique</span><span class="ch-time">Booked</span></li>
+          <li class="ch-event ch-event--open">
+            <button class="ch-slot" type="button" aria-expanded="false" aria-controls="ch-days">
+              <span class="ch-title">Open slot · 30 min</span>
+              <span class="ch-time"><span class="ch-status">Available this week</span><span class="ch-cta" aria-hidden="true">Book it →</span></span>
+              <span class="ch-tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>
+            </button>
+            <div class="ch-days" id="ch-days" inert><div class="ch-days-inner"></div></div>
+          </li>
+        </ul>
+        <p class="ch-foot">Free video chats · product &amp; design</p>
+        <p class="visually-hidden" aria-live="polite"></p>
+      </section>
+
+      <!-- 12. Featured project: Hummingbird, in the same card as on the Projects page -->
+      <a class="tile tile--silicon tile--featured" data-id="silicon" href="work/hummingbird.html" aria-label="Featured project: Hummingbird case study">
+        <span class="ft-text">
+          <span class="ft-eyebrow">Featured project</span>
+          <span class="ft-title">Modernizing a platform nobody wanted to touch</span>
+        </span>
+        <span class="ft-shot" aria-hidden="true"><img src="assets/projects/hummingbird-shot.jpg" alt="" loading="lazy" decoding="async"></span>
+        <span class="fc-bar">
+          <span class="fc-icon ft-icon" aria-hidden="true"><img src="assets/projects/icons/hummingbird.png?v=2" alt=""></span>
+          <span class="fc-txt"><b>Hummingbird</b><small>Case study · Paradox, 2026</small></span>
+          <span class="fc-get" aria-hidden="true">VIEW</span>
+        </span>
+      </a>
+
+      <!-- 13. Books: three covers from the shelf (product, design, money); the full list is on books.html -->
+      <a class="tile tile--books" data-id="books" href="books.html" aria-labelledby="bk-h bk-all"><span class="visually-hidden" id="bk-all">See all books</span>
+        <span class="tile-head"><svg class="appicon" aria-hidden="true"><use href="#i-books"/></svg>Books</span>
+        <span class="arrow arrow--fwd bk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="bk-copy">
+          <h2 id="bk-h">On my shelf</h2>
+          <p>Design, product thinking and money, in English and Hebrew.</p>
+        </div>
+        <div class="bk-shelf" aria-hidden="true">
+          <div class="bk-row">
+            <img class="bk bk--img" src="assets/books/hooked.jpg" alt="" decoding="async">
+            <img class="bk bk--img" src="assets/books/design-of-everyday-things.jpg" alt="" decoding="async">
+            <img class="bk bk--img" src="assets/books/investing-for-the-lazy.jpg" alt="" decoding="async">
+          </div>
+        </div>
+      </a>
+
+      <!-- 13b. Timer: the Retina UI handoff time (moved from the old profile page) -->
+      <a class="tile tile--timer" data-id="timer" href="work/retina.html" aria-labelledby="tm-h tm-v tm-cs"><span class="visually-hidden" id="tm-cs">Retina UI case study</span>
+        <span class="tile-head"><span class="hm-ic hm-ic--orange" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span id="tm-h">Timer</span></span>
+        <span class="arrow arrow--fwd tm-arrow bk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <p class="tm-value" id="tm-v"><span class="visually-hidden">From about 5 hours to about 8 minutes: </span><span aria-hidden="true">~5h <span class="tm-to">→</span> ~8<span class="tm-unit">min</span></span></p>
+        <p class="tm-desc">Time to take a complex flow from design to developer-ready handoff, before and after the Retina UI design system.</p>
+        <span class="fc-bar tm-bar" aria-hidden="true">
+          <span class="fc-icon ft-icon"><img src="assets/projects/icons/retina.png?v=2" alt=""></span>
+          <span class="fc-txt"><b>Retina UI</b><small>Case study · Paradox</small></span>
+          <span class="fc-get">VIEW</span>
+        </span>
+      </a>
+
+      <!-- 14. Shortcut -->
+      <button class="tile tile--shortcut" type="button" data-id="shortcut" data-palette aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K">
+        <span class="kc-keys" aria-hidden="true">
+          <span class="kc-key kc-key--mod"><span class="kc-hint">Press</span><span class="kc-cap" data-mod-glyph>⌘</span></span>
+          <span class="kc-key kc-key--k"><span class="kc-hint">and</span><span class="kc-cap">K</span></span>
+        </span>
+        <span class="kc-tap" aria-hidden="true">Tap to search</span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></span>
+      </button>
+
+      <!-- 15. Live stats (real, local-only numbers for this browser) -->
+      <section class="tile tile--stats" data-id="stats" aria-labelledby="st-h">
+        <div class="st-head"><span class="tile-head"><span class="live-dot" aria-hidden="true"></span><span id="st-h">Live stats</span></span>
+          <a class="arrow arrow--fwd" href="about.html" aria-label="Go to About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <ul class="st-rows">
+          <li><span><b>Your visits</b><small>All time</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-st="visits">1</b><em class="up" data-st="visits-b">first!</em></span></li>
+          <li><span><b>Taps</b><small>This visit</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-st="taps">0</b><em class="flat" data-st="taps-b">tap away</em></span></li>
+          <li><span><b>Time here</b><small>This visit</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-st="time">0:00</b><em class="up" data-st="time-b">live</em></span></li>
+        </ul>
+      </section>
+
+    </div>
+
+    <div class="edit-row">
+      <button class="edit-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/></svg><span>Edit layout</span></button>
+      <button class="reset-btn" type="button" hidden>Reset</button>
+    </div>
+    <p class="edit-hint" hidden>Drag tiles to rearrange them, or tap two tiles to swap.</p>
+  </main>
+
+  <dialog class="booth" aria-label="Photo Booth">
+    <div class="booth-stage">
+      <video playsinline muted></video>
+      <canvas hidden></canvas>
+      <p class="booth-msg" hidden></p>
+    </div>
+    <div class="booth-filters" role="group" aria-label="Filters">
+      <button type="button" data-f="none" aria-pressed="true">Normal</button>
+      <button type="button" data-f="grayscale(1) contrast(1.1)" aria-pressed="false">Mono</button>
+      <button type="button" data-f="grayscale(1) contrast(1.6) brightness(.9)" aria-pressed="false">Noir</button>
+      <button type="button" data-f="sepia(.85) contrast(1.05)" aria-pressed="false">Sepia</button>
+      <button type="button" data-f="saturate(1.8) contrast(1.1)" aria-pressed="false">Vivid</button>
+      <button type="button" data-f="sepia(.3) saturate(1.4) hue-rotate(-12deg) brightness(1.05)" aria-pressed="false">Warm</button>
+      <button type="button" data-f="saturate(1.1) hue-rotate(18deg) brightness(1.05)" aria-pressed="false">Cool</button>
+      <button type="button" data-f="contrast(.85) brightness(1.15) saturate(.7)" aria-pressed="false">Faded</button>
+      <button type="button" data-f="hue-rotate(180deg) saturate(2.4) contrast(1.2)" aria-pressed="false">Thermal</button>
+      <button type="button" data-f="invert(1) grayscale(1) contrast(1.2)" aria-pressed="false">X-ray</button>
+    </div>
+    <div class="booth-ctrls">
+      <button type="button" class="booth-close">Close</button>
+      <button type="button" class="booth-snap" aria-label="Take photo"></button>
+      <span class="booth-note">Stays on your device</span>
+    </div>
+  </dialog>
+
+  <script src="assets/config.js?v=20261205k"></script>
+  <script src="assets/main.js?v=20261205k"></script>
+  <script src="assets/home.js?v=20261205k"></script>
+</body>
+</html>

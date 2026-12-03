@@ -1,0 +1,981 @@
+(function () {
+  "use strict";
+  var cfg = window.SITE_CONFIG || {};
+  var grid = document.getElementById("grid");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (/[?&]still/.test(location.search)) document.documentElement.classList.add("still");
+  var IMG = "https://framerusercontent.com/images/";
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function toast(m) { if (window.showToast) window.showToast(m); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* Arrow-key roving focus for a tablist */
+  function roving(list, onSelect) {
+    var tabs = $$("[role=tab]", list);
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i); });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key, n = null;
+        if (k === "ArrowRight" || k === "ArrowDown") n = (i + 1) % tabs.length;
+        if (k === "ArrowLeft" || k === "ArrowUp") n = (i - 1 + tabs.length) % tabs.length;
+        if (k === "Home") n = 0; if (k === "End") n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); select(n); tabs[n].focus(); }
+      });
+    });
+    function select(i) {
+      tabs.forEach(function (t, j) { t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; t.classList.toggle("is-active", j === i); });
+      onSelect(tabs[i], i);
+    }
+  }
+
+  /* ---------- Layout restore (edit layout) ---------- */
+  var DEFAULT_ORDER = $$(".tile", grid).map(function (t) { return t.dataset.id; });
+  function applyOrder(order) {
+    order.forEach(function (id) { var el = $('[data-id="' + id + '"]', grid); if (el) grid.appendChild(el); });
+    DEFAULT_ORDER.forEach(function (id) { if (order.indexOf(id) < 0) grid.appendChild($('[data-id="' + id + '"]', grid)); });
+  }
+  try { var saved = JSON.parse(store("yz-layout-v7") || "null"); if (Array.isArray(saved)) applyOrder(saved); } catch (e) {}
+  $$(".tile", grid).forEach(function (t, i) { t.style.setProperty("--i", i); });
+
+  /* ---------- Theme toggle sits inside the nav on phones ---------- */
+  var themeBtn = $(".theme-toggle"), nav = $(".topnav"), mqPhone = window.matchMedia("(max-width: 640px)");
+  function placeTheme() {
+    if (mqPhone.matches) { nav.insertBefore(themeBtn, nav.firstChild); themeBtn.classList.add("in-nav"); }
+    else { document.body.insertBefore(themeBtn, nav); themeBtn.classList.remove("in-nav"); }
+  }
+  placeTheme(); mqPhone.addEventListener ? mqPhone.addEventListener("change", placeTheme) : mqPhone.addListener(placeTheme);
+
+  /* ---------- Placeholder links ---------- */
+  $$("[data-placeholder-link]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); toast("Coming soon"); });
+  });
+
+  /* ---------- 2. Avatar: Siri swaps the drawing for Yarden's photo ---------- */
+  (function () {
+    var tile = $(".tile--avatar"), drawing = $(".avatar-pixel", tile);   // starts on the photo; Siri swaps in the drawing and back
+    var button = $(".siri-button", tile), label = $(".siri-label", tile), bar = $(".siri-bar", tile);
+    var text = $(".siri-text", tile), status = $("#avatar-status");
+
+    var LOOKS = {
+      photo: { prompt: "Show Yarden", done: "Siri showed Yarden’s photo.", button: "Ask Siri to show the pixel portrait again", label: "Show pixel art" },
+      pixel: { prompt: "Show the pixel portrait", done: "Back to the pixel portrait of Yarden.", button: "Ask Siri to show Yarden", label: "Show Yarden" }
+    };
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? Math.min(ms, 200) : ms); }); }
+
+    // Sounds, made with the browser's synthesiser (only after the button press allows audio)
+    var actx = null;
+    function audio() {
+      if (!actx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; actx = new C(); }
+      if (actx.state === "suspended") actx.resume();
+      return actx;
+    }
+    function tones(notes, vol) {
+      var ctx = audio(); if (!ctx) return;
+      var out = ctx.createGain(); out.gain.value = vol; out.connect(ctx.destination);
+      notes.forEach(function (n) {
+        var t = ctx.currentTime + n[1], o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+        o.connect(g).connect(out); o.start(t); o.stop(t + 0.55);
+      });
+    }
+    var noise = null;
+    function tick(deep) {
+      if (!actx) return;
+      if (!noise) {
+        noise = actx.createBuffer(1, Math.floor(actx.sampleRate * 0.015), actx.sampleRate);
+        var d = noise.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+      }
+      var s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+      s.buffer = noise; f.type = "bandpass"; f.frequency.value = (deep ? 1500 : 2600) * (0.9 + Math.random() * 0.2); f.Q.value = 1.4;
+      g.gain.value = deep ? 0.22 : 0.16; s.connect(f).connect(g).connect(actx.destination); s.start();
+    }
+    function chime() { tones([[523.25, 0], [783.99, 0.1]], 0.16); }
+    function sparkle() { tones([[1046.5, 0], [1318.5, 0.08], [1568, 0.16]], 0.08); }
+
+    function settle(next) {
+      var look = LOOKS[next];
+      tile.dataset.look = next;
+      try { sessionStorage.setItem("yz-look", next); } catch (e) {}   // the About portrait shows the same look
+      button.setAttribute("aria-label", look.button);
+      button.setAttribute("aria-pressed", String(next === "photo"));
+      label.textContent = look.label;
+      // Screen readers hear about the picture that's showing
+      drawing.alt = next === "photo" ? "" : "Pixel-art portrait of Yarden";
+      $(".avatar-photo", tile).alt = next === "photo" ? "Photo of Yarden" : "";
+      if (window.yzSetAvatars) window.yzSetAvatars(next);   // the map pin, contact card and the rest follow
+    }
+
+    settle(tile.dataset.look);   // labels match the look the page opened on (pixel art when coming back from About with it showing)
+
+    // Pause the logo while off screen; the first time the tile is seen, slide the label out as a hint
+    var hinted = false;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        var e = en[0];
+        tile.classList.toggle("is-away", !e.isIntersecting);
+        if (e.intersectionRatio >= 0.6 && !hinted && !tile.classList.contains("was-used")) {
+          hinted = true;
+          setTimeout(function () { tile.classList.add("is-hinting"); }, 1500);
+          setTimeout(function () { tile.classList.remove("is-hinting"); }, 4500);
+        }
+      }, { threshold: [0, 0.6] }).observe(tile);
+    }
+
+    function type(words) {
+      bar.classList.add("has-text");
+      if (reduce) { text.textContent = words; return Promise.resolve(); }
+      text.textContent = "";
+      var i = 0;
+      return new Promise(function (done) {
+        (function step() {
+          if (i >= words.length) return done();
+          var ch = words[i++]; text.textContent += ch; tick(ch === " ");
+          setTimeout(step, 45 + Math.random() * 55 + (ch === " " ? 50 : 0));
+        })();
+      });
+    }
+
+    var busy = false;
+    button.addEventListener("click", function () {
+      if (busy) return;
+      busy = true;
+      tile.classList.add("was-used");
+      tile.classList.remove("is-hinting");
+      var next = tile.dataset.look === "photo" ? "pixel" : "photo", look = LOOKS[next];
+      status.textContent = "";
+      // 1. Siri wakes: chime, glow round the edge, the bar slides up
+      chime();
+      tile.classList.add("is-busy", "to-" + next, "is-asking");
+      wait(600)
+        // 2. The request is typed, then sent
+        .then(function () { return type(look.prompt); })
+        .then(function () { return wait(400); })
+        .then(function () { bar.classList.add("is-sent"); tick(true); return wait(220); })
+        // 3. The bar slides away and the picture shimmers while Siri thinks
+        .then(function () { tile.classList.remove("is-asking"); tile.classList.add("is-making"); return wait(1600); })
+        // 4. The new look fades in
+        .then(function () { settle(next); tile.classList.remove("is-making"); if (next === "photo") sparkle(); return wait(900); })
+        // 5. Siri goes away; the button comes back offering the other direction
+        .then(function () {
+          tile.classList.remove("is-busy", "to-" + next);
+          bar.classList.remove("has-text", "is-sent");
+          text.textContent = "";
+          status.textContent = look.done;
+          busy = false;
+        });
+    });
+  })();
+
+  /* ---------- 3. Office hours ---------- */
+  // Calendar "Up Next" widget. Pressing the open slot (or anywhere else on the tile) opens a
+  // picker of the next three working days (Sunday to Thursday). Each day is an email link;
+  // picking one shows a tick ("requested") for a moment, then opens the email.
+  (function () {
+    var tile = $(".tile--office"), tz = "Asia/Jerusalem", now = new Date();
+    function part(d, o) { return new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: tz }, o)).format(d); }
+    $("[data-cal-day]", tile).textContent = part(now, { weekday: "long" });
+    var date = $("[data-cal-date]", tile); date.textContent = part(now, { day: "numeric" }); date.hidden = false;
+
+    var slot = $(".ch-event--open", tile), button = $(".ch-slot", slot), title = $(".ch-title", slot);
+    var status = $(".ch-status", slot), days = $(".ch-days", slot), announcer = $("[aria-live]", tile);
+    var email = cfg.email || "";
+
+    var d = new Date(now), n = 0;
+    while (n < 3) {
+      d = new Date(d.getTime() + 864e5);
+      var wd = part(d, { weekday: "short" });
+      if (wd === "Fri" || wd === "Sat") continue;   // Israeli work week
+      n++;
+      (function (day) {
+        var long = part(day, { weekday: "long", day: "numeric", month: "long" });
+        var subj = encodeURIComponent("Video chat: " + long + " (via your website)");
+        var body = encodeURIComponent("Hi Yarden,\n\nI'd like the open slot on " + long + ". Here's what I'm working on:\n\n");
+        var a = document.createElement("a");
+        a.className = "ch-day";
+        a.href = "mailto:" + email + "?subject=" + subj + "&body=" + body;
+        a.setAttribute("aria-label", "Email Yarden to book " + long);
+        a.innerHTML = '<span class="ch-day-name">' + part(day, { weekday: "short" }) + '</span><span class="ch-day-num">' + part(day, { day: "numeric" }) + "</span>";
+        a.addEventListener("click", function (e) { e.preventDefault(); request(day, a.href); });
+        days.firstElementChild.appendChild(a);
+      })(d);
+    }
+
+    function setOpen(open) {
+      slot.classList.toggle("is-open", open);
+      tile.classList.toggle("is-picking", open);
+      button.setAttribute("aria-expanded", String(open));
+      days.inert = !open;
+    }
+    function isOpen() { return slot.classList.contains("is-open"); }
+    function request(day, href) {
+      setOpen(false);
+      slot.classList.add("is-sent");
+      title.textContent = part(day, { weekday: "short", day: "numeric" }) + " requested";
+      status.textContent = "Yarden will reply by email";
+      announcer.textContent = title.textContent + ". Your email app will open to send the request.";
+      button.focus();
+      setTimeout(function () { window.location.href = href; }, reduce ? 0 : 700);
+    }
+    button.addEventListener("click", function () { setOpen(!isOpen()); });
+    // The rest of the tile works as a big button too
+    tile.addEventListener("click", function (e) { if (!e.target.closest("a, button")) setOpen(!isOpen()); });
+    tile.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) { setOpen(false); button.focus(); } });
+    document.addEventListener("click", function (e) { if (isOpen() && !tile.contains(e.target)) setOpen(false); });
+  })();
+
+  /* ---------- 4. Where to find me (app switcher) ---------- */
+  (function () {
+    var LI = cfg.linkedin || "https://www.linkedin.com/in/yardenzafrir";
+    var LI_ICON = '<svg class="sw-fav" aria-hidden="true"><use href="#i-linkedin"/></svg>';
+    // LinkedIn posts (they used to live in the Mail tile's inbox)
+    var posts = [
+      ["The business layer of UX design", "https://www.linkedin.com/posts/yardenzafrir_%D7%94%D7%A8%D7%95%D7%91%D7%93-%D7%94%D7%A2%D7%A1%D7%A7%D7%99-%D7%91%D7%A2%D7%99%D7%A6%D7%95%D7%91-ux-%D7%99%D7%90-%D7%90%D7%9C%D7%9C%D7%94-%D7%9B%D7%9E%D7%94-%D7%98%D7%95%D7%91-activity-7292942126911311873-oMV-"],
+      ["What a failed interview taught me about edge cases", "https://www.linkedin.com/posts/yardenzafrir_%D7%90%D7%99%D7%9A-%D7%A8%D7%90%D7%99%D7%95%D7%9F-%D7%A9%D7%A0%D7%9B%D7%A9%D7%9C-%D7%9C%D7%99%D7%9E%D7%93-%D7%90%D7%95%D7%AA%D7%99-%D7%A2%D7%9C-%D7%9E%D7%A7%D7%A8%D7%99-%D7%A7%D7%A6%D7%94-activity-7295032964583743489-At-u"],
+      ["How UX can save lives off-screen", "https://www.linkedin.com/posts/yardenzafrir_%D7%90%D7%99%D7%9A-%D7%97%D7%95%D7%95%D7%99%D7%99%D7%AA-%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9-%D7%99%D7%9B%D7%95%D7%9C%D7%94-%D7%9C%D7%94%D7%A6%D7%99%D7%9C-%D7%97%D7%99%D7%99%D7%9D-%D7%9E%D7%97%D7%95%D7%A5-%D7%9C%D7%9E%D7%A1%D7%9A-activity-7102213038417620992-zai0"],
+      ["Getting industry-ready right after a design course", "https://www.linkedin.com/posts/yardenzafrir_%D7%90%D7%99%D7%9A-%D7%9C%D7%94%D7%AA%D7%9B%D7%95%D7%A0%D7%9F-%D7%9C%D7%AA%D7%A2%D7%A9%D7%99%D7%99%D7%94-%D7%99%D7%A9%D7%A8-%D7%90%D7%97%D7%A8%D7%99-%D7%A7%D7%95%D7%A8%D7%A1-%D7%A2%D7%99%D7%A6%D7%95%D7%91-activity-7396150683630112768-XgDd"]
+    ].map(function (p) { return { icon: LI_ICON, t: p[0], u: "linkedin.com/posts/yardenzafrir", h: p[1] }; });
+    // Podcasts: add up to 3 shows from Spotify here ({ t, u, h, img }).
+    var PODCASTS = window.SW_PODCASTS || [];
+    var APPS = {
+      linkedin: { name: "LinkedIn", icon: '<svg class="appicon"><use href="#i-linkedin"/></svg>', cards: posts.concat([
+        { icon: LI_ICON, t: "Yarden Zafrir · Senior Product Designer", u: "linkedin.com/in/yardenzafrir", h: LI }]) },
+      dia: { name: "Dia", icon: '<img src="assets/apps/dia.png" alt="">', cards: [
+        { icon: '<img class="sw-fav" src="assets/apps/photopea.png" alt="">', t: "Photopea: free online photo editor", u: "photopea.com", h: "https://www.photopea.com/" },
+        { icon: '<img class="sw-fav" src="assets/apps/mobbin.png" alt="">', t: "Mobbin: real-world UI patterns", u: "mobbin.com", h: "https://mobbin.com/" },
+        { icon: '<img class="sw-fav" src="assets/apps/excalidraw.png" alt="">', t: "Excalidraw: whiteboard sketches", u: "excalidraw.com", h: "https://excalidraw.com/" }] },
+      files: { name: "Files", icon: '<svg class="appicon"><use href="#i-files"/></svg>', cards: [
+        { icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-pdf"/></svg>', t: "Yarden Zafrir – CV.pdf", u: "PDF document · opens in a new tab", h: cfg.cv || "about.html" },
+        { icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-folder"/></svg>', t: "Case studies", u: "5 items · product & design work", h: "projects.html" },
+        { icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-folder"/></svg>', t: "Design portfolio", u: "yardenzafrir.net", h: "https://yardenzafrir.net/" }] },
+      podcasts: { name: "Spotify", icon: '<svg class="appicon"><use href="#i-spotify"/></svg>', cards: PODCASTS.length ? PODCASTS.map(function (p) {
+        return { icon: '<img class="sw-fav sw-fav--cover" src="' + p.img + '" alt="">', t: p.t, u: p.u, h: p.h };
+      }) : [{ icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-spotify"/></svg>', t: "Podcasts I listen to", u: "Coming soon", h: "" }] }
+    };
+    var tile = $(".tile--switcher"), cards = $(".sw-cards", tile), dock = $(".sw-dock", tile);
+    var labelIcon = $(".sw-label-icon", tile), labelName = $(".sw-label-name", tile), label = $(".sw-label", tile);
+
+    // One panel per app, so switching is a simple class toggle (like the reference)
+    cards.innerHTML = Object.keys(APPS).map(function (key) {
+      return '<div class="sw-panel" data-app="' + key + '">' + APPS[key].cards.map(function (c, k) {
+        var ext = /^https?:/.test(c.h), tag = c.h ? "a" : "div";
+        return "<" + tag + ' class="sw-card" style="--k:' + k + '"' + (c.h ? ' href="' + esc(c.h) + '"' : "") + (ext ? ' target="_blank" rel="noopener"' : "") + ">" +
+          '<span class="sw-card-title">' + c.icon + '<span class="sw-card-text" dir="auto">' + esc(c.t) + "</span></span>" +
+          '<span class="sw-card-url">' + esc(c.u) + "</span></" + tag + ">";
+      }).join("") + "</div>";
+    }).join("");
+
+    function caret(btn) {
+      var r = btn.getBoundingClientRect(), base = cards.getBoundingClientRect();
+      tile.style.setProperty("--caret-x", (r.left + r.width / 2 - base.left) + "px");
+    }
+    function show(key, btn, animate) {
+      var a = APPS[key];
+      $$(".sw-panel", cards).forEach(function (p) { p.classList.toggle("is-active", p.dataset.app === key); });
+      var active = $('.sw-panel[data-app="' + key + '"]', cards); if (active) active.scrollLeft = 0;
+      labelIcon.innerHTML = a.icon; labelName.textContent = a.name;
+      if (animate && !reduce) {
+        label.classList.remove("is-swapping"); void label.offsetWidth; label.classList.add("is-swapping");
+        btn.classList.remove("is-launching"); void btn.offsetWidth; btn.classList.add("is-launching");
+      }
+      caret(btn);
+    }
+    var first = true;
+    roving(dock, function (tab) { show(tab.dataset.app, tab, !first); first = false; });
+    // roving() only calls back on interaction, so draw the first state now
+    show("linkedin", $('.sw-app[data-app="linkedin"]', dock), false);
+    first = false;
+    $$(".sw-app", dock).forEach(function (b) { b.addEventListener("animationend", function () { b.classList.remove("is-launching"); }); });
+    window.addEventListener("resize", function () { var b = $(".sw-app.is-active", dock); if (b) caret(b); });
+  })();
+
+  /* ---------- 5. Mail ---------- */
+  (function () {
+    var titles = { inbox: ["Inbox", "8 messages"], kind: ["Kind words", "From people I’ve worked with"], sent: ["Sent", "Your turn"] };
+    roving($(".mail-boxes"), function (tab) {
+      var box = tab.dataset.box;
+      $$(".mail-list .msg").forEach(function (m) { m.hidden = m.dataset.box !== box; });
+      $(".mail-title").textContent = titles[box][0]; $(".mail-sub").textContent = titles[box][1];
+      $(".mail-list").scrollTop = 0;
+    });
+    // Kind words and inbox notes: click one to read it in full, click again to fold it
+    $$(".msg--kind, .msg--open").forEach(function (m) {
+      m.addEventListener("click", function () {
+        var open = m.getAttribute("aria-expanded") !== "true";
+        m.setAttribute("aria-expanded", String(open));
+        if (open) m.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      });
+    });
+  })();
+
+  /* ---------- 6. Freeform career board ---------- */
+  (function () {
+    var tile = $(".tile--freeform"), vp = $(".ff-viewport", tile), world = $(".ff-world", tile), ink = $(".ff-ink", tile);
+    var pct = $(".ff-pct", tile), file = $(".ff-file", tile), shapeMenu = $(".ff-shapes", tile), shapeBtn = $('[data-ff="shape"]', tile);
+    var view = { x: 0, y: 0, z: 1 }, history = [], future = [], penOn = false;
+    var X0 = 60, YR = 300; // 2022 sits at x=60, each year is 300px wide
+    function yx(y) { return X0 + (y - 2022) * YR; }
+    var ROLES = [
+      { co: "MOOSH", ic: "M", c: "#7c5cf5", role: "UX/UI Designer", from: 2022.6, to: 2023.3, dates: "2022 – 2023" },
+      { co: "IRITA", ic: "I", c: "#3d9cf5", role: "Product Designer", from: 2023.3, to: 2023.75, dates: "2023" },
+      { co: "FACTS", ic: "FC", c: "#ff7a45", role: "Lead Product Designer", from: 2023.75, to: 2025.2, dates: "2023 – 2025 · led 2 designers" },
+      { co: "Paradox Security Systems", ic: "P", c: "#e5484d", role: "Senior Product Designer", from: 2025.2, to: 2026.9, dates: "2025 – now" }
+    ];
+    var SIDE = [
+      { t: "HackerU", s: "UX/UI course · 2022", x: 2022.1 },
+      { t: "Technion", s: "Studies · 2024", x: 2024.2 },
+      { t: "Hebrew posts", s: "Writing about UX & product", x: 2025.3 }
+    ];
+    function el(cls, x, y, html, fixed) {
+      var d = document.createElement("div"); d.className = "ff-el " + cls; d.style.left = x + "px"; d.style.top = y + "px";
+      d.innerHTML = html; if (fixed) d.dataset.fixed = "1"; world.appendChild(d); return d;
+    }
+    function build() {
+      world.innerHTML = ""; ink.innerHTML = ""; history = []; future = [];
+      el("ff-label", yx(2022), 26, "Design · 2022 – now", true);
+      ROLES.forEach(function (r, i) {
+        el("ff-card", yx(r.from), 50 + (i % 2) * 14, '<div class="co"><i style="background:' + r.c + '">' + r.ic + "</i><span><b>" + r.role + "</b>" + r.co + "</span></div>" + r.dates);
+        el("ff-bar-role", yx(r.from), 190, r.role, true).style.cssText += ";width:" + (yx(r.to) - yx(r.from) - 6) + "px;background:" + r.c;
+      });
+      el("ff-axis", yx(2022) - 20, 250, "", true).style.width = (yx(2027) - yx(2022) + 40) + "px";
+      for (var y = 2022; y <= 2026; y++) el("ff-year", yx(y), 262, String(y), true);
+      el("ff-label", yx(2022), 300, "On the side", true);
+      SIDE.forEach(function (s) { el("ff-card", yx(s.x), 322, "<div class='co'><span><b>" + s.t + "</b>" + s.s + "</span></div>"); });
+      var st = el("ff-sticky", yx(2026) + 10, 330, '<span class="grip"></span><span contenteditable="true" spellcheck="false">Next up: product management 🚀</span>');
+      st.style.transform = "rotate(3deg)";
+      home();
+    }
+    function apply() {
+      world.style.transform = "translate(" + view.x + "px," + view.y + "px) scale(" + view.z + ")";
+      ink.style.transform = world.style.transform; ink.style.transformOrigin = "0 0";
+      pct.textContent = Math.round(view.z * 100) + "%";
+    }
+    function fit() {
+      var w = vp.clientWidth || 600, h = vp.clientHeight || 240, bw = yx(2027) + 40, bh = 440;
+      view.z = Math.max(.3, Math.min(1, Math.min(w / bw, h / bh)));
+      view.x = (w - bw * view.z) / 2; view.y = Math.max(0, (h - bh * view.z) / 2);
+      apply();
+    }
+    function home() {
+      var h = vp.clientHeight || 240;
+      view.z = Math.max(.6, Math.min(1, h / 300)); view.x = 0; view.y = -10 * view.z;
+      apply();
+    }
+    function zoomBy(f, cx, cy) {
+      var nz = Math.max(.25, Math.min(2.5, view.z * f));
+      cx = cx == null ? vp.clientWidth / 2 : cx; cy = cy == null ? vp.clientHeight / 2 : cy;
+      view.x = cx - (cx - view.x) * (nz / view.z); view.y = cy - (cy - view.y) * (nz / view.z); view.z = nz; apply();
+    }
+    function toWorld(cx, cy) { var r = vp.getBoundingClientRect(); return { x: (cx - r.left - view.x) / view.z, y: (cy - r.top - view.y) / view.z }; }
+    function centre() { var r = vp.getBoundingClientRect(); return toWorld(r.left + r.width / 2, r.top + r.height / 2); }
+    function record(node) { history.push(node); future = []; }
+
+    // Pan, drag and draw
+    var drag = null;
+    vp.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      var item = e.target.closest(".ff-el");
+      if (penOn) {
+        var p = toWorld(e.clientX, e.clientY), path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M" + p.x + " " + p.y); ink.appendChild(path);
+        drag = { mode: "pen", path: path, d: "M" + p.x + " " + p.y };
+      } else if (item && !item.dataset.fixed) {
+        if (e.target.closest("[contenteditable]") && !e.target.classList.contains("grip")) return;
+        drag = { mode: "move", el: item, sx: e.clientX, sy: e.clientY, ox: parseFloat(item.style.left), oy: parseFloat(item.style.top) };
+      } else {
+        drag = { mode: "pan", sx: e.clientX, sy: e.clientY, ox: view.x, oy: view.y }; vp.classList.add("is-panning");
+      }
+      vp.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    vp.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      if (drag.mode === "pan") { view.x = drag.ox + e.clientX - drag.sx; view.y = drag.oy + e.clientY - drag.sy; apply(); }
+      else if (drag.mode === "move") { drag.el.style.left = drag.ox + (e.clientX - drag.sx) / view.z + "px"; drag.el.style.top = drag.oy + (e.clientY - drag.sy) / view.z + "px"; }
+      else { var p = toWorld(e.clientX, e.clientY); drag.d += " L" + p.x.toFixed(1) + " " + p.y.toFixed(1); drag.path.setAttribute("d", drag.d); }
+    });
+    function end() { if (drag && drag.mode === "pen") record(drag.path); drag = null; vp.classList.remove("is-panning"); }
+    vp.addEventListener("pointerup", end); vp.addEventListener("pointercancel", end);
+    vp.addEventListener("wheel", function (e) {
+      if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault();
+      var r = vp.getBoundingClientRect(); zoomBy(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+    vp.addEventListener("keydown", function (e) {
+      var s = 40, m = { ArrowLeft: [s, 0], ArrowRight: [-s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] }[e.key];
+      if (m && !e.target.isContentEditable) { e.preventDefault(); view.x += m[0]; view.y += m[1]; apply(); }
+    });
+
+    var SHAPES = {
+      square: '<rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor"/>', circle: '<circle cx="12" cy="12" r="9" fill="currentColor"/>',
+      triangle: '<path d="M12 3l10 18H2z" fill="currentColor"/>', star: '<path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z" fill="currentColor"/>',
+      bubble: '<path d="M3 4h18v12H10l-6 5v-5H3z" fill="currentColor"/>'
+    };
+    var colors = ["#ffe066", "#ffb3c7", "#b8f0c2", "#b3dcff", "#e0c8ff"], ci = 0;
+    function add(kind, extra) {
+      var c = centre(), x = c.x - 60 + (Math.random() * 40 - 20), y = c.y - 50 + (Math.random() * 30 - 15), n;
+      if (kind === "sticky") { n = el("ff-sticky", x, y, '<span class="grip"></span><span contenteditable="true" spellcheck="false">Type here…</span>'); n.style.background = colors[ci++ % colors.length]; n.style.transform = "rotate(" + (Math.random() * 6 - 3).toFixed(1) + "deg)"; }
+      if (kind === "text") n = el("ff-text", x, y, '<span contenteditable="true" spellcheck="false">Text</span>');
+      if (kind === "shape") n = el("ff-shape", x, y, '<svg viewBox="0 0 24 24">' + SHAPES[extra] + "</svg>");
+      if (kind === "photo") n = el("ff-photo", x, y, '<img alt="" src="' + extra + '">');
+      record(n);
+      var ed = $("[contenteditable]", n); if (ed) { ed.focus(); document.execCommand && document.execCommand("selectAll", false, null); }
+    }
+    function setPen(on) { penOn = on; vp.classList.toggle("is-pen", on); $('[data-ff="pen"]', tile).setAttribute("aria-pressed", on); }
+    function closeShapes() { shapeMenu.hidden = true; shapeBtn.setAttribute("aria-expanded", "false"); }
+    tile.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ff],[data-shape]"); if (!b) return;
+      if (b.dataset.shape) { add("shape", b.dataset.shape); closeShapes(); return; }
+      var a = b.dataset.ff;
+      if (a !== "shape") closeShapes();
+      if (a === "sticky" || a === "text") add(a);
+      else if (a === "shape") { shapeMenu.hidden = !shapeMenu.hidden; shapeBtn.setAttribute("aria-expanded", !shapeMenu.hidden); }
+      else if (a === "photo") file.click();
+      else if (a === "pen") setPen(!penOn);
+      else if (a === "undo") { var n = history.pop(); if (n) { n.remove(); future.push(n); } }
+      else if (a === "redo") { var m = future.pop(); if (m) { (m.tagName.toLowerCase() === "path" ? ink : world).appendChild(m); history.push(m); } }
+      else if (a === "reset") { setPen(false); build(); }
+      else if (a === "zoom-in") zoomBy(1.2); else if (a === "zoom-out") zoomBy(1 / 1.2);
+      else if (a === "zoom-reset") { view.z = 1; view.x = 0; view.y = -10; apply(); }
+      else if (a === "zoom-fit") fit();
+      else if (a === "expand") {
+        var on = !grid.classList.contains("is-ff-expanded");
+        grid.classList.toggle("is-ff-expanded", on); tile.classList.toggle("is-expanded", on);
+        b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Collapse the board" : "Expand the board");
+        setTimeout(on ? fit : home, 60);
+      }
+    });
+    file.addEventListener("change", function () {
+      var f = file.files && file.files[0]; if (!f) return;
+      add("photo", URL.createObjectURL(f)); file.value = "";
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeShapes(); if (penOn) setPen(false); } });
+    build();
+    if (window.ResizeObserver) { var lastW = 0; new ResizeObserver(function () { var w = vp.clientWidth; if (Math.abs(w - lastW) > 20) { lastW = w; home(); } }).observe(vp); }
+  })();
+
+  /* ---------- 7. Photo booth ---------- */
+  (function () {
+    var dlg = $(".booth"), video = $("video", dlg), canvas = $("canvas", dlg), msg = $(".booth-msg", dlg), stage = $(".booth-stage", dlg), snap = $(".booth-snap", dlg), stream = null;
+    function stop() { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    function say(t) { msg.textContent = t; msg.hidden = !t; }
+    $(".tile--photobooth").addEventListener("click", function () {
+      if (grid.classList.contains("is-editing")) return;
+      canvas.hidden = true; video.hidden = false; snap.disabled = true; say("Waiting for your camera…");
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say("Your browser can’t open the camera here."); return; }
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false }).then(function (s) {
+        stream = s; video.srcObject = s; video.play(); say(""); snap.disabled = false;
+      }, function () { say("No camera access. That’s fine, you look great anyway."); });
+    });
+    // Size the stage to the camera's real shape, so there are no empty bars
+    video.addEventListener("loadedmetadata", function () {
+      if (video.videoWidth && video.videoHeight) stage.style.aspectRatio = video.videoWidth + " / " + video.videoHeight;
+    });
+    // Filters: shown live on the video, and baked into the snapshot
+    var filter = "none";
+    $$(".booth-filters button", dlg).forEach(function (b) {
+      b.addEventListener("click", function () {
+        filter = b.dataset.f;
+        $$(".booth-filters button", dlg).forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        video.style.filter = filter;
+        if (!canvas.hidden) redraw();
+      });
+    });
+    var bakes = "filter" in CanvasRenderingContext2D.prototype;
+    function redraw() {
+      var c = canvas.getContext("2d");
+      c.filter = bakes ? filter : "none"; c.drawImage(video.hidden && canvas.dataset.snap ? snapImg : video, 0, 0);
+      canvas.style.filter = bakes ? "" : filter; // older Safari: show it through CSS instead
+    }
+    var snapImg = document.createElement("canvas");
+    snap.addEventListener("click", function () {
+      if (!stream) return;
+      if (!canvas.hidden) { canvas.hidden = true; video.hidden = false; snap.setAttribute("aria-label", "Take photo"); return; }
+      canvas.width = snapImg.width = video.videoWidth; canvas.height = snapImg.height = video.videoHeight;
+      snapImg.getContext("2d").drawImage(video, 0, 0); // the unfiltered frame, so the filter can still change after the shot
+      canvas.dataset.snap = "1"; video.hidden = true; redraw();
+      canvas.hidden = false; video.hidden = true; snap.setAttribute("aria-label", "Retake");
+      stage.classList.remove("flash"); void stage.offsetWidth; stage.classList.add("flash");
+    });
+    $(".booth-close", dlg).addEventListener("click", function () { dlg.close ? dlg.close() : dlg.removeAttribute("open"); });
+    dlg.addEventListener("close", stop);
+  })();
+
+  /* ---------- 8. Photos ---------- */
+  // Slideshow like the iOS Photos widget. Each photo can carry its real details:
+  //   loc    where it was taken, shown in the 📍 pill        e.g. "Abel Tasman, New Zealand"
+  //   date   "YYYY-MM-DD"                                     e.g. "2019-02-25"
+  //   device camera or phone                                   e.g. "Apple iPhone 13 Pro"
+  //   lens   lens and aperture                                e.g. "Wide Camera — 26 mm f1.5"
+  //   mp     megapixels (number)                              e.g. 12
+  // PLACEHOLDER: the copies of these photos on the web have no camera data left in them, so these are
+  // empty for now. Fill them in (or send the original files and they can be read from them).
+  // The ⓘ button only appears for photos that have at least one detail; empty lines are hidden.
+  (function () {
+    var PHOTOS = [
+      { f: "GaKXGJsXXeS95eKpKOGEkTxefOM.jpeg", alt: "Yarden and a companion in front of a fairytale castle", cap: "🏰 Castle day out", loc: "", date: "", device: "", lens: "", mp: null },
+      { f: "8T1FMaLau23IyXmfbGOV7XsU.jpeg", alt: "Yarden presenting designs on a large screen in a meeting room", cap: "🖥️ Presenting designs", loc: "", date: "", device: "", lens: "", mp: null },
+      { f: "ovGtckwASxkZDMm7pw3QGnc.jpg", alt: "A photo from Yarden’s camera roll", cap: "📷 Camera roll", loc: "", date: "", device: "", lens: "", mp: null },
+      { f: "scMyXYHwfMLnxcPeXlfmSIEVI.webp", alt: "A photo from Yarden’s camera roll", cap: "📷 Camera roll", loc: "", date: "", device: "", lens: "", mp: null },
+      { f: "mQXEHUtSWAaRmTWYPTYurAlwpTQ.webp", alt: "A photo from Yarden’s camera roll", cap: "📷 Camera roll", loc: "", date: "", device: "", lens: "", mp: null },
+      { f: "FeLdyYMleYsPaksvNOagMzGLA.jpg", alt: "A photo from Yarden’s camera roll", cap: "📷 Camera roll", loc: "", date: "", device: "", lens: "", mp: null },
+      { f: "cUW7CnlxKeQWTNU7iV0c2xES4I.jpg", alt: "A photo from Yarden’s camera roll", cap: "📷 Camera roll", loc: "", date: "", device: "", lens: "", mp: null }
+    ];
+    var tile = $(".tile--photos"), slides = $(".ph-slides", tile), dots = $(".ph-dots", tile);
+    var infoBtn = $(".ph-info-button", tile), info = $(".ph-info", tile), i = 0, open = false, timer;
+
+    // "2019-02-25" → "Monday 25th February 2019"
+    function niceDate(iso) {
+      var p = iso.split("-").map(Number), d = new Date(p[0], p[1] - 1, p[2]), n = p[2];
+      var suf = (n % 10 === 1 && n !== 11) ? "st" : (n % 10 === 2 && n !== 12) ? "nd" : (n % 10 === 3 && n !== 13) ? "rd" : "th";
+      return d.toLocaleDateString("en-GB", { weekday: "long" }) + " " + n + suf + " " + d.toLocaleDateString("en-GB", { month: "long" }) + " " + p[0];
+    }
+
+    slides.innerHTML = PHOTOS.map(function (p, k) {
+      return '<figure class="ph-slide' + (k ? "" : " is-active") + '"><img ' + (k > 1 ? "data-src" : "src") + '="' + IMG + p.f + '?scale-down-to=1024" alt="' + esc(p.alt) + '" decoding="async">' +
+        "<figcaption>" + esc(p.loc ? "📍 " + p.loc : p.cap) + "</figcaption></figure>";
+    }).join("");
+    dots.innerHTML = PHOTOS.map(function (_, k) { return "<span" + (k ? "" : ' class="is-active"') + "></span>"; }).join("");
+    var figs = $$(".ph-slide", tile), dotEls = $$("span", dots);
+
+    function fetchPhoto(fig) { var im = $("img[data-src]", fig); if (im) { im.src = im.dataset.src; im.removeAttribute("data-src"); } }
+    function setOpen(v) { open = v; info.hidden = !v; infoBtn.setAttribute("aria-expanded", String(v)); tile.classList.toggle("is-showing-info", v); }
+    function fillInfo() {
+      var p = PHOTOS[i], lines = {
+        ".ph-info-date": p.date && niceDate(p.date), ".ph-info-device": p.device,
+        ".ph-info-lens": p.lens, ".ph-info-mp": p.mp && p.mp + " MP"
+      };
+      Object.keys(lines).forEach(function (sel) { var el = $(sel, info); el.textContent = lines[sel] || ""; el.hidden = !lines[sel]; });
+      $(".ph-info-card", info).hidden = !(p.device || p.lens || p.mp);
+      var has = !!(p.date || p.device || p.lens || p.mp);
+      infoBtn.hidden = !has; tile.classList.toggle("has-info", has);
+      if (!has) setOpen(false);
+    }
+    function show(n) {
+      i = (n + PHOTOS.length) % PHOTOS.length;
+      fetchPhoto(figs[i]); fetchPhoto(figs[(i + 1) % figs.length]);
+      figs.forEach(function (f, k) { f.classList.toggle("is-active", k === i); });
+      dotEls.forEach(function (d, k) { d.classList.toggle("is-active", k === i); });
+      fillInfo();
+    }
+    function auto() { clearInterval(timer); if (!reduce) timer = setInterval(function () { if (!open) show(i + 1); }, 4500); }
+    show(0); auto();
+    $(".ph-next", tile).addEventListener("click", function () { show(i + 1); auto(); });
+    infoBtn.addEventListener("click", function () { setOpen(!open); });
+    tile.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) { setOpen(false); infoBtn.focus(); } });
+    tile.addEventListener("mouseenter", function () { clearInterval(timer); });
+    tile.addEventListener("mouseleave", auto);
+  })();
+
+  /* ---------- 9. Spotify: Yarden's public playlists ---------- */
+  (function () {
+    var LISTS = [
+      { id: "1a2GsN3ovpTnZwJeYLF8H8", n: "לילות ג׳אז אר-דקו שנות ה80", c: "86", img: "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72cc872b1ce31ece6f9f677646d" },
+      { id: "6vrkUgicuLp8Y3QYVMQkPf", n: "ג׳אז לערב בבית עם כוס יין", c: "92", img: "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c5476a1304e24cb732e423765" },
+      { id: "4Sy7L7bx6MWK2skuJmAp81", n: "ג׳אז הארנב", c: "76", img: "https://mosaic.scdn.co/640/ab67616d00001e023e2013dc628576de57cd8462ab67616d00001e025ad07f59a7dd3d6641ba0807ab67616d00001e0297ad9375a2402988516531ecab67616d00001e02efdd47b5b18077a407a2fc0d" },
+      { id: "5rh7YecHQSO4CtpvTlfSxR", n: "יאללה בואו נקפל אבל עם אווירה", c: "11", img: "https://mosaic.scdn.co/640/ab67616d00001e020d4097f733a9a2487c8e9cc5ab67616d00001e021d087a4740cfffbe4c16ef8aab67616d00001e02b0cb345930806c6a1eb1c050ab67616d00001e02c7ed51b9dc1014285cae2ae2" },
+      { id: "6xYE5JOkUdk2VI0OmWLDpJ", n: "סיבוב בלילה גשום רחוק מהבית", c: "33", img: "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72cb56b9cc3d78607dae722deed" },
+      { id: "280eFlOISgDdW4VYknsEbf", n: "EMO PHASE TRIGGER", c: "91", img: "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c3aea4a2384e324fcf59de471" },
+      { id: "1nU06ZQTKhdWtpZ98nuRiP", n: "Kaliya Leyom Ha'Ahava", c: "22", img: "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c971db3abb4708ea477046926" },
+      { id: "7cFOxDQs63lpnQ0Cu9e0kU", n: "יום שישי, 14:32 בצהריים", c: "100+", img: "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c9c4834845ccc48399e1fd484" },
+      { id: "0zB1CkjXWJgKnz4eeTaYhV", n: "Mix 2020", c: "44", img: "https://mosaic.scdn.co/640/ab67616d00001e02031296fef505043ebae9bcacab67616d00001e02ac575e11bed7a52bdaea89ddab67616d00001e02c94066aaf359f3a51d093441ab67616d00001e02cb38b8c34c09972fa8d3ca77" },
+      { id: "3PGN6h2t9fMWlk5DJKFeJE", n: "תביא ת'חארבו דארב", c: "47", img: "https://mosaic.scdn.co/640/ab67616d00001e0224cea5106615b7acdc096e62ab67616d00001e02372e0c9b431497359000dc40ab67616d00001e02a662b86376cd6a1f97235d55ab67616d00001e02e8aba11e9b5e9265994469d8" },
+      { id: "74xWYD7zvFVyG33J4EqmVI", n: "פלייליסט לנסיעות לילה מאוחרות", c: "45", img: "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c03497fd6171faea30036e4f4" },
+      { id: "0wSxuegaRmcrKlwujUADkk", n: "סיבוב דאווין", c: "66", img: "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c54afe1ca7399d3b3f6a89aae" },
+      { id: "2bFZHnbsT3u2TuASqXqbgM", n: "הארדקור מטאל הפחדות לא לבעלי לב חלש ורגישות לגלוטן בע\"מ", c: "250", img: "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c0b370bbc9c0a15102fdf0a7e" },
+      { id: "59h9r2v7exve0MPNgg88kC", n: "מרסדס בנד של וודו", c: "13", img: "https://mosaic.scdn.co/640/ab67616d00001e0278d81f1cca7068d3c969aae1ab67616d00001e02a7e10ea95063c6c23737c39fab67616d00001e02cf1f4183e662472c9eb2a850ab67616d00001e02d8280fad33d50e4453f4fc9b" },
+      { id: "77C6cIb8jnjMT6fVdcZHbm", n: "ימים רגועים בשנות השמונים", c: "76", img: "https://mosaic.scdn.co/640/ab67616d00001e020d47dd60341975a31a64ca5aab67616d00001e0218510fc3c3a97d910f5b4205ab67616d00001e024608c0e83ba873a98cc460acab67616d00001e02b796a6281aea52d69ed31b80" },
+      { id: "7Af1EssHxRmrD1ZSNXx2uA", n: "מת על מטאל", c: "149", img: "https://mosaic.scdn.co/640/ab67616d00001e020ce52f4ba340a1e459e6a978ab67616d00001e022c8ceb2f9b28109b36d07bc4ab67616d00001e02347c0a40c1e3f0c890a6d9d6ab67616d00001e02c65f8d04502eeddbdd61fa71" },
+      { id: "45AUKPzofGp1ANqPuFsjEP", n: "מאמו מאמו אה אה", c: "20", img: "https://mosaic.scdn.co/640/ab67616d00001e021b241ad401cce4e62aadfcf3ab67616d00001e02508b835b5dd68662ec44646aab67616d00001e0266a74de4b48539c8153b8ea1ab67616d00001e02e7dd15a884b28a3d10d91120" },
+      { id: "1VhJOXgvglHlbvjFHUofEY", n: "הורים מטריאל", c: "92", img: "https://mosaic.scdn.co/640/ab67616d00001e021a2e4290b83a4c810d019fcdab67616d00001e0231539dc49b964e11ccc239a7ab67616d00001e02f4b17fd54436e996751943dbab67616d00001e02fa4c18fdbd1bf1a39b7b794f" },
+      { id: "67MjUEtn6lPQ8LIgeJuRul", n: "נהג חדש", c: "8", img: "https://mosaic.scdn.co/640/ab67616d00001e0248763c87997be5de64a88dfbab67616d00001e027084456470ec4f5680b2ba15ab67616d00001e02b9fefd17a50526e979076913ab67616d00001e02e044383b1e22b432541ca31c" },
+      { id: "01hmDGT1ZxbnULQHWFFEeC", n: "3DG For The Soul", c: "91", img: "https://mosaic.scdn.co/640/ab67616d00001e025d4bd2c345c95e847b586403ab67616d00001e02a3718617be6d4e106fbe7ad5ab67616d00001e02c28cddd9617ad1b21ec01920ab67616d00001e02e773763694ac5eb7f2aa0a37" },
+      { id: "6PweBvPAtGaISSZu0xgT62", n: "מחרוזות מרנינות ביהודית צחה", c: "89", img: "https://mosaic.scdn.co/640/ab67616d00001e020e925b55d5b56399e80d699cab67616d00001e02327594d3482ad13a254a7aa7ab67616d00001e02bf602fcb8e5e638c4f6f88d1ab67616d00001e02f337a0cffb00955a005a7d2d" }
+    ];
+    var FALLBACK = ["#7a2b4a", "#27406b", "#5b4a1f", "#6b3a12", "#3b2a6b", "#1f5b4a"];
+    var tile = $(".tile--spotify"), list = $(".sp-list", tile), box = $(".sp-table", tile), bar = $(".sp-progress i", tile);
+    var cur = 0, playing = !reduce, prog = 0, last = 0, colors = {};
+    function url(l) { return "https://open.spotify.com/playlist/" + l.id; }
+    function cover(l) { return 'url("' + l.img + '") center / cover, #333'; }
+    list.innerHTML = LISTS.map(function (l, k) {
+      return '<li><button type="button" data-k="' + k + '" aria-label="Play ' + esc(l.n) + '">' +
+        '<span class="num">' + (k + 1) + '</span><span class="art" style="background-image:url(&quot;' + l.img + '&quot;)"></span>' +
+        '<span><b dir="auto">' + esc(l.n) + '</b><small>Yarden Zafrir</small></span><span class="cnt">' + esc(l.c) + "</span></button></li>";
+    }).join("");
+
+    // Tint the header with the cover's average colour; falls back to a preset if the image can't be read.
+    function tint(l, k) {
+      if (colors[l.id]) { tile.style.setProperty("--sp", colors[l.id]); return; }
+      tile.style.setProperty("--sp", FALLBACK[k % FALLBACK.length]);
+      var im = new Image(); im.crossOrigin = "anonymous";
+      im.onload = function () {
+        try {
+          var c = document.createElement("canvas"); c.width = c.height = 8;
+          var x = c.getContext("2d"); x.drawImage(im, 0, 0, 8, 8);
+          var d = x.getImageData(0, 0, 8, 8).data, r = 0, g = 0, b = 0, n = d.length / 4, f = 0.72;
+          for (var i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+          colors[l.id] = "rgb(" + Math.round(r / n * f) + "," + Math.round(g / n * f) + "," + Math.round(b / n * f) + ")";
+          if (LISTS[cur] === l) tile.style.setProperty("--sp", colors[l.id]);
+        } catch (e) { /* cross-origin image: keep the fallback */ }
+      };
+      im.src = l.img;
+    }
+    function renderNum() {
+      $$("button", list).forEach(function (b, k) {
+        b.classList.toggle("is-current", k === cur);
+        $(".num", b).innerHTML = k === cur ? '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' : String(k + 1);
+      });
+    }
+    function setPlaying(p) {
+      playing = p; tile.classList.toggle("is-paused", !p);
+      $$(".sp-play, .sp-pp", tile).forEach(function (b) { b.setAttribute("aria-label", p ? "Pause" : "Play"); });
+      renderNum();
+    }
+    function pick(k, scroll) {
+      cur = (k + LISTS.length) % LISTS.length; prog = 0;
+      var l = LISTS[cur];
+      tile.style.setProperty("--cover", cover(l)); tint(l, cur);
+      $(".sp-name", tile).textContent = l.n; $(".sp-name2", tile).textContent = l.n;
+      $(".sp-count", tile).textContent = l.c ? l.c + " songs" : "Playlist";
+      $(".sp-open", tile).setAttribute("href", url(l));
+      renderNum();
+      if (scroll) { var row = list.children[cur]; box.scrollTop = Math.max(0, row.offsetTop - list.offsetTop - 8); }
+    }
+    list.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; pick(+b.dataset.k); setPlaying(true); });
+    tile.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-sp], .sp-play"); if (!b) return;
+      var a = b.dataset.sp || "toggle";
+      if (a === "toggle") setPlaying(!playing);
+      if (a === "next") pick(cur + 1, true);
+      if (a === "prev") pick(cur - 1, true);
+    });
+    (function frame(t) {
+      if (playing && last) { prog += (t - last) / 30000; if (prog >= 1) pick(cur + 1, true); }
+      last = t; bar.style.width = (prog * 100).toFixed(2) + "%"; requestAnimationFrame(frame);
+    })(0);
+    pick(0); setPlaying(playing);
+  })();
+
+  /* ---------- 10. Find My: walk the thinking route ---------- */
+  (function () {
+    var tile = $(".tile--findmy"), map = $(".fm-map", tile), pin = $(".fm-pin", tile), dot = $(".fm-dot", tile);
+    var route, walked, len = 0, t0 = null, LOOP = 48000;          // one lap every 48 s
+    var zoom = 1, zoomTo = 1, pan = { x: 0, y: 0 }, panTo = { x: 0, y: 0 };
+    fetch(map.dataset.src).then(function (r) { return r.text(); }).then(function (svg) {
+      map.innerHTML = svg;
+      route = $(".fm-route", map);
+      len = route.getTotalLength();
+      // A second copy of the route draws the part already walked
+      walked = route.cloneNode(); walked.setAttribute("class", "fm-walked");
+      route.parentNode.insertBefore(walked, route.nextSibling);
+      walked.style.strokeDasharray = len + " " + len;
+      tile.classList.add("is-ready");
+      requestAnimationFrame(frame);
+    }).catch(function () { tile.classList.add("is-ready"); });
+
+    function toTile(p) {
+      var svg = route.ownerSVGElement, r = tile.getBoundingClientRect();
+      var pt = svg.createSVGPoint(); pt.x = p.x; pt.y = p.y; pt = pt.matrixTransform(svg.getScreenCTM());
+      return { x: pt.x - r.left, y: pt.y - r.top, w: r.width, h: r.height };
+    }
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var f = reduce ? 0.12 : ((ts - t0) % LOOP) / LOOP, d = f * len;
+      walked.style.strokeDashoffset = String(len - d);
+
+      // Camera: ease the zoom, and pan just enough to keep the pin (which sits above the dot) inside the tile
+      zoom += (zoomTo - zoom) * (reduce ? 1 : 0.12);
+      map.style.transform = "translate(" + pan.x.toFixed(1) + "px," + pan.y.toFixed(1) + "px) scale(" + zoom.toFixed(3) + ")";
+      var p = toTile(route.getPointAtLength(d));
+      var pinH = p.w < 200 ? 56 : 70, side = 28, bottom = 56;
+      var dx = Math.max(0, side - p.x) - Math.max(0, p.x - (p.w - side));
+      var dy = Math.max(0, pinH - p.y) - Math.max(0, p.y - (p.h - bottom));
+      var limX = p.w * (0.2 + 0.7 * (zoom - 1)), limY = p.h * (0.2 + 0.7 * (zoom - 1));
+      panTo.x = Math.max(-limX, Math.min(limX, panTo.x + dx));
+      panTo.y = Math.max(-limY, Math.min(limY, panTo.y + dy));
+      pan.x += (panTo.x - pan.x) * (reduce ? 1 : 0.08);
+      pan.y += (panTo.y - pan.y) * (reduce ? 1 : 0.08);
+
+      dot.style.transform = pin.style.transform = "translate(" + p.x.toFixed(1) + "px," + p.y.toFixed(1) + "px)";
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    function redraw() { if (route && reduce) { frame(0); frame(0); } }
+    window.addEventListener("resize", redraw);
+    $$("[data-fm]", tile).forEach(function (b) {
+      b.addEventListener("click", function () {
+        zoomTo = Math.max(1, Math.min(2.6, zoomTo * (b.dataset.fm === "in" ? 1.3 : 1 / 1.3)));
+        if (zoomTo === 1) panTo = { x: 0, y: 0 };
+        redraw();
+      });
+    });
+  })();
+
+  /* ---------- 11. Contact: save vCard ---------- */
+  $("[data-vcard]").addEventListener("click", function () {
+    var v = ["BEGIN:VCARD", "VERSION:3.0", "N:Zafrir;Yarden;;;", "FN:Yarden Zafrir", "TITLE:Senior Product Designer",
+      cfg.email && cfg.email.indexOf("example.com") < 0 ? "EMAIL:" + cfg.email : "", cfg.phone ? "TEL:" + cfg.phone : "",
+      "URL:https://yardenzafrir.net/", "END:VCARD"].filter(Boolean).join("\r\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" })); a.download = "yarden-zafrir.vcf";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast("Contact card saved");
+  });
+
+  /* ---------- 14. Shortcut ---------- */
+  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  if (!isMac) { $(".kc-key--mod").classList.add("is-word"); $$("[data-mod-glyph]").forEach(function (k) { k.textContent = "Ctrl"; }); }
+  document.addEventListener("keydown", function (e) {
+    // Press the matching keycap on the ⌘K tile while the real keys are held
+    var key = e.key === "Meta" || e.key === "Control" ? ".kc-key--mod" : e.key.toLowerCase() === "k" ? ".kc-key--k" : null;
+    if (key) $(key).classList.add("is-down");
+  });
+  document.addEventListener("keyup", function (e) {
+    var key = e.key === "Meta" || e.key === "Control" ? ".kc-key--mod" : e.key.toLowerCase() === "k" ? ".kc-key--k" : null;
+    if (key) $(key).classList.remove("is-down");
+    if (e.key === "Meta" || e.key === "Control") $$(".kc-key").forEach(function (k) { k.classList.remove("is-down"); });
+  });
+  window.addEventListener("blur", function () { $$(".kc-key").forEach(function (k) { k.classList.remove("is-down"); }); });
+  // Copy email: swap the copy icon for a tick for a moment
+  var copyBtn = $(".ct-email [data-copy-email]");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    copyBtn.classList.add("is-copied");
+    setTimeout(function () { copyBtn.classList.remove("is-copied"); }, 1600);
+  });
+
+  /* ---------- 15. Live stats (this browser only) ---------- */
+  (function () {
+    var visits = (parseInt(store("yz-visits"), 10) || 0) + 1; store("yz-visits", visits);
+    var taps = 0, t0 = Date.now();
+    function set(k, v) { var n = $('[data-st="' + k + '"]'); if (n) n.textContent = v; return n; }
+    set("visits", visits); set("visits-b", visits === 1 ? "first!" : "+1 today");
+    grid.addEventListener("click", function (e) {
+      if (e.target.closest(".tile--stats")) return;
+      taps++; var n = set("taps", taps); n.classList.remove("bump"); void n.offsetWidth; n.classList.add("bump");
+      var b = set("taps-b", "+" + taps); b.className = "up";
+    });
+    setInterval(function () { var s = Math.floor((Date.now() - t0) / 1000); set("time", Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0")); }, 1000);
+  })();
+
+  /* ---------- Edit layout: drag a tile to move it (tapping two tiles to swap still works) ---------- */
+  (function () {
+    var btn = $(".edit-btn"), reset = $(".reset-btn"), hint = $(".edit-hint"), picked = null;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var d = null, justDragged = false, raf = 0;
+    function save() { store("yz-layout-v7", JSON.stringify($$(".tile", grid).map(function (t) { return t.dataset.id; }))); }
+    function editing() { return grid.classList.contains("is-editing"); }
+    function unpick() { if (picked) { picked.classList.remove("is-picked"); picked = null; } }
+    btn.addEventListener("click", function () {
+      var on = !editing();
+      grid.classList.toggle("is-editing", on); btn.setAttribute("aria-pressed", on);
+      $("span", btn).textContent = on ? "Done" : "Edit layout"; reset.hidden = !on; hint.hidden = !on;
+      unpick();
+    });
+
+    // FLIP: move the DOM, then animate every other tile from where it was to where it lands
+    function rects() { var m = new Map(); $$(".tile", grid).forEach(function (t) { m.set(t, t.getBoundingClientRect()); }); return m; }
+    function flip(before, skip) {
+      if (reduce.matches) return;
+      $$(".tile", grid).forEach(function (t) {
+        if (t === skip) return;
+        var o = before.get(t), n = t.getBoundingClientRect(); if (!o) return;
+        var dx = o.left - n.left, dy = o.top - n.top;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+        t.animate([{ transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" });
+      });
+    }
+    reset.addEventListener("click", function () { var r = rects(); applyOrder(DEFAULT_ORDER); flip(r); save(); toast("Layout reset"); });
+
+    // Tap fallback (and keyboard Enter): tap one tile, then another, to swap them
+    grid.addEventListener("click", function (e) {
+      if (!editing()) return;
+      var t = e.target.closest(".tile"); if (!t) return;
+      e.preventDefault(); e.stopPropagation();
+      if (justDragged) { justDragged = false; return; }
+      if (!picked) { picked = t; t.classList.add("is-picked"); return; }
+      if (picked !== t) {
+        var r = rects(), a = picked, b = t, marker = document.createElement("i");
+        grid.insertBefore(marker, a); grid.insertBefore(a, b); grid.insertBefore(b, marker); marker.remove(); flip(r); save();
+      }
+      unpick();
+    }, true);
+
+    // Drag: a mouse or pen starts after a small move; touch starts after a short press, so a swipe still scrolls the page
+    function place() {
+      if (!d) return;
+      var slot = d.el.getBoundingClientRect();     // includes the current translate
+      var lx = slot.left - d.tx, ly = slot.top - d.ty; // the tile's own grid slot
+      d.tx = d.px - d.gx - lx; d.ty = d.py - d.gy - ly;
+      d.el.style.transform = "translate(" + d.tx + "px," + d.ty + "px) scale(1.03)";
+    }
+    function over(x, y) {
+      var hit = null;
+      $$(".tile", grid).forEach(function (t) {
+        if (t === d.el) return;
+        var r = t.getBoundingClientRect();
+        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) hit = t;
+      });
+      return hit;
+    }
+    function reorder() {
+      var t = over(d.px, d.py);
+      if (!t) { d.last = null; return; }
+      if (t === d.last) return;
+      d.last = t;
+      var tiles = $$(".tile", grid), from = tiles.indexOf(d.el), to = tiles.indexOf(t), r = rects();
+      grid.insertBefore(d.el, from < to ? t.nextSibling : t);
+      flip(r, d.el); place();
+    }
+    function tick() { // scroll the page when the tile is held near the top or bottom edge
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function step() {
+        if (!d || !d.on) return;
+        var edge = 70, v = 0;
+        if (d.py < edge) v = -Math.ceil((edge - d.py) / 6);
+        else if (d.py > innerHeight - edge) v = Math.ceil((d.py - (innerHeight - edge)) / 6);
+        if (v) { window.scrollBy(0, v); place(); reorder(); }
+        raf = requestAnimationFrame(step);
+      });
+    }
+    function start() {
+      unpick();
+      d.on = true; d.el.classList.add("is-dragging"); grid.classList.add("is-dragging-tile");
+      var r = d.el.getBoundingClientRect(); d.gx = d.sx - r.left; d.gy = d.sy - r.top; d.tx = 0; d.ty = 0;
+      if (d.touch && navigator.vibrate) navigator.vibrate(10);
+      place(); tick();
+    }
+    function finish() {
+      if (!d) return;
+      var el = d.el, was = d.on; clearTimeout(d.timer); cancelAnimationFrame(raf); d = null;
+      if (!was) return;
+      justDragged = true; setTimeout(function () { justDragged = false; }, 0);
+      var from = el.style.transform; el.style.transform = "";
+      el.classList.remove("is-dragging"); grid.classList.remove("is-dragging-tile");
+      if (!reduce.matches) el.animate([{ transform: from }, { transform: "none" }], { duration: 240, easing: "cubic-bezier(.2,.9,.3,1)" });
+      save();
+    }
+    grid.addEventListener("pointerdown", function (e) {
+      if (!editing() || e.button > 0) return;
+      var t = e.target.closest(".tile"); if (!t) return;
+      d = { el: t, id: e.pointerId, sx: e.clientX, sy: e.clientY, px: e.clientX, py: e.clientY, on: false, last: null, touch: e.pointerType === "touch" };
+      if (d.touch) d.timer = setTimeout(function () { if (d && !d.on) start(); }, 280);
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!d || e.pointerId !== d.id) return;
+      d.px = e.clientX; d.py = e.clientY;
+      if (!d.on) {
+        var moved = Math.abs(d.px - d.sx) + Math.abs(d.py - d.sy);
+        if (d.touch) { if (moved > 10) { clearTimeout(d.timer); d = null; } return; } // a swipe: let the page scroll
+        if (moved > 6) start(); else return;
+      }
+      place(); reorder();
+    });
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
+    // While a tile is held by touch, keep the page from scrolling under it
+    grid.addEventListener("touchmove", function (e) { if (d && d.on) e.preventDefault(); }, { passive: false });
+    grid.addEventListener("contextmenu", function (e) { if (editing()) e.preventDefault(); });
+    grid.addEventListener("dragstart", function (e) { if (editing()) e.preventDefault(); });
+  })();
+
+  /* ---------- App switcher: reach every card with a mouse wheel or by dragging ---------- */
+  $$(".sw-panel").forEach(function (p) {
+    // A vertical wheel scrolls the cards sideways, until the row reaches its end
+    p.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      var max = p.scrollWidth - p.clientWidth;
+      if (max <= 0 || (e.deltaY < 0 && p.scrollLeft <= 0) || (e.deltaY > 0 && p.scrollLeft >= max - 1)) return;
+      e.preventDefault();
+      p.scrollLeft += e.deltaY;
+    }, { passive: false });
+    // Drag with the mouse; a real drag doesn't open the card under the pointer
+    var down = null, moved = false;
+    p.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = { x: e.clientX, left: p.scrollLeft }; moved = false;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) > 5) { moved = true; p.classList.add("is-dragging"); }
+      if (moved) p.scrollLeft = down.left - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (!down) return;
+      down = null;
+      setTimeout(function () { p.classList.remove("is-dragging"); }, 0);
+    });
+    p.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    p.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  });
+
+  /* ---------- Yarden's studio: the room is designed 440px tall, so scale it to fill the tile's height ---------- */
+  (function () {
+    var tile = $(".tile--studio"), frame = tile && $("iframe", tile), ROOM_H = 440;
+    if (!frame) return;
+    function fit() {
+      var w = tile.clientWidth, h = tile.clientHeight, s, ty = 0;
+      if (w < 600) {
+        // Phones: keep the room's own narrow layout (about 400px wide) and crop the empty wall above and floor below
+        s = Math.min(1, w / 400); ty = (h - ROOM_H * s) / 2;
+        frame.style.width = (w / s) + "px"; frame.style.height = ROOM_H + "px";
+      } else {
+        s = h / ROOM_H;
+        frame.style.width = (w / s) + "px"; frame.style.height = (h / s) + "px";
+      }
+      frame.style.transform = "translateY(" + ty + "px) scale(" + s + ")";
+    }
+    fit();
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(tile); else window.addEventListener("resize", fit);
+    // An iframe still loading when this page appears cancels the page transition (the portrait
+    // flying back from About), so the room only starts loading once the page is up and settled.
+    function blank() { return !frame.getAttribute("src") || frame.getAttribute("src") === "about:blank"; }
+    function load() { if (blank()) frame.src = frame.dataset.src; }
+    function afterReveal() { Promise.resolve(window.yzReveal).then(load, load); }
+    if (document.readyState === "complete") afterReveal(); else window.addEventListener("load", afterReveal);
+    // Back here from the browser's page cache (the room was unloaded on the way out): reload it once the transition is over
+    window.addEventListener("pagereveal", function (e) {
+      if (!blank()) return;
+      Promise.resolve(e.viewTransition && e.viewTransition.finished).then(load, load);
+    });
+    // The loaded room also cancels the transition on the way OUT, so links to the site's other pages
+    // swap it for a blank page first (a frame or two), then leave
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target && a.target !== "_self" || a.hasAttribute("download") || a.origin !== location.origin) return;
+      if (a.pathname === location.pathname || blank()) return;   // same page (anchors) or no room loaded
+      e.preventDefault();
+      var gone = false, go = function () { if (!gone) { gone = true; location.href = a.href; } };
+      frame.addEventListener("load", go, { once: true });
+      setTimeout(go, 150);
+      frame.src = "about:blank";
+    });
+  })();
+})();
+
+
+/* The short version, for…: tabs for recruiters, hiring managers and engineers (arrow keys move between them) */
+(function () {
+  "use strict";
+  var list = document.querySelector(".sv-tabs");
+  if (!list) return;
+  var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(t); });
+    t.addEventListener("keydown", function (e) {
+      var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
+      if (j === null) return;
+      e.preventDefault(); select(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
+})();

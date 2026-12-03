@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K70M keypad — Yarden Zafrir</title>
+  <meta name="description" content="K70M, the successor to Paradox’s TM70 wall keypad: framing a seconds-long product, trading rich concepts for what cheaper hardware could ship, and de-risking the core security flow early.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23111'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("yz-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/styles.css?v=20261205k">
+  <link rel="stylesheet" href="../assets/home.css?v=20261205k">
+  <link rel="stylesheet" href="../assets/projects.css?v=20261205k">
+  <link rel="stylesheet" href="../assets/case.css?v=20261205k">
+  <link rel="stylesheet" href="../assets/pres.css?v=20261205k">
+</head>
+<body class="home case-page" data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+
+  <nav class="topnav" aria-label="Main">
+    <a class="topnav-link" href="../index.html">Home</a>
+    <a class="topnav-link" href="../about.html">About</a>
+    <a class="topnav-link" href="../writing.html">Writing</a>
+    <a class="topnav-link is-active" href="../projects.html" aria-current="page">Projects</a>
+    <a class="topnav-link" href="../archive.html">Archive</a>
+    <a class="topnav-link" href="../about.html" data-email-link>Contact<span class="dot" aria-hidden="true"></span></a>
+  </nav>
+
+  <main class="cs2" id="main">
+    <article>
+      <a class="cs2-back" href="../projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Projects</a>
+
+      <header class="cs2-head">
+        <span class="cs2-icon cs2-icon--logo cs2-icon--lg" style="--cs-lb:#ffffff" aria-hidden="true"><img src="../assets/projects/icons/k70m.png?v=2" alt=""></span>
+        <div class="cs2-head-text">
+          <h1>K70M</h1>
+          <p class="cs2-sub">Designing for seconds, on hardware built to a price</p>
+          <p class="cs2-meta">Paradox Security Systems · Wall keypad · 2026</p>
+          <div class="cs2-actions">
+            <button class="cs2-btn" type="button" data-read-mode="full" data-jump="#story">Read the story</button>
+            <button class="cs2-btn cs2-btn--soft" type="button" data-read-mode="summary" data-jump="#story">Quick summary</button>
+          </div>
+        </div>
+      </header>
+
+      <dl class="cs2-facts">
+          <div><dt>Replaces</dt><dd class="cs2-fact-value">TM70</dd><dd class="cs2-fact-note">a long-standing Paradox keypad</dd></div>
+          <div><dt>Device</dt><dd class="cs2-fact-value">Keypad</dd><dd class="cs2-fact-note">wall-mounted touchscreen</dd></div>
+          <div><dt>Interactions</dt><dd class="cs2-fact-value">Seconds</dd><dd class="cs2-fact-note">used in passing, often under pressure</dd></div>
+          <div><dt>Product areas</dt><dd class="cs2-fact-value">3</dd><dd class="cs2-fact-note">security, alarms, settings</dd></div>
+          <div><dt>Validation</dt><dd class="cs2-fact-value">On device</dd><dd class="cs2-fact-note">flows tested on the keypad</dd></div>
+          <div><dt>Year</dt><dd class="cs2-fact-value">2026</dd><dd class="cs2-fact-note">Paradox Security Systems</dd></div>
+      </dl>
+
+      <section class="cs2-section" aria-labelledby="cs2-preview">
+        <h2 id="cs2-preview">Preview</h2>
+        <div class="cs2-preview">
+          <figure class="cs2-shot cs2-shot--img">
+            <button class="cs-fig-btn" type="button" data-full="../assets/work/k70m/hero.jpg">
+              <img src="../assets/work/k70m/hero.jpg" alt="The K70M home screen: armed, disarmed and stay states for four areas, two outputs, camera thumbnails and a bottom navigation bar" width="2000" height="1333" decoding="async" fetchpriority="high">
+              <span class="visually-hidden">View larger</span>
+            </button>
+          </figure>
+          <div class="cs2-swatch" style="--cs-bg:#1c1c1e;--cs-sink:#ffffff"><span class="cs2-eyebrow">The problem</span><p>Replace a keypad people had used for years, on cheaper hardware, without breaking their habits.</p></div>
+          <div class="cs2-swatch cs2-swatch--plain"><span class="cs2-eyebrow">The outcome</span><p>A focused product that ships on the new hardware, with core security, alarm and settings flows validated on the real keypad.</p></div>
+        </div>
+      </section>
+
+      <div class="cs2-section-head cs2-story-head" id="story">
+        <h2 id="cs2-story-h">The story</h2>
+        <div class="segmented" role="group" aria-label="Reading mode">
+          <button type="button" data-read-mode="summary" aria-pressed="false">Summary</button>
+          <button type="button" data-read-mode="full" aria-pressed="true">Full story</button>
+        </div>
+      </div>
+
+      <div class="cs2-cols">
+        <section class="cs2-section cs2-story" aria-labelledby="cs2-story-h">
+          <p class="cs2-lede">The K70M is Paradox’s new flagship wall keypad, the successor to the TM70. It had to modernize a device people relied on every day, run on cheaper hardware, and keep years of user and installer habits intact. My work was as much about framing the problem, choosing trade-offs and sequencing the risk as it was about screens.</p>
+          <ol class="cs2-chapters" aria-label="Chapters">
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#discovery">Discovery</a></li>
+            <li><a href="#principles">Product principles</a></li>
+            <li><a href="#decisions">Bets and trade-offs</a></li>
+            <li><a href="#scope">Scaling the scope</a></li>
+            <li><a href="#validation">Validation on the device</a></li>
+            <li><a href="#learned">What I learned</a></li>
+          </ol>
+          <div class="cs-body">
+
+          <section class="cs-section" id="problem" aria-labelledby="h-problem">
+            <h2 id="h-problem"><span class="n">01</span>The problem</h2>
+            <p class="key-point">Replace a long-standing product without breaking what people depended on, on hardware built to a lower price.</p>
+            <p>The TM70 had been in use for years but no longer met modern usability standards. The task was to define the K70M, a wall-mounted keypad that is always present, always accessible and part of the physical space. The challenge wasn’t visual. It meant rethinking how core actions like arming, disarming and system control should behave on a constrained, always-on device.</p>
+            <ul class="bullets bullets--cards">
+              <li><strong>Users:</strong> homeowners and businesses, plus installers who had built strong habits around Paradox keypads.</li>
+              <li><strong>Constraint:</strong> the K70M ran on a different, significantly more limited code infrastructure, chosen to reduce production cost and make the device more affordable.</li>
+              <li><strong>Risk:</strong> a newer interface that felt unfamiliar would slow down the actions people do every day.</li>
+            </ul>
+          </section>
+
+          <section class="cs-section" id="discovery" aria-labelledby="h-discovery">
+            <h2 id="h-discovery"><span class="n">02</span>Discovery</h2>
+            <p class="key-point">A wall keypad isn’t used like an app. People glance at it, touch it for a few seconds and walk away.</p>
+            <p class="detail">People use it while entering or leaving, walking past, sometimes in the dark, under time pressure or without full attention. So we studied how wall keypads behave in real environments: existing security keypads, access-control panels and older Paradox devices. We also stood in front of the TM70 in our office and mapped every capability it had.</p>
+            <div class="cs-fig-pair detail">
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/k70m/references.jpg">
+                <img src="../assets/work/k70m/references.jpg" alt="A collection of competitor wall keypads and control panels in light and dark themes" width="1200" height="2159" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Some of the keypad references we gathered.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/k70m/tm70-office.jpg">
+                <img src="../assets/work/k70m/tm70-office.jpg" alt="The TM70 keypad mounted on an office wall next to a thermostat and a fingerprint reader" width="1200" height="1600" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>The TM70 on our office wall. We practised using it, literally facing the wall.</figcaption>
+            </figure>
+            </div>
+            <figure class="cs-fig cs-fig--tall detail">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/k70m/tm70-mapping.jpg">
+                <img src="../assets/work/k70m/tm70-mapping.jpg" alt="A grid of photos of the TM70 screen, one for each screen and capability" width="1600" height="2092" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>The first mapping of the TM70’s capabilities.</figcaption>
+            </figure>
+            <h3>What we learned</h3>
+            <ul class="bullets bullets--cards">
+              <li><strong>Fast recognition beats feature discovery.</strong> People arrive with one goal: arm, disarm an area, check a status, unlock something, or see whether something needs attention.</li>
+              <li><strong>Placement changes the product.</strong> Height, angle, lighting and distraction made hierarchy, contrast and touch areas far more important than they first seemed.</li>
+              <li><strong>Old devices still shape behaviour.</strong> Even people who called the TM70 outdated had flows that had become automatic over years.</li>
+            </ul>
+          </section>
+
+          <section class="cs-section" id="principles" aria-labelledby="h-principles">
+            <h2 id="h-principles"><span class="n">03</span>Product principles</h2>
+            <p class="key-point">We turned the research into three principles, and used them to judge every later decision.</p>
+            <div class="decision">
+              <p class="decision__title">Instant recognition</p>
+              <p style="margin:0">Built for fast, repetitive interactions: system status and available actions should be clear within seconds.</p>
+            </div>
+            <div class="decision">
+              <p class="decision__title">Physical space awareness</p>
+              <p style="margin:0">Designed for real conditions: viewing angles, lighting changes, standing distance and quick touches.</p>
+            </div>
+            <div class="decision">
+              <p class="decision__title">Familiar flows</p>
+              <p style="margin:0">Keep the patterns people already know from earlier Paradox devices, and modernize gradually.</p>
+            </div>
+          </section>
+
+          <section class="cs-section" id="decisions" aria-labelledby="h-decisions">
+            <h2 id="h-decisions"><span class="n">04</span>Bets and trade-offs</h2>
+            <p class="key-point">The project moved from “how far can we go?” to “what will work reliably on this device?”</p>
+
+            <div class="decision">
+              <p class="decision__title">Where to start exploring</p>
+              <div class="decision__grid">
+                <div class="decision__opt"><b>Default</b>Iterate on the TM70’s existing patterns.</div>
+                <div class="decision__opt decision__opt--chosen"><b>Chosen (team lead’s call)</b>Deliberately disconnect from the TM70 first, then bring the ideas back to real usage.</div>
+              </div>
+              <p class="decision__why"><strong>Why:</strong> Very different directions side by side turned “modernization” from an abstract debate into a concrete comparison, and showed which ideas improved the experience and which only looked newer.</p>
+            </div>
+            <figure class="cs-fig cs-fig--tall detail">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/k70m/first-iterations.jpg">
+                <img src="../assets/work/k70m/first-iterations.jpg" alt="Three early K70M home-screen concepts, one light and two dark, with areas, outputs and a large clock" width="1200" height="2112" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>My first iterations for the keypad.</figcaption>
+            </figure>
+
+            <div class="decision">
+              <p class="decision__title">Rich concepts vs. what the hardware can run</p>
+              <div class="decision__grid">
+                <div class="decision__opt"><b>Considered</b>Early concepts with richer interactions, transitions and dynamic layouts. The team reacted very positively.</div>
+                <div class="decision__opt decision__opt--chosen"><b>Chosen</b>A simpler, focused direction built on hierarchy, readability, spacing and clear operation.</div>
+              </div>
+              <p class="decision__why"><strong>Why:</strong> On the cheaper infrastructure, some of those behaviours were difficult, inefficient or unrealistic to build well. Shipping a product that works reliably mattered more than a concept that impressed in reviews.</p>
+            </div>
+            <p>The constraint ended up improving the product. We simplified navigation, reorganized actions around how often they’re really used, and kept critical operations like arming, disarming and status always one step away.</p>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/k70m/first-approved.jpg">
+                <img src="../assets/work/k70m/first-approved.jpg" alt="The first approved K70M iteration: zones in detailed and grid views, sorting, a version without zones, and a select-area step" width="2000" height="769" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>The first approved iteration of the basic actions.</figcaption>
+            </figure>
+
+            <div class="decision">
+              <p class="decision__title">Sequencing the risk</p>
+              <div class="decision__grid">
+                <div class="decision__opt"><b>Considered</b>Finish the whole interface, then validate it.</div>
+                <div class="decision__opt decision__opt--chosen"><b>Chosen</b>Design and validate the core security flow first, while development moved in parallel.</div>
+              </div>
+              <p class="decision__why"><strong>Why:</strong> Almost every important interaction connects back to arming and disarming. Proving it early surfaced technical limits and usability gaps before the rest of the product was built on top.</p>
+            </div>
+            <p class="detail">The core flow covered exit delays, zone issues, partial arming, multiple areas, camera visibility, warnings, confirmations and issue resolution. Every state had to answer four questions at a glance: what state the system is in, what prevents arming, what actions are available, and what happens next. Developers, stakeholders and internal users gave feedback continuously while it took shape.</p>
+            <div class="cs-fig-pair detail">
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/k70m/security-actions.jpg">
+                <img src="../assets/work/k70m/security-actions.jpg" alt="A flow board of the core security screens: arming, exit delay, zone issues, partial arming and multiple areas" width="1800" height="2231" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Basic security actions, the base of the device.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/k70m/zones.jpg">
+                <img src="../assets/work/k70m/zones.jpg" alt="A flow board of zone-control screens in list and grid views, with an alarm in a specific zone" width="1800" height="2194" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Zone control: an alarm in a specific zone of the house.</figcaption>
+            </figure>
+            </div>
+          </section>
+
+          <section class="cs-section" id="scope" aria-labelledby="h-scope">
+            <h2 id="h-scope"><span class="n">05</span>Scaling the scope</h2>
+            <p class="key-point">Once the core was stable, the keypad grew into a full operating device, and the job became keeping it simple.</p>
+            <ul class="bullets bullets--cards">
+              <li><strong>Alarms:</strong> multiple simultaneous alarms, area-based actions, siren management, code verification and real-time updates, clear even under stress.</li>
+              <li><strong>Settings:</strong> Wi-Fi setup, brightness scheduling, screensaver, camera configuration, keypad settings and home-screen arrangement.</li>
+              <li><strong>Also:</strong> personalization, connectivity, permissions and emergency scenarios.</li>
+            </ul>
+            <p class="detail">Settings move at a different pace from security actions: more depth, more configuration logic and longer decisions, all on a small wall screen and in the same visual language. This phase was a stress test for the structure. It showed that the navigation, hierarchy and patterns still held once the product went beyond isolated use cases.</p>
+            <div class="cs-fig-pair detail">
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/k70m/alarms.jpg">
+                <img src="../assets/work/k70m/alarms.jpg" alt="A flow board of alarm screens in red: several areas in alarm, code entry to silence the siren, and resolved states" width="1800" height="1687" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Basic alarm handling, the foundation for more complex flows.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/k70m/settings.jpg">
+                <img src="../assets/work/k70m/settings.jpg" alt="A long board of K70M settings screens: configuration, personalization and editing the home-screen layout" width="1400" height="3241" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>The first version of the K70M settings.</figcaption>
+            </figure>
+            </div>
+          </section>
+
+          <section class="cs-section" id="validation" aria-labelledby="h-validation">
+            <h2 id="h-validation"><span class="n">06</span>Validation on the device</h2>
+            <p class="key-point">We tested the flows on the physical K70M, because Figma can’t show how a wall device feels.</p>
+            <p>We compared the running flows against the designs and against real scenarios. Because interactions are short and repetitive, even small friction became obvious, especially during code entry, alarm handling and moving between states.</p>
+            <ul class="bullets">
+              <li>Readability from different distances and under different lighting</li>
+              <li>Touch accuracy, screen responsiveness and animation timing</li>
+              <li>Flow pacing and clarity of hierarchy</li>
+            </ul>
+            <div class="cs-fig-pair">
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/k70m/on-device.jpg">
+                <img src="../assets/work/k70m/on-device.jpg" alt="A hand holding a K70M showing a code-entry keypad, in front of a large monitor with the same flows in Figma" width="1600" height="1200" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>Testing the flows on the real device, next to the designs.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <button class="cs-fig-btn" type="button" data-full="../assets/work/k70m/on-device-hand.jpg">
+                <img src="../assets/work/k70m/on-device-hand.jpg" alt="A hand holding a K70M keypad showing a list screen" width="1200" height="1600" loading="lazy" decoding="async">
+                <span class="cs-fig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>View larger</span>
+                <span class="visually-hidden">View larger</span>
+              </button>
+              <figcaption>The K70M, in the flesh.</figcaption>
+            </figure>
+            </div>
+            <p class="detail">We used what we found to simplify flows further, so the interface still felt fast, clear and predictable on the real hardware.</p>
+            <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v5h1"/></svg><p>Validation was internal testing on the physical device. No field or sales data is published yet.</p></div>
+          </section>
+
+          <section class="cs-section" id="learned" aria-labelledby="h-learned">
+            <h2 id="h-learned"><span class="n">07</span>What I learned</h2>
+            <p class="pull">“Looking modern” and actually improving usability are not the same thing.</p>
+            <p class="detail">Some early concepts looked great. Once technical limits, hardware cost and real-world use entered the picture, the priorities shifted to clarity, simplicity and reliability. Building on existing habits mattered as much as introducing new ones.</p>
+            <p class="detail">As the product grew into alarms, zones, settings and permissions, every flow affected another part of the experience. That pushed me to think in systems: consistency and structure mattered more than any single screen.</p>
+            <p>The lesson I take into product work: <strong>balance product vision with technical reality early</strong>, so the team spends its effort on what can actually ship.</p>
+          </section>
+
+          </div>
+        </section>
+
+        <aside class="cs2-side" aria-label="At a glance">
+          <section class="cs2-section" aria-labelledby="cs2-notes">
+            <div class="cs2-section-head"><h2 id="cs2-notes">Notes from the product side</h2><span>3 notes</span></div>
+            <div class="cs2-note"><div><strong>Constraint</strong><span>Yarden Zafrir</span></div><p>Cheaper code infrastructure to lower production cost, and years of user and installer habits.</p></div>
+            <div class="cs2-note"><div><strong>Key call</strong><span>Yarden Zafrir</span></div><p>Let go of well-liked rich concepts for what the hardware could run reliably.</p></div>
+            <div class="cs2-note"><div><strong>Sequencing</strong><span>Yarden Zafrir</span></div><p>Prove the core security flow first, while development runs in parallel.</p></div>
+          </section>
+          <section class="cs2-section" aria-labelledby="cs2-info">
+            <h2 id="cs2-info">Information</h2>
+            <dl class="cs2-info">
+            <div><dt>My role</dt><dd>Senior Product Designer: research, early concepts, core flows and on-device validation</dd></div>
+            <div><dt>Team</dt><dd>Design lead and 3 product designers, with development, engineering and QA</dd></div>
+            <div><dt>Surface</dt><dd>Wall-mounted touchscreen keypad</dd></div>
+            <div><dt>Status</dt><dd>Flows tested on the physical device</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Summary mode: the story as a presentation (start → problem → progress → solution → outcome) -->
+      <section class="pres" style="--g1:#a6f0d6;--g2:#3fb6ff;--g3:#8c95ff" aria-label="K70M, the summary as a presentation"><div data-act="Start"><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">Paradox Security Systems · <b>K70M wall keypad</b></p><h2 class="pres-h rv" style="--d:0.1s">Designing <span class="pres-glow">for seconds.</span></h2><p class="pres-sub rv" style="--d:0.25s">Replace a keypad people had used for years, on cheaper hardware, <b>without breaking their habits.</b></p><div class="pres-cue rv" style="--d:.5s" aria-hidden="true">Scroll to begin<i></i></div></div></div></div><div data-act="The problem"><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">The device it replaces</p><h2 class="pres-h2 rv" style="--d:0.1s">The TM70 had been on walls <span class="pres-glow">for years.</span></h2><p class="pres-sub rv" style="--d:0.2s">It no longer met modern usability standards. But homeowners, businesses and installers knew it by heart.</p><figure class="pres-media pres-media--narrow"><div class="pres-frame"><img src="../assets/work/k70m/tm70-office.jpg" alt="The TM70 keypad mounted on an office wall next to a thermostat and a fingerprint reader" width="1200" height="1600" loading="lazy" decoding="async"></div><figcaption>The TM70 on our office wall.</figcaption></figure></div></div><div class="pres-words"><div class="pres-words__inner"><div class="pres-wrap"><p>A wall keypad isn’t used like an app. People glance at it, touch it for a few seconds and walk away. <strong>Sometimes in the dark.</strong> <em>Often under pressure.</em></p></div></div></div><div class="pres-beat"><div class="pres-wrap"><h2 class="pres-h2 rv">And it had to run on <span class="pres-glow">cheaper hardware.</span></h2><p class="pres-sub rv" style="--d:0.15s">A significantly more limited code infrastructure, chosen to reduce production cost. <b>A newer interface that felt unfamiliar would slow down the actions people do every day.</b></p></div></div></div><div data-act="Progress"><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">Discovery</p><h2 class="pres-h2 rv" style="--d:0.1s">First, we faced the wall. <span class="pres-glow">Literally.</span></h2><p class="pres-sub rv" style="--d:0.2s">We mapped every TM70 capability, studied security keypads and access panels, and practised on the real device in our office.</p><figure class="pres-media pres-media--narrow"><div class="pres-frame"><img src="../assets/work/k70m/tm70-mapping.jpg" alt="A grid of photos of the TM70 screen, one for each screen and capability" width="1600" height="2092" loading="lazy" decoding="async"></div><figcaption>The first mapping of the TM70’s capabilities.</figcaption></figure></div></div><div class="pres-beat"><div class="pres-wrap"><h2 class="pres-h rv">Recognize. <span class="pres-glow">Don’t discover.</span></h2><div class="pres-tiles"><div class="pres-tile rv" style="--d:0.05s"><small>01</small><strong>Instant recognition</strong><p>Status and available actions clear within seconds.</p></div><div class="pres-tile rv" style="--d:0.15s"><small>02</small><strong>Physical space awareness</strong><p>Viewing angles, lighting, standing distance and quick touches.</p></div><div class="pres-tile rv" style="--d:0.25s"><small>03</small><strong>Familiar flows</strong><p>Keep what people know from earlier Paradox devices, and modernize gradually.</p></div></div></div></div><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">Then, on purpose</p><h2 class="pres-h2 rv" style="--d:0.1s">We disconnected from the TM70 <span class="pres-glow">first.</span></h2><p class="pres-sub rv" style="--d:0.2s">Very different directions side by side turned “modernization” from an abstract debate into a concrete comparison.</p><figure class="pres-media pres-media--narrow"><div class="pres-frame"><img src="../assets/work/k70m/first-iterations.jpg" alt="Three early K70M home-screen concepts, one light and two dark" width="1200" height="2112" loading="lazy" decoding="async"></div><figcaption>My first iterations for the keypad.</figcaption></figure></div></div></div><div data-act="Solution"><div class="pres-beat"><div class="pres-wrap"><h2 class="pres-h2 rv" style="color:var(--dim)">The team loved the rich concepts.</h2><p class="pres-h rv pres-glow" style="--d:.35s">The hardware couldn’t run them well.</p><p class="pres-sub rv" style="--d:0.55s">So we chose what would work reliably: hierarchy, readability, spacing and clear operation. <b>The constraint ended up improving the product.</b></p><figure class="pres-media pres-media--wide"><div class="pres-frame"><img src="../assets/work/k70m/first-approved.jpg" alt="The first approved K70M iteration: zones in detailed and grid views, sorting and a select-area step" width="2000" height="769" loading="lazy" decoding="async"></div><figcaption>The first approved iteration of the basic actions.</figcaption></figure></div></div><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">Sequencing the risk</p><h2 class="pres-h2 rv" style="--d:0.1s">Core flow first. <span class="pres-glow">Everything else after.</span></h2><p class="pres-sub rv" style="--d:0.2s">Almost every interaction connects back to arming and disarming, so we proved it first, while development moved in parallel. Every state answers four questions at a glance:</p><div class="pres-tiles pres-tiles--4"><div class="pres-tile rv" style="--d:0.05s"><small>1</small><strong>What state is it in?</strong><p>Armed, disarmed, stay, in alarm.</p></div><div class="pres-tile rv" style="--d:0.15s"><small>2</small><strong>What prevents arming?</strong><p>Open zones, issues, warnings.</p></div><div class="pres-tile rv" style="--d:0.25s"><small>3</small><strong>What can I do?</strong><p>The actions available right now.</p></div><div class="pres-tile rv" style="--d:0.35s"><small>4</small><strong>What happens next?</strong><p>Exit delays, confirmations, outcomes.</p></div></div></div></div><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">Then it grew</p><h2 class="pres-h2 rv" style="--d:0.1s">Alarms, zones, settings. <span class="pres-glow">Still simple.</span></h2><p class="pres-sub rv" style="--d:0.2s">Multiple alarms, siren management, Wi-Fi, brightness, cameras and permissions, all on a small wall screen and in the same visual language.</p><figure class="pres-media pres-media--mid"><div class="pres-frame"><img src="../assets/work/k70m/security-actions.jpg" alt="A flow board of the core security screens: arming, exit delay, zone issues, partial arming and multiple areas" width="1800" height="2231" loading="lazy" decoding="async"></div><figcaption>Basic security actions, the base of the device.</figcaption></figure></div></div></div><div data-act="Outcome"><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">Tested where it lives</p><h2 class="pres-h2 rv" style="--d:0.1s">On the real keypad, <span class="pres-glow">not just in Figma.</span></h2><p class="pres-sub rv" style="--d:0.2s">Readability from different distances and lighting, touch accuracy, responsiveness and flow pacing. Small friction became obvious, so we simplified further.</p><figure class="pres-media"><div class="pres-frame"><img src="../assets/work/k70m/on-device.jpg" alt="A hand holding a K70M showing a code-entry keypad, in front of a monitor with the same flows in Figma" width="1600" height="1200" loading="lazy" decoding="async"></div><figcaption>Testing the flows on the real device, next to the designs.</figcaption></figure></div></div><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">The result</p><p class="pres-mega rv" style="--d:.1s"><span class="pres-grad">K70M.</span></p><p class="pres-sub rv" style="--d:0.2s">A focused keypad that ships on the new hardware, with core security, alarm and settings flows <b>validated on the real device.</b></p><figure class="pres-media pres-media--wide"><div class="pres-frame"><img src="../assets/work/k70m/hero.jpg" alt="The K70M home screen: armed, disarmed and stay states for four areas, outputs and camera thumbnails" width="2000" height="1333" loading="lazy" decoding="async"></div><figcaption>The K70M home screen.</figcaption></figure><p class="pres-note rv">Validation was internal testing on the physical device. No field or sales data is published yet.</p></div></div><div class="pres-beat"><div class="pres-wrap"><p class="pres-eyebrow rv">What I took from it</p><p class="pres-quote rv" style="--d:.1s">“Looking modern” and actually improving usability <span class="pres-glow">are not the same thing.</span></p><div class="pres-end rv" style="--d:.3s"><button class="pres-btn" type="button" data-pres-full>Read the full story</button><a class="pres-btn pres-btn--ghost" href="retina.html">Next: Retina UI <span aria-hidden="true">›</span></a></div><p class="pres-fin rv" style="--d:.4s">End of summary</p></div></div></div></section>
+
+      <section class="cs2-section cs2-more" aria-labelledby="cs2-more">
+        <h2 id="cs2-more">More case studies</h2>
+        <div class="pj-stories cs2-more-stories">
+            <a class="pj-story pj-story--band" href="facts-commando.html" style="--pj-bg:#cde3fa;--pj-ink:#1c1c1e">
+              <div class="pj-text"><p class="pj-eyebrow">+210% unique users</p><h3 class="pj-story-title">Turning drop-off into return visits</h3></div>
+              <div class="pj-shot pj-shot--facts-commando"><img src="../assets/projects/facts-commando-shot.png" alt="" loading="lazy" decoding="async"></div>
+              <div class="pj-strip">
+                <span class="pj-icon pj-icon--logo pj-icon--facts" style="--lb:#1b274c" aria-hidden="true"><img src="../assets/projects/logo-facts.png" alt=""></span>
+                <span class="pj-strip-text"><strong>FACTS</strong><span>Web app · 2023–2025</span></span>
+                <span class="pj-get">View</span>
+              </div>
+            </a>
+            <a class="pj-story pj-story--band" href="hummingbird.html" style="--pj-bg:#b590bb;--pj-ink:#1c1c1e">
+              <div class="pj-text"><p class="pj-eyebrow">Largely unchanged since 1989</p><h3 class="pj-story-title">Modernizing a platform nobody wanted to touch</h3></div>
+              <div class="pj-shot pj-shot--hummingbird"><img src="../assets/projects/hummingbird-shot.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div class="pj-strip">
+                <span class="pj-icon pj-icon--logo" style="--lb:#ffffff" aria-hidden="true"><img src="../assets/projects/icons/hummingbird.png?v=2" alt=""></span>
+                <span class="pj-strip-text"><strong>Hummingbird</strong><span>Paradox · Desktop platform</span></span>
+                <span class="pj-get">View</span>
+              </div>
+            </a>
+            <a class="pj-story pj-story--band" href="hd10m.html" style="--pj-bg:#b590bb;--pj-ink:#1c1c1e">
+              <div class="pj-text"><p class="pj-eyebrow">Roles and permissions</p><h3 class="pj-story-title">One camera, many roles</h3></div>
+              <div class="pj-shot pj-shot--hd10m"><img src="../assets/projects/hd10m-shot.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div class="pj-strip">
+                <span class="pj-icon pj-icon--logo" style="--lb:#ffffff" aria-hidden="true"><img src="../assets/projects/icons/hd10m.png?v=2" alt=""></span>
+                <span class="pj-strip-text"><strong>HD10M</strong><span>Paradox · Security camera</span></span>
+                <span class="pj-get">View</span>
+              </div>
+            </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <dialog class="cs-lightbox" aria-label="Image">
+    <button class="cs-lightbox-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <img alt="">
+    <p class="cs-lightbox-cap"></p>
+  </dialog>
+
+  <footer class="cs2-footer">
+    <span>© <span data-year>2026</span> Yarden Zafrir</span>
+    <span><a href="../about.html" data-email-link>Get in touch</a> · <a href="https://yardenzafrir.net" target="_blank" rel="noopener">Design portfolio<span class="visually-hidden"> (opens in a new tab)</span></a></span>
+  </footer>
+
+  <script src="../assets/config.js?v=20261205k"></script>
+  <script src="../assets/main.js?v=20261205k"></script>
+  <script src="../assets/case.js?v=20261205k"></script>
+  <script src="../assets/pres.js?v=20261205k"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Projects (projects.html): a header, big story cards in each project's colour
+   with a frosted strip (app icon, name, View), then the places I've built
+   product. The strip's icon and name travel into the case study's header.
+   Builds on home.css (tokens, nav) and styles.css (the case study illustrations).
+   ========================================================================== */
+.projects-page { --pj-strip: rgba(255, 255, 255, .74); --pj-pill: rgba(120, 120, 128, .14); --pj-link: #0066cc; }
+:root[data-theme="dark"] .projects-page { --pj-strip: rgba(28, 28, 34, .8); --pj-pill: rgba(120, 120, 128, .28); --pj-link: #4da3ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .projects-page { --pj-strip: rgba(28, 28, 34, .8); --pj-pill: rgba(120, 120, 128, .28); --pj-link: #4da3ff; } }
+
+.pj { max-width: 1400px; margin: 0 auto; padding: 110px 16px 24px; box-sizing: border-box; }
+.projects-page a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* ---------- Header ---------- */
+.pj-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 20px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+.pj-kicker { margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--body-text); }
+.pj-title { margin: 0; font-family: var(--font-display); font-size: clamp(36px, 3.4vw, 46px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--text); }
+.pj-avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px var(--line); transition: transform .3s var(--ease-spring); }
+.pj-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pj-avatar:hover { transform: scale(1.06); }
+
+/* ---------- Story cards ---------- */
+.pj-stories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 500px; gap: 24px; }
+.home .pj-story { position: relative; display: block; overflow: hidden; border-radius: 32px; background: var(--pj-bg, var(--tile)); color: var(--pj-ink, var(--text)); text-decoration: none; isolation: isolate; box-shadow: inset 0 0 0 1px var(--edge); transition: transform .35s var(--ease-spring), box-shadow .35s; }
+.pj-story--wide { grid-column: span 2; }
+.pj-text { position: relative; z-index: 2; max-width: 440px; padding: 32px; box-sizing: border-box; }
+.pj-eyebrow { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.pj-story-title { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 2.3vw, 32px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+
+/* The case study's illustration, placed by card shape */
+.pj-visual { position: absolute; z-index: 1; pointer-events: none; }
+.pj-visual .vis { background: none; padding: 0; transition: transform .7s var(--ease-arrive); }
+.pj-story--wide .pj-visual { top: 40px; right: 40px; bottom: 96px; left: 44%; }
+.pj-story--band .pj-visual, .pj-story--cover .pj-visual { top: 170px; right: 28px; bottom: 96px; left: 28px; }
+/* Thumbnails from the design portfolio: they sit on the card in their own background colour */
+.pj-visual--shot { overflow: hidden; }
+.pj-story--wide .pj-visual--shot { top: 0; right: 0; bottom: 72px; left: 36%; }
+.pj-story--band .pj-visual--shot, .pj-story--cover .pj-visual--shot { top: 140px; right: 0; bottom: 72px; left: 0; }
+.pj-visual--shot img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform .7s var(--ease-arrive); }
+.pj-story--cover .pj-visual--shot img { object-position: 30% center; }
+/* Paradox covers: the device itself, cropped and placed like the mockups, running off the card under the strip */
+.pj-shot { position: absolute; z-index: 1; pointer-events: none; }
+.pj-shot img { display: block; width: 100%; height: auto; transition: transform .7s var(--ease-arrive); transform-origin: top left; }
+.pj-shot--hummingbird { left: 47%; top: 9%; width: 77%; }
+.pj-shot--k70m { left: 9%; width: 82%; bottom: 44px; }
+.pj-shot--scenarios { left: 30%; top: 36%; width: 40.5%; }
+.pj-shot--facts-commando { left: 28%; top: 34%; width: 44%; }
+.pj-shot--retina { left: 34%; top: 35.5%; width: 73%; }
+.pj-story--band .pj-story-title { font-size: clamp(22px, 1.85vw, 27px); }
+@media (hover: hover) {
+  .home .pj-story:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--edge), 0 24px 40px -20px rgba(0, 0, 0, .35); }
+  .pj-story:hover .pj-visual .vis, .pj-story:hover .pj-visual--shot img, .pj-story:hover .pj-shot img, .pj-story:hover .pj-chat { transform: scale(1.03); }
+}
+
+/* Frosted strip, like an App Store listing */
+.pj-strip { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: var(--pj-strip); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); color: var(--text); }
+.pj-strip-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pj-strip-text strong { width: fit-content; font-size: 15px; font-weight: 600; }
+.pj-strip-text span { font-size: 13px; color: var(--body-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home .pj-get { flex: none; padding: 6px 16px; border-radius: 999px; background: var(--pj-pill); color: var(--pj-link); font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; transition: background .2s, color .2s; }
+.home .pj-get--nda { border: 0; font-family: inherit; color: var(--muted); cursor: not-allowed; opacity: .75; }
+.home a.pj-get:hover, .pj-story:hover .pj-get { background: var(--select); color: #fff; }
+
+/* App icons: the same squircle monograms as the case study headers (they morph into them) */
+.pj-icon {
+  --size: 44px; width: var(--size); height: var(--size); flex: none; display: grid; place-items: center;
+  border-radius: calc(var(--size) * .24); background: linear-gradient(160deg, var(--c1), var(--c2)); color: var(--gi);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .08);
+  font-family: var(--font-display); font-size: calc(var(--size) * .42); font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+}
+.pj-icon--logo { background: var(--lb); }
+.pj-icon--logo img { width: 72%; height: 72%; object-fit: contain; display: block; }
+.pj-icon--long { font-size: calc(var(--size) * .32); }
+.pj-icon--chat { --c1: #5ac8fa; --c2: #007aff; color: #fff; }
+.pj-icon--chat svg { width: 60%; height: 60%; fill: currentColor; }
+@supports (corner-shape: squircle) { .pj-icon { corner-shape: squircle; border-radius: calc(var(--size) * .42); } }
+
+/* ---------- The archive: a small Messages window ---------- */
+.pj-archive { --pj-bg: linear-gradient(135deg, #7d8cff, #5ac8fa); --pj-ink: #0b1440; }
+.pj-chat { position: absolute; z-index: 1; top: 40px; right: 40px; bottom: 0; left: 46%; display: flex; flex-direction: column; border-radius: 14px 14px 0 0; background: #fff; color: #000; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .4); overflow: hidden; transform-origin: bottom center; transition: transform .7s var(--ease-arrive); }
+.pj-chat-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid rgba(60, 60, 67, .14); background: #f6f6f8; font-size: 12px; }
+.pj-chat-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+.pj-chat-bar i:nth-child(2) { background: #febc2e; } .pj-chat-bar i:nth-child(3) { background: #28c840; margin-right: auto; }
+.pj-chat-bar img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+.pj-chat-bar b { margin-right: auto; font-weight: 600; }
+.pj-chat-log { display: flex; flex-direction: column; gap: 6px; padding: 14px; }
+.pj-bub { align-self: flex-start; max-width: 75%; margin: 0; padding: 7px 12px; border-radius: 16px; background: #e9e9eb; font-size: 13px; line-height: 1.35; }
+.pj-bub--me { align-self: flex-end; background: #007aff; color: #fff; }
+.pj-chat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: 62%; border-radius: 14px; overflow: hidden; }
+.pj-chat-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+
+/* ---------- More work: a list card ---------- */
+.pj-collection { --pj-bg: var(--tile); display: flex !important; flex-direction: column; }
+.pj-collection .pj-text { padding-bottom: 12px; }
+.pj-mono-list { list-style: none; margin: 0; padding: 0 32px 32px; }
+.pj-mono-list li { border-top: 1px solid var(--line); }
+.home .pj-mono-list a { display: flex; align-items: center; gap: 12px; padding: 14px 0; color: var(--text); text-decoration: none; }
+.pj-mono, .pj-work-icon { flex: none; display: grid; place-items: center; background: var(--mb); color: var(--mi); font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
+.pj-mono { width: 36px; height: 36px; border-radius: 9px; font-size: 13px; }
+.pj-mono--logo { overflow: hidden; background: #fff; }
+.pj-mono--logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pj-mono-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pj-mono-text strong { font-size: 15px; font-weight: 600; }
+.pj-mono-text > span { font-size: 13px; line-height: 1.4; color: var(--body-text); }
+.home .pj-mono-list a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.pj-year { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- Where I've built product ---------- */
+.pj-work { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+.pj-work h2 { margin: 0 0 14px; font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+.pj-work-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; margin: 0; padding: 0; }
+.pj-work-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.pj-work-icon { width: 64px; height: 64px; border-radius: 15px; font-size: 20px; }
+@supports (corner-shape: squircle) { .pj-work-icon { corner-shape: squircle; border-radius: 26px; } }
+.pj-work-icon--logo { overflow: hidden; background: #fff; }
+.pj-work-icon--logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pj-work-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pj-work-text strong { font-size: 16px; font-weight: 600; color: var(--text); }
+.pj-work-text span { font-size: 13px; color: var(--body-text); }
+
+.pj-footer { max-width: 1400px; margin: 0 auto; padding: 32px 16px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); box-sizing: border-box; }
+.home .pj-footer a { color: var(--text); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+  .pj-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 470px; }
+  .pj-work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .pj { padding-top: 88px; }
+  .pj-head { margin-bottom: 20px; }
+  .pj-stories { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 16px; }
+  .home .pj-story { min-height: 460px; border-radius: 24px; }
+  .pj-story--wide { grid-column: auto; }
+  .pj-text { padding: 24px; }
+  .pj-story--wide .pj-visual, .pj-story--band .pj-visual, .pj-story--cover .pj-visual { top: 150px; right: 20px; bottom: 88px; left: 20px; }
+  .pj-story--wide .pj-visual--shot, .pj-story--band .pj-visual--shot, .pj-story--cover .pj-visual--shot { top: 140px; right: 0; bottom: 68px; left: 0; }
+  .pj-shot--hummingbird { left: 10%; top: 42%; width: 150%; }
+  .pj-shot--retina { top: 36%; width: 90%; }
+  .pj-shot--scenarios { width: 46%; left: 27%; }
+  .pj-shot--facts-commando { width: 50%; left: 25%; }
+  .pj-chat { top: 160px; left: 24px; right: 24px; }
+  .pj-collection { min-height: 0 !important; }
+  .pj-mono-list { padding: 0 24px 16px; }
+  .pj-strip { padding: 12px 16px; }
+  .pj-work-list { grid-template-columns: minmax(0, 1fr); }
+  .pj-work-icon { width: 52px; height: 52px; border-radius: 12px; font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj-story, .pj-visual .vis, .pj-visual--shot img, .pj-shot img, .pj-chat, .pj-avatar { transition: none; }
+  .pj-icon, .pj-strip-text strong { view-transition-name: none !important; }
+}
+
+/* Design portfolio list: white-tile Paradox logo, View (external) buttons, and a "Soon" row */
+.pj-mono--pad { background: #fff; }
+.pj-mono--pad img { width: 72%; height: 72%; object-fit: contain; }
+.home .pj-mono-row { display: flex; align-items: center; gap: 12px; padding: 14px 0; color: var(--text); }
+.pj-get--ext { display: inline-flex; align-items: center; gap: 4px; }
+.pj-get--ext svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease-arrive, ease-out); }
+.home .pj-mono-list a:hover .pj-get, .home .pj-mono-list a:focus-visible .pj-get { background: var(--select); color: #fff; }
+.home .pj-mono-list a:hover .pj-get--ext svg { transform: translate(1px, -1px); }
+.home .pj-mono-row .pj-get--nda { cursor: default; }
+/* This card isn't one link, so only the hovered row's button lights up (not every button on card hover) */
+.home .pj-collection:hover .pj-get { background: var(--pj-pill); color: var(--pj-link); }
+.home .pj-collection:hover .pj-get--nda { color: var(--muted); }
+.home .pj-collection .pj-mono-list a:hover .pj-get, .home .pj-collection .pj-mono-list a:focus-visible .pj-get { background: var(--select); color: #fff; }
+/* Test layout: "Where I've built product" sits above the project cards */
+.pj-work--top { margin: 0 0 40px; padding-top: 0; border-top: 0; }
+/* "Selected projects" heading above the story cards (matches "Where I've built product") */
+.pj-section-title { margin: 0 0 16px; padding-top: 28px; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+/* "Where I've built product": a row with a link is one big target. Hovering anywhere on it
+   lights up the row and its button; the button's link stretches over the whole row. */
+.pj-work-row { position: relative; isolation: isolate; }
+.pj-work-row::before { content: ""; position: absolute; z-index: -1; inset: 4px -10px; border-radius: 16px; background: var(--fill); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.pj-work-row:has(a.pj-get) { cursor: pointer; }
+.home .pj-work-row a.pj-get::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.pj-work-row:has(a.pj-get):hover::before, .pj-work-row:has(a.pj-get:focus-visible)::before { opacity: 1; }
+.home .pj-work-row:has(a.pj-get):hover a.pj-get { background: var(--select); color: #fff; }
+.home .pj-work-row a.pj-get:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .pj-work-row::before { transition: none; } }
+/* "NDA Protected" rows: a blurred, unreadable logo with a lock on top */
+.pj-work-icon--secret { position: relative; overflow: hidden; background: linear-gradient(150deg, var(--s1), var(--s2)); }
+.pj-work-icon--secret-a { --s1: #3b4a63; --s2: #1d2638; --s3: #7fa7ff; --s4: #e8eefc; }
+.pj-work-icon--secret-b { --s1: #2f5b52; --s2: #15302b; --s3: #5fe0b8; --s4: #f1faf6; }
+.pj-secret-blur { position: absolute; inset: 0; filter: blur(5px); transform: scale(1.15); }
+.pj-secret-blur i { position: absolute; display: block; }
+.pj-secret-blur i:nth-child(1) { left: 18%; top: 22%; width: 38%; height: 38%; border-radius: 50%; background: var(--s3); }
+.pj-secret-blur i:nth-child(2) { left: 46%; top: 40%; width: 36%; height: 14%; border-radius: 4px; background: var(--s4); }
+.pj-secret-blur i:nth-child(3) { left: 22%; top: 64%; width: 56%; height: 10%; border-radius: 4px; background: var(--s4); opacity: .7; }
+.pj-work-icon--secret-b .pj-secret-blur i:nth-child(1) { left: 40%; top: 18%; border-radius: 8px; transform: rotate(45deg); }
+.pj-secret-lock { position: relative; z-index: 1; width: 38%; height: 38%; padding: 7px; border-radius: 50%; box-sizing: content-box; background: rgba(0, 0, 0, .28); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 720px) { .pj-secret-lock { padding: 6px; } }
+/* FACTS app icon: white star on navy, star at about half the tile (matches the FACTS logo) */
+.pj-icon--facts img { width: 52%; height: 52%; }
+/* The profile picture travels between the Home portrait tile and this small avatar (and on to About).
+   It shares the Home tile's transition name; the shape, crop and timing live in home.css (app-about). */
+.pj-avatar { view-transition-name: app-about; }
+@media (prefers-reduced-motion: reduce) { .pj-avatar { view-transition-name: none !important; } }
+
+/* HD10M card: a phone crop, framed like Scenarios */
+.pj-shot--hd10m { left: 30%; top: 36%; width: 40.5%; }
+@media (max-width: 720px) { .pj-shot--hd10m { width: 46%; left: 27%; } }
+
+/* HD10M (wide) and Apple Watch (coming soon) cards: device cut-outs running off under the strip */
+.pj-shot--hd10m-wide { left: 47%; top: 10%; width: 36%; }
+.pj-shot--watch { left: 19%; top: 29%; width: 62%; }
+.pj-story--soon { cursor: default; }
+@media (hover: hover) {
+  .home .pj-story--soon:hover { transform: none; box-shadow: inset 0 0 0 1px var(--edge); }
+  .pj-story--soon:hover .pj-shot img { transform: none; }
+}
+@media (max-width: 720px) {
+  .pj-shot--hd10m-wide { left: 20%; top: 29%; width: 60%; }
+  .pj-shot--watch { left: 22%; top: 32%; width: 56%; }
+}
+
+/* Coming-soon card: a pale blue pill on hover instead of the solid one */
+.home .pj-story--soon:hover .pj-get { background: color-mix(in srgb, var(--select) 22%, #fff); color: var(--select); opacity: 1; }

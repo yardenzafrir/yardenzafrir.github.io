@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Archive (archive.html): the archive told as a Messages chat. A window with
+   the conversation, quick replies and a composer, beside a profile with the
+   chapters. Builds on home.css (tokens, nav).
+   ========================================================================== */
+body.archive-page {
+  --ms-win: #ffffff; --ms-them: #e9e9eb; --ms-them-text: #000; --ms-me: #007aff; --ms-chip: #007aff;
+  --ms-bar: rgba(246, 246, 248, .9); --ms-shadow: 0 30px 60px -30px rgba(0, 0, 0, .25), 0 0 0 1px var(--line);
+}
+:root[data-theme="dark"] body.archive-page { --ms-win: #151517; --ms-them: #3a3a3e; --ms-them-text: #f2f2f4; --ms-me: #0a84ff; --ms-chip: #4da3ff; --ms-bar: rgba(30, 30, 33, .9); --ms-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), 0 0 0 1px var(--edge); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.archive-page { --ms-win: #151517; --ms-them: #3a3a3e; --ms-them-text: #f2f2f4; --ms-me: #0a84ff; --ms-chip: #4da3ff; --ms-bar: rgba(30, 30, 33, .9); --ms-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), 0 0 0 1px var(--edge); } }
+
+.ms { max-width: 1120px; margin: 0 auto; padding: 96px 16px 32px; box-sizing: border-box; }
+.archive-page a:focus-visible, .archive-page button:focus-visible, .archive-page input:focus-visible, .ms-log:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.ms-window { display: grid; grid-template-columns: minmax(0, 1fr) 320px; height: clamp(560px, calc(100svh - 128px), 760px); border-radius: 20px; background: var(--ms-win); box-shadow: var(--ms-shadow); overflow: hidden; overflow: clip; }
+
+/* ---------- Chat ---------- */
+.ms-chat { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.ms-bar { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 16px 8px; border-bottom: 1px solid var(--line); background: var(--ms-bar); }
+.ms-lights { position: absolute; top: 14px; left: 14px; display: flex; gap: 7px; }
+.ms-lights i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.ms-lights i:nth-child(2) { background: #febc2e; } .ms-lights i:nth-child(3) { background: #28c840; }
+.ms-bar-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.ms-bar-title { margin: 0; font-size: 11px; font-weight: 600; color: var(--text); }
+.ms-bar-title span { font-weight: 400; color: var(--muted); }
+
+.ms-log { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 20px 10px; scroll-behavior: smooth; overscroll-behavior: contain; scrollbar-width: thin; }
+.ms-stamp { margin: 0 0 10px; font-size: 11px; color: var(--muted); text-align: center; }
+.ms-turn[hidden] { display: none; }
+.ms-msg { display: flex; margin-top: 4px; }
+.ms-msg--me { justify-content: flex-end; margin-top: 14px; }
+.ms-msg--me + .ms-msg--yz, .ms-turn > .ms-msg--yz:first-child { margin-top: 14px; }
+.ms-msg[hidden] { display: none; }
+.ms-bubble { max-width: min(440px, 80%); margin: 0; padding: 8px 13px; border-radius: 18px; background: var(--ms-them); color: var(--ms-them-text); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.ms-bubble p { margin: 0; }
+.ms-bubble p + p { margin-top: 10px; }
+.ms-msg--me .ms-bubble { background: var(--ms-me); color: #fff; }
+.ms-delivered { margin: 3px 0 0; font-size: 11px; color: var(--muted); text-align: right; }
+.ms-delivered[hidden] { display: none; }
+
+.ms-media { max-width: min(380px, 80%); border-radius: 18px; overflow: hidden; background: var(--ms-them); }
+.ms-media--grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: min(380px, 80%); background: transparent; }
+.ms-img { display: block; width: 100%; padding: 0; border: 0; background: var(--ms-them); cursor: zoom-in; }
+.ms-img img { display: block; width: 100%; height: auto; }
+.ms-media--grid .ms-img { aspect-ratio: 1; }
+.ms-media--grid .ms-img img { height: 100%; object-fit: cover; transition: transform .4s var(--ease-arrive); }
+@media (hover: hover) { .ms-img:hover img { transform: scale(1.04); } }
+
+.home .ms-link { display: flex; align-items: center; gap: 10px; min-width: 220px; padding: 8px 12px 8px 8px; color: var(--ms-them-text); text-decoration: none; }
+.ms-link-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 10px; background: var(--ms-win); font-weight: 700; font-size: 17px; }
+.ms-link-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.ms-link-text b { font-size: 14px; } .ms-link-text small { font-size: 12px; opacity: .65; }
+.ms-link svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
+.home .ms-link:hover b { text-decoration: underline; text-underline-offset: 2px; }
+
+.ms-contact p { font-weight: 600; }
+.ms-contact-row { display: flex; gap: 8px; margin-top: 8px; }
+.home .ms-contact-btn { padding: 7px 14px; border: 0; border-radius: 999px; background: var(--ms-win); color: var(--ms-them-text); font: 600 13px/1.2 inherit; font-family: inherit; text-decoration: none; cursor: pointer; }
+.home .ms-contact-btn:hover { background: var(--ms-me); color: #fff; }
+
+/* Arriving bubbles grow out of their corner, like Messages */
+.ms-msg.is-new { animation: ms-pop .38s var(--ease-spring) both; }
+.ms-msg--yz.is-new { transform-origin: bottom left; } .ms-msg--me.is-new { transform-origin: bottom right; }
+@keyframes ms-pop { from { opacity: 0; transform: translateY(8px) scale(.92); } }
+.ms-msg.is-flash .ms-bubble, .ms-msg.is-flash .ms-media { animation: ms-flash 1.4s ease; }
+@keyframes ms-flash { 30% { box-shadow: 0 0 0 3px var(--ms-me); } }
+
+.ms-typing .ms-bubble { display: flex; gap: 4px; padding: 12px 14px; }
+.ms-typing i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .35; animation: ms-dot 1.2s infinite; }
+.ms-typing i:nth-child(2) { animation-delay: .15s; } .ms-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes ms-dot { 30% { opacity: .9; transform: translateY(-2px); } }
+
+/* ---------- Quick replies and composer ---------- */
+.ms-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 20px 0; }
+.ms-chips:empty { display: none; }
+.home .ms-chip { padding: 6px 12px; border: 1px solid color-mix(in srgb, var(--ms-chip) 55%, transparent); border-radius: 999px; background: transparent; color: var(--ms-chip); font: 500 13px/1.3 inherit; font-family: inherit; cursor: pointer; text-align: left; transition: background .2s, transform .2s var(--ease-spring); }
+.home .ms-chip:hover { background: color-mix(in srgb, var(--ms-chip) 12%, transparent); }
+.home .ms-chip:active { transform: scale(.96); }
+.home .ms-chip--quiet { border-color: var(--line); color: var(--muted); }
+
+.ms-compose { display: flex; align-items: center; gap: 8px; margin: 10px 20px 0; padding: 4px 4px 4px 14px; border: 1px solid var(--line); border-radius: 999px; }
+.ms-compose:focus-within { border-color: var(--ms-chip); }
+.ms-compose input { flex: 1; min-width: 0; padding: 7px 0; border: 0; background: transparent; color: var(--text); font: 15px/1.3 inherit; font-family: inherit; outline: none; }
+.ms-compose input::placeholder { color: var(--muted); }
+.home .ms-compose button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--ms-me); color: #fff; cursor: pointer; transition: opacity .2s, transform .2s var(--ease-spring); }
+.ms-compose button:disabled { opacity: .35; cursor: default; }
+.ms-compose button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ms-compose input:focus-visible { outline: none; }
+.ms-fine { margin: 6px 20px 12px; font-size: 11px; color: var(--muted); }
+
+/* ---------- Profile ---------- */
+.ms-side { display: flex; flex-direction: column; align-items: center; min-height: 0; padding: 20px 14px 14px; border-left: 1px solid var(--line); overflow-y: auto; scrollbar-width: thin; }
+.ms-side-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.ms-side h2 { margin: 10px 0 0; font-size: 17px; font-weight: 600; }
+.ms-side-sub { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); text-align: center; text-wrap: balance; }
+.ms-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; margin: 16px 0 0; }
+.ms-stats div { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 12px; background: var(--tile); text-align: center; }
+.ms-stats dt { font-size: 10px; color: var(--muted); }
+.ms-stats dd { margin: 0; font-size: 13px; font-weight: 600; }
+.ms-side-head { display: flex; align-items: baseline; justify-content: space-between; width: 100%; margin: 20px 0 8px; padding: 0 4px; box-sizing: border-box; }
+.ms-side-head h3 { margin: 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+.home .ms-showall { padding: 0; border: 0; background: none; color: var(--ms-chip); font: 500 12px/1 inherit; font-family: inherit; cursor: pointer; }
+.ms-chapters { list-style: none; width: 100%; margin: 0; padding: 0; border-radius: 12px; background: var(--tile); overflow: hidden; }
+.ms-chapters li + li { border-top: 1px solid var(--line); }
+.home .ms-chapter { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: var(--text); text-decoration: none; transition: background .2s; }
+.ms-chapter:hover { background: var(--hover); }
+.ms-chapter img, .ms-chapter-icon { width: 36px; height: 36px; flex: none; border-radius: 8px; object-fit: cover; background: var(--fill-2); }
+.ms-chapter-icon { display: grid; place-items: center; font-size: 18px; }
+.ms-chapter span { display: flex; flex-direction: column; min-width: 0; }
+.ms-chapter b { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-chapter small { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Lightbox ---------- */
+.ms-lightbox { max-width: min(1000px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: 18px; background: transparent; overflow: visible; }
+.ms-lightbox[open] { animation: ms-pop .3s var(--ease-arrive); }
+.ms-lightbox::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.ms-lightbox img { display: block; max-width: 100%; max-height: calc(100vh - 64px); border-radius: 18px; }
+.home .ms-lightbox-close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff; cursor: pointer; }
+.ms-lightbox-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+/* ---------- Smaller screens: the chat fills the screen, the profile follows ---------- */
+@media (max-width: 860px) {
+  .ms-window { grid-template-columns: 1fr; height: auto; overflow: visible; background: transparent; box-shadow: none; gap: 12px; }
+  .ms-chat { height: calc(100svh - 104px); min-height: 480px; border-radius: 20px; background: var(--ms-win); box-shadow: var(--ms-shadow); overflow: hidden; }
+  .ms-side { border-left: 0; border-radius: 20px; background: var(--ms-win); box-shadow: var(--ms-shadow); overflow: visible; }
+}
+@media (max-width: 640px) {
+  .ms { padding: 80px 10px 20px; }
+  .ms-chat { height: calc(100svh - 92px); }
+  .ms-lights { display: none; }
+  .ms-log { padding: 12px 12px 8px; }
+  .ms-bubble { max-width: 82%; font-size: 16px; }
+  .ms-chips { padding: 8px 12px 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .ms-chip { flex: none; white-space: nowrap; }
+  .ms-compose { margin: 8px 12px 0; }
+  .ms-compose input { font-size: 16px; }
+  .ms-fine { margin: 6px 12px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-log { scroll-behavior: auto; }
+  .ms-msg.is-new, .ms-msg.is-flash .ms-bubble, .ms-msg.is-flash .ms-media, .ms-lightbox[open] { animation: none; }
+  .ms-typing i { animation: none; opacity: .6; }
+  .ms-img img, .ms-chip, .ms-compose button { transition: none; }
+}
