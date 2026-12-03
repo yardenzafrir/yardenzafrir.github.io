@@ -1261,3 +1261,176 @@ a.tile--books { text-decoration: none; color: var(--text); }
 .booth-filters button[aria-pressed="true"] { background: #fff; color: #111; }
 .booth-filters button:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
 @media (max-width: 480px) { .booth-note { display: none; } }
+
+/* Hero: intro is one row tall (wide), with the portrait and contact beside it;
+   "The short version" and Mail share the second row */
+@media (min-width: 900px) {
+  .tile--intro { grid-row: span 1; }
+  .tile--intro h1 { font-size: clamp(26px, 2.75vw, 40px); }
+  .tile--intro hr { margin: clamp(14px, 1.6vw, 22px) 0; }
+  .intro-body p:last-child { margin-bottom: 0; }
+}
+
+/* Edit Widgets: a frosted-glass capsule, like the controls on an iPhone home screen.
+   In edit mode it becomes a solid blue "Done", with "Reset Layout" in glass beside it. */
+.edit-row { gap: 10px; margin-top: 36px; }
+.edit-btn, .reset-btn {
+  min-height: 40px; padding: 0 18px; gap: 7px;
+  border: 0; border-radius: 999px;
+  font-family: var(--font-display, inherit); font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--text);
+  background: color-mix(in srgb, var(--tile) 62%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent), inset 0 1px 0 rgba(255,255,255,.35), 0 6px 18px -8px rgba(0,0,0,.25);
+  transition: transform .2s cubic-bezier(.2,.9,.3,1), background .2s, color .2s, box-shadow .2s;
+}
+.edit-btn svg { width: 17px; height: 17px; }
+.edit-btn[aria-pressed="false"] svg { color: var(--blue); }
+.edit-btn[aria-pressed="true"] { padding: 0 22px; background: var(--blue); color: #fff; box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--blue) 70%, transparent); }
+.edit-btn[aria-pressed="true"] svg { display: none; }
+.home .reset-btn { color: var(--blue); }
+@media (hover: hover) {
+  .edit-btn:hover, .reset-btn:hover { background: color-mix(in srgb, var(--tile) 85%, transparent); }
+  .edit-btn[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--blue) 88%, #000); }
+}
+.edit-btn:active, .reset-btn:active { transform: scale(.95); }
+.edit-btn:focus-visible, .reset-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .edit-btn, .reset-btn { transition: none; } .edit-btn:active, .reset-btn:active { transform: none; } }
+.edit-hint { font-size: 13px; margin-top: 12px; }
+
+/* Timer, two widgets wide: the numbers and the case study bar on the left, the Retina UI card on the right */
+.tm-art { display: none; }
+@media (min-width: 641px) {
+  .tile--timer { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 28px; }
+  .tile--timer > .tile-head { grid-column: 1; grid-row: 1; }
+  .tile--timer .tm-value { grid-column: 1; grid-row: 2; font-size: clamp(30px, 8.2cqw, 60px); }
+  .tile--timer .tm-desc { grid-column: 1; grid-row: 3; }
+  .tile--timer .tm-bar { grid-column: 1; grid-row: 4; align-self: end; }
+  .tm-art { display: flex; grid-column: 2; grid-row: 1 / -1; align-self: end; justify-content: center; min-height: 0; }
+  .tm-art img { display: block; width: 100%; max-width: 330px; height: auto; border-radius: 6% / 7.9%; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 18px 34px -14px rgba(0,0,0,.45); transition: transform .35s cubic-bezier(.2,.9,.3,1); }
+}
+@media (min-width: 641px) and (hover: hover) { .tile--timer:hover .tm-art img { transform: translateY(-4px) rotate(-1deg); } }
+@media (min-width: 900px) and (max-width: 1180px) { .tile--timer { grid-column: span 2; } }
+@media (prefers-reduced-motion: reduce) { .tm-art img { transition: none; } .tile--timer:hover .tm-art img { transform: none; } }
+@media (min-width: 641px) and (max-width: 899px) { .tm-art img { max-width: 250px; } }
+
+/* Shortcuts (Scenarios): the Timer's layout, with the Scenarios phone rising from the bottom edge on the right */
+.hm-ic--shortcuts { background: linear-gradient(150deg, #ff5f8a 0%, #c86bff 48%, #3d7bff 100%); }
+.hm-ic--shortcuts svg { width: 15px; height: 15px; }
+.sc-value { white-space: normal; }
+.sc-value .sc-rest { font-size: .62em; font-weight: 650; letter-spacing: -0.02em; }
+@media (min-width: 641px) {
+  .tile--shortcuts .tm-art.sc-art { position: absolute; right: 10%; top: 22%; width: 31%; max-width: 230px; display: block; }
+  .tile--shortcuts .sc-art img { width: 100%; max-width: none; border-radius: 15% 15% 0 0 / 8.6% 8.6% 0 0; box-shadow: 0 -10px 30px -12px rgba(0,0,0,.35); }
+  .tile--shortcuts:hover .sc-art img { transform: translateY(-6px); }
+}
+@media (min-width: 641px) and (max-width: 1180px) { .tile--shortcuts .tm-art.sc-art { top: 26%; width: 30%; } }
+@media (prefers-reduced-motion: reduce) { .tile--shortcuts:hover .sc-art img { transform: none; } }
+/* "1 tap →" on the first line, "a full routine" under it; the phone is placed against the whole tile, not the grid column */
+.sc-value .sc-rest { display: block; margin-top: 2px; }
+@media (min-width: 641px) {
+  .tile--shortcuts .tm-art.sc-art { grid-column: auto; grid-row: auto; right: 9%; top: 20%; width: 32%; max-width: 240px; }
+}
+@media (min-width: 641px) and (max-width: 1180px) { .tile--shortcuts .tm-art.sc-art { top: 24%; width: 31%; } }
+
+/* Timer and Shortcuts: the picture runs off the bottom edge, and the case study bar
+   stretches across the whole widget on top of it, like the cards on the Projects page */
+@media (min-width: 641px) {
+  .tile--timer .tm-bar { grid-column: 1 / -1; position: relative; inset: auto; z-index: 2; }
+  .tile--timer:not(.tile--shortcuts) .tm-art { position: absolute; grid-column: auto; grid-row: auto; right: 7%; top: 30%; width: 45%; max-width: 360px; display: block; }
+  .tile--timer:not(.tile--shortcuts) .tm-art img { max-width: none; }
+  .tile--shortcuts .tm-art.sc-art { top: 18%; right: 11%; width: 30%; }
+}
+@media (min-width: 900px) and (max-width: 1180px) {
+  .tile--timer:not(.tile--shortcuts) .tm-art { top: 26%; width: 44%; }
+  .tile--shortcuts .tm-art.sc-art { top: 22%; width: 28%; }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .tile--timer:not(.tile--shortcuts) .tm-art { top: 30%; width: 44%; }
+  .tile--timer:not(.tile--shortcuts) .tm-art img { max-width: none; }
+}
+/* keep "Retina UI" on the card readable above the bar; the rest of the card slides under it */
+@media (min-width: 1181px) { .tile--timer:not(.tile--shortcuts) .tm-art { top: 21%; right: 10%; width: 41%; } }
+@media (min-width: 900px) and (max-width: 1180px) { .tile--timer:not(.tile--shortcuts) .tm-art { top: 18%; right: 12%; width: 40%; } }
+@media (min-width: 641px) and (max-width: 899px) { .tile--timer:not(.tile--shortcuts) .tm-art { top: 15%; right: 10%; width: 34%; } }
+
+/* ---------- Phones: a full-width top bar with the page name and a menu button ---------- */
+.nav-burger { display: none; }
+@media (max-width: 640px) {
+  .topnav { left: 12px; right: 12px; transform: none; flex-wrap: wrap; justify-content: space-between; gap: 0; padding: 4px 4px 4px 6px; border-radius: 26px; }
+  .topnav .topnav-link { display: none; }
+  .theme-toggle.in-nav { width: 44px; height: 44px; margin: 0; }
+  .theme-toggle.in-nav svg { width: 19px; height: 19px; }
+  .nav-burger {
+    display: inline-flex; align-items: center; gap: 12px; margin-left: auto; min-height: 44px; padding: 0 14px 0 16px;
+    border: 0; border-radius: 999px; background: none; color: var(--text); cursor: pointer;
+    font: 600 16px/1 var(--font-display, inherit); letter-spacing: -0.01em;
+  }
+  .nav-burger:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .nav-burger-icon { position: relative; display: block; width: 20px; height: 14px; }
+  .nav-burger-icon i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s cubic-bezier(.2,.9,.3,1), opacity .2s, top .25s cubic-bezier(.2,.9,.3,1); }
+  .nav-burger-icon i:nth-child(1) { top: 0; }
+  .nav-burger-icon i:nth-child(2) { top: 6px; }
+  .nav-burger-icon i:nth-child(3) { top: 12px; }
+  .topnav.is-open .nav-burger-icon i:nth-child(1) { top: 6px; transform: rotate(45deg); }
+  .topnav.is-open .nav-burger-icon i:nth-child(2) { opacity: 0; }
+  .topnav.is-open .nav-burger-icon i:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+
+  /* the open list: big rows, easy to tap */
+  .topnav.is-open { padding-bottom: 8px; box-shadow: 0 24px 48px -16px rgba(0,0,0,.35); }
+  .topnav.is-open .topnav-link {
+    display: flex; order: 2; flex: 0 0 100%; box-sizing: border-box; min-height: 52px; padding: 0 16px; margin: 0 2px;
+    border-radius: 16px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--text);
+    animation: nav-row-in .28s cubic-bezier(.2,.9,.3,1) both;
+  }
+  .topnav.is-open .topnav-link:first-of-type { margin-top: 6px; border-top: 0; }
+  .topnav.is-open .topnav-link + .topnav-link { box-shadow: inset 0 1px 0 var(--line); }
+  .topnav.is-open .topnav-link.is-active + .topnav-link, .topnav.is-open .topnav-link.is-active { box-shadow: none; }
+  .home .topnav.is-open .topnav-link.is-active { color: var(--blue); }
+  .topnav.is-open .topnav-link .dot { position: static; margin-left: 8px; }
+  .topnav.is-open .topnav-link:nth-of-type(2) { animation-delay: .02s; }
+  .topnav.is-open .topnav-link:nth-of-type(3) { animation-delay: .04s; }
+  .topnav.is-open .topnav-link:nth-of-type(4) { animation-delay: .06s; }
+  .topnav.is-open .topnav-link:nth-of-type(5) { animation-delay: .08s; }
+  .topnav.is-open .topnav-link:nth-of-type(6) { animation-delay: .1s; }
+}
+@keyframes nav-row-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .topnav.is-open .topnav-link { animation: none; } .nav-burger-icon i { transition: none; } }
+
+/* "Go to jail": a board game style card for the spam email */
+.jail { padding: 0; border: 0; background: none; overflow: visible; width: min(360px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); }
+.jail::backdrop { background: rgba(10, 20, 30, .55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.jail-card {
+  --ink: #24405f;
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 26px 24px 22px; border-radius: 14px; color: var(--ink);
+  background: radial-gradient(120% 90% at 30% 10%, #e6f3ea 0%, #cfe5d6 60%, #c2dccb 100%);
+  box-shadow: 0 30px 70px -20px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.2);
+  max-height: calc(100dvh - 24px); overflow-y: auto;
+}
+.jail-card::before { content: ""; position: absolute; inset: 10px; border: 2.5px solid var(--ink); border-radius: 6px; pointer-events: none; }
+.jail-h { margin: 6px 0 12px; font-size: 38px; line-height: 1; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.jail-art { width: 66%; height: auto; margin: 0 0 12px; }
+.jail-sub { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.jail-d { font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+.jail-d p { margin: 0 0 10px; }
+.jail-d ul { margin: 0 auto 12px; padding: 0; list-style: none; text-align: left; max-width: 270px; }
+.jail-d li { position: relative; padding-left: 20px; margin-bottom: 4px; }
+.jail-d li::before { content: "✕"; position: absolute; left: 0; top: 0; font-weight: 700; }
+.jail-fine { margin: 2px 0 16px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.jail form { margin: 0; }
+.home .jail-btn { min-height: 44px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 999px; background: var(--ink); color: #e6f3ea; font: 600 15px/1 var(--font); cursor: pointer; transition: transform .15s; }
+.home .jail-btn:hover { background: #1a3049; }
+.jail-btn:active { transform: scale(.96); }
+.jail-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.jail[open] .jail-card { animation: jail-in .5s cubic-bezier(.2,1.3,.4,1) both; }
+@keyframes jail-in { from { opacity: 0; transform: perspective(900px) rotateY(-80deg) scale(.85); } }
+@media (max-width: 640px) { .jail-h { font-size: 32px; } .jail-art { width: 58%; } }
+@media (prefers-reduced-motion: reduce) { .jail[open] .jail-card { animation: none; } }
+
+/* Project widgets: on hover, the VIEW button turns solid blue */
+.fc-get { transition: background .2s, color .2s, box-shadow .2s; }
+@media (hover: hover) {
+  .home .tile--featured:hover .fc-get,
+  .home .tile--timer:hover .tm-bar .fc-get { background: #007aff; color: #fff; box-shadow: 0 4px 12px -4px rgba(0, 122, 255, .6); }
+}

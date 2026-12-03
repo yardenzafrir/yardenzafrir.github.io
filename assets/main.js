@@ -395,3 +395,51 @@
     name(iconFor(isCase(here) ? here : from), e.viewTransition);
   });
 })();
+
+
+/* ---------- Phones: the top bar becomes the current page + a menu button; the links open as a list ---------- */
+(function () {
+  "use strict";
+  var nav = document.querySelector(".topnav");
+  if (!nav) return;
+  var mq = window.matchMedia("(max-width: 640px)");
+  var links = Array.prototype.slice.call(nav.querySelectorAll(".topnav-link"));
+  var active = nav.querySelector(".topnav-link.is-active") || nav.querySelector('.topnav-link[aria-current="page"]');
+  var label = active ? active.childNodes[0].textContent.trim() : "Menu";
+  if (!nav.id) nav.id = "site-nav";
+
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "nav-burger";
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-controls", nav.id);
+  btn.innerHTML = '<span class="nav-burger-label">' + label + '</span>' +
+    '<span class="nav-burger-icon" aria-hidden="true"><i></i><i></i><i></i></span>' +
+    '<span class="visually-hidden">: open menu</span>';
+  nav.appendChild(btn);
+
+  function setOpen(open) {
+    nav.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.querySelector(".visually-hidden").textContent = open ? ": close menu" : ": open menu";
+  }
+  btn.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
+  links.forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); btn.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (nav.classList.contains("is-open") && !nav.contains(e.target)) setOpen(false);
+  });
+
+  // the theme button lives inside the bar on phones, on every page
+  var theme = document.querySelector(".theme-toggle");
+  function place() {
+    if (!mq.matches) setOpen(false);
+    if (!theme) return;
+    if (mq.matches) { if (theme.parentNode !== nav) nav.insertBefore(theme, nav.firstChild); theme.classList.add("in-nav"); }
+    else if (theme.parentNode === nav) { document.body.insertBefore(theme, nav); theme.classList.remove("in-nav"); }
+  }
+  place();
+  mq.addEventListener ? mq.addEventListener("change", place) : mq.addListener(place);
+})();

@@ -36,7 +36,7 @@
     order.forEach(function (id) { var el = $('[data-id="' + id + '"]', grid); if (el) grid.appendChild(el); });
     DEFAULT_ORDER.forEach(function (id) { if (order.indexOf(id) < 0) grid.appendChild($('[data-id="' + id + '"]', grid)); });
   }
-  try { var saved = JSON.parse(store("yz-layout-v7") || "null"); if (Array.isArray(saved)) applyOrder(saved); } catch (e) {}
+  try { var saved = JSON.parse(store("yz-layout-v10") || "null"); if (Array.isArray(saved)) applyOrder(saved); } catch (e) {}
   $$(".tile", grid).forEach(function (t, i) { t.style.setProperty("--i", i); });
 
   /* ---------- Theme toggle sits inside the nav on phones ---------- */
@@ -309,6 +309,15 @@
         if (open) m.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
       });
     });
+  })();
+
+  /* ---------- 5b. Spam email: the "go to jail" card ---------- */
+  (function () {
+    var spam = $(".msg--spam"), dlg = $(".jail");
+    if (!spam || !dlg || typeof dlg.showModal !== "function") return;
+    spam.addEventListener("click", function () { dlg.showModal(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () { spam.focus(); });
   })();
 
   /* ---------- 6. Freeform career board ---------- */
@@ -762,13 +771,13 @@
     var btn = $(".edit-btn"), reset = $(".reset-btn"), hint = $(".edit-hint"), picked = null;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     var d = null, justDragged = false, raf = 0;
-    function save() { store("yz-layout-v7", JSON.stringify($$(".tile", grid).map(function (t) { return t.dataset.id; }))); }
+    function save() { store("yz-layout-v10", JSON.stringify($$(".tile", grid).map(function (t) { return t.dataset.id; }))); }
     function editing() { return grid.classList.contains("is-editing"); }
     function unpick() { if (picked) { picked.classList.remove("is-picked"); picked = null; } }
     btn.addEventListener("click", function () {
       var on = !editing();
       grid.classList.toggle("is-editing", on); btn.setAttribute("aria-pressed", on);
-      $("span", btn).textContent = on ? "Done" : "Edit layout"; reset.hidden = !on; hint.hidden = !on;
+      $("span", btn).textContent = on ? "Done" : "Edit Widgets"; reset.hidden = !on; hint.hidden = !on;
       unpick();
     });
 

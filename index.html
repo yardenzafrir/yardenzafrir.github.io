@@ -14,8 +14,8 @@
   <script>try{var t=localStorage.getItem("yz-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <!-- Remember the page transition (if any) so the studio embed can wait for it to finish -->
   <script>addEventListener("pagereveal",function(e){window.yzReveal=e.viewTransition?e.viewTransition.finished:null;});</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261205k">
-  <link rel="stylesheet" href="assets/home.css?v=20261205k">
+  <link rel="stylesheet" href="assets/styles.css?v=20261206e">
+  <link rel="stylesheet" href="assets/home.css?v=20261206e">
 </head>
 <body class="home" data-root="">
   <a class="skip-link" href="#grid">Skip to content</a>
@@ -70,9 +70,6 @@
         <hr>
         <div class="intro-body">
           <p class="intro-lead">This is my little corner of the internet: a collection of projects, thoughts, interests, and little bits of life I’ve picked up along the way, all tucked into a few widgets.</p>
-          <p>I’ve spent the last few years designing products, most recently at Paradox Security Systems. Before that, I led design at FACTS and managed two designers. I’ve also worked with all kinds of teams, from startups to bigger companies like Bank Mizrahi Tefahot, Discount Bank, DAZN, Ivory Software, and Arcademy.</p>
-          <p>Now I’m bringing that design experience into product management.</p>
-          <p>Want to see what I’ve been working on? Have a look at my <a href="projects.html">case studies</a>. And feel free to click around. It’s pretty hard to break. Probably. If something does go wrong, Claude will (fix it) help me figure it out.</p>
         </div>
       </section>
 
@@ -168,24 +165,6 @@
         </div>
       </section>
 
-      <!-- Yarden's studio: the interactive pixel room (embedded from studio/, as in the Framer site).
-           Sandboxed: a same-origin embed that's running stops the page transition to About from playing. -->
-      <section class="tile tile--studio" data-id="studio" aria-label="Yarden's pixel studio">
-        <iframe data-src="studio/index.html" title="Yarden's pixel studio: drag his twin around and visit the stations"></iframe>
-      </section>
-
-      <!-- 4. Where to find me -->
-      <section class="tile tile--switcher" data-id="switcher" aria-label="Where to find me">
-        <p class="tile-head sw-label" aria-live="polite"><span class="sw-label-icon" aria-hidden="true"></span><span class="sw-label-name">LinkedIn</span></p>
-        <div class="sw-cards"></div>
-        <div class="sw-dock" data-own-tabs role="tablist" aria-label="Where to find me">
-          <button class="sw-app is-active" role="tab" aria-selected="true" data-app="linkedin" aria-label="LinkedIn"><svg class="appicon" aria-hidden="true"><use href="#i-linkedin"/></svg></button>
-          <button class="sw-app" role="tab" aria-selected="false" tabindex="-1" data-app="dia" aria-label="Dia"><img src="assets/apps/dia.png" alt=""></button>
-          <button class="sw-app" role="tab" aria-selected="false" tabindex="-1" data-app="files" aria-label="Files"><svg class="appicon" aria-hidden="true"><use href="#i-files"/></svg></button>
-          <button class="sw-app" role="tab" aria-selected="false" tabindex="-1" data-app="podcasts" aria-label="Spotify podcasts"><svg class="appicon" aria-hidden="true"><use href="#i-spotify"/></svg></button>
-        </div>
-      </section>
-
       <!-- 6. Mail -->
       <section class="tile tile--newsletter" data-id="newsletter" aria-label="Inbox">
         <aside class="mail-side">
@@ -240,7 +219,7 @@
               <span class="msg-subj">What are we trying to improve here?</span>
               <span class="msg-prev">Before we jump into solutions, can we agree on the problem and how we’ll know it’s getting better? “Make it easier” is a good start, but analytics needs a little more to work with.</span>
             </button>
-            <button type="button" class="msg msg--open msg--spam" data-box="inbox" aria-expanded="false">
+            <button type="button" class="msg msg--spam" data-box="inbox" aria-haspopup="dialog">
               <span class="msg-row"><b>Nigerian Prince</b><time>Inbox</time></span>
               <span class="msg-subj">i hav many money to giv, what your credit card</span>
             </button>
@@ -291,6 +270,66 @@ Always asking questions and trying to get to the source just so the customer wil
               <span class="msg-prev">Click to open a new email to me.</span>
             </a>
           </div>
+        </div>
+      </section>
+
+      <!-- Yarden's studio: the interactive pixel room (embedded from studio/, as in the Framer site).
+           Sandboxed: a same-origin embed that's running stops the page transition to About from playing. -->
+      <section class="tile tile--studio" data-id="studio" aria-label="Yarden's pixel studio">
+        <iframe data-src="studio/index.html" title="Yarden's pixel studio: drag his twin around and visit the stations"></iframe>
+      </section>
+
+      <!-- 12. Featured project: Hummingbird, in the same card as on the Projects page -->
+      <a class="tile tile--silicon tile--featured" data-id="silicon" href="work/hummingbird.html" aria-label="Featured project: Hummingbird case study">
+        <span class="ft-text">
+          <span class="ft-eyebrow">Featured project</span>
+          <span class="ft-title">Modernizing a platform nobody wanted to touch</span>
+        </span>
+        <span class="ft-shot" aria-hidden="true"><img src="assets/projects/hummingbird-shot.jpg" alt="" loading="lazy" decoding="async"></span>
+        <span class="fc-bar">
+          <span class="fc-icon ft-icon" aria-hidden="true"><img src="assets/projects/icons/hummingbird.png?v=2" alt=""></span>
+          <span class="fc-txt"><b>Hummingbird</b><small>Case study · Paradox, 2026</small></span>
+          <span class="fc-get" aria-hidden="true">VIEW</span>
+        </span>
+      </a>
+
+      <!-- 13b. Timer: the Retina UI handoff time (moved from the old profile page) -->
+      <a class="tile tile--timer" data-id="timer" href="work/retina.html" aria-labelledby="tm-h tm-v tm-cs"><span class="visually-hidden" id="tm-cs">Retina UI case study</span>
+        <span class="tile-head"><span class="hm-ic hm-ic--orange" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span id="tm-h">Timer</span></span>
+        <span class="arrow arrow--fwd tm-arrow bk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <p class="tm-value" id="tm-v"><span class="visually-hidden">From about 5 hours to about 8 minutes: </span><span aria-hidden="true">~5h <span class="tm-to">→</span> ~8<span class="tm-unit">min</span></span></p>
+        <p class="tm-desc">Time to take a complex flow from design to developer-ready handoff, before and after the Retina UI design system.</p>
+        <span class="fc-bar tm-bar" aria-hidden="true">
+          <span class="fc-icon ft-icon"><img src="assets/projects/icons/retina.png?v=2" alt=""></span>
+          <span class="fc-txt"><b>Retina UI</b><small>Case study · Paradox</small></span>
+          <span class="fc-get">VIEW</span>
+        </span>
+        <span class="tm-art" aria-hidden="true"><img src="assets/projects/retina-card.jpg" alt="" width="900" height="688" loading="lazy" decoding="async"></span>
+      </a>
+
+      <!-- 13c. Shortcuts: Scenarios in Quick Access (same layout as the Timer) -->
+      <a class="tile tile--timer tile--shortcuts" data-id="shortcuts" href="work/scenarios.html" aria-labelledby="sc-h sc-v sc-cs"><span class="visually-hidden" id="sc-cs">Scenarios case study</span>
+        <span class="tile-head"><span class="hm-ic hm-ic--shortcuts" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2 20.8 12 12 20.8 3.2 12Z" fill="rgba(255,255,255,.55)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" transform="translate(0 2.6) scale(1 .62) translate(0 6)"/><path d="M12 3.2 20.8 12 12 20.8 3.2 12Z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" transform="translate(0 -2.4) scale(1 .62) translate(0 6)"/></svg></span><span id="sc-h">Shortcuts</span></span>
+        <span class="arrow arrow--fwd tm-arrow bk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <p class="tm-value sc-value" id="sc-v"><span class="visually-hidden">1 tap runs a full routine: </span><span aria-hidden="true">1 tap <span class="tm-to">→</span> <span class="sc-rest">a full routine</span></span></p>
+        <p class="tm-desc">Put frequently used scenarios in Quick Access, ready to run when needed.</p>
+        <span class="fc-bar tm-bar" aria-hidden="true">
+          <span class="fc-icon ft-icon"><img src="assets/projects/icons/scenarios.png?v=2" alt=""></span>
+          <span class="fc-txt"><b>Scenarios</b><small>Case study · Paradox</small></span>
+          <span class="fc-get">VIEW</span>
+        </span>
+        <span class="tm-art sc-art" aria-hidden="true"><img src="assets/projects/scenarios-shot.jpg" alt="" width="747" height="1300" loading="lazy" decoding="async"></span>
+      </a>
+
+      <!-- 4. Where to find me -->
+      <section class="tile tile--switcher" data-id="switcher" aria-label="Where to find me">
+        <p class="tile-head sw-label" aria-live="polite"><span class="sw-label-icon" aria-hidden="true"></span><span class="sw-label-name">LinkedIn</span></p>
+        <div class="sw-cards"></div>
+        <div class="sw-dock" data-own-tabs role="tablist" aria-label="Where to find me">
+          <button class="sw-app is-active" role="tab" aria-selected="true" data-app="linkedin" aria-label="LinkedIn"><svg class="appicon" aria-hidden="true"><use href="#i-linkedin"/></svg></button>
+          <button class="sw-app" role="tab" aria-selected="false" tabindex="-1" data-app="dia" aria-label="Dia"><img src="assets/apps/dia.png" alt=""></button>
+          <button class="sw-app" role="tab" aria-selected="false" tabindex="-1" data-app="files" aria-label="Files"><svg class="appicon" aria-hidden="true"><use href="#i-files"/></svg></button>
+          <button class="sw-app" role="tab" aria-selected="false" tabindex="-1" data-app="podcasts" aria-label="Spotify podcasts"><svg class="appicon" aria-hidden="true"><use href="#i-spotify"/></svg></button>
         </div>
       </section>
 
@@ -419,20 +458,6 @@ Always asking questions and trying to get to the source just so the customer wil
         <p class="visually-hidden" aria-live="polite"></p>
       </section>
 
-      <!-- 12. Featured project: Hummingbird, in the same card as on the Projects page -->
-      <a class="tile tile--silicon tile--featured" data-id="silicon" href="work/hummingbird.html" aria-label="Featured project: Hummingbird case study">
-        <span class="ft-text">
-          <span class="ft-eyebrow">Featured project</span>
-          <span class="ft-title">Modernizing a platform nobody wanted to touch</span>
-        </span>
-        <span class="ft-shot" aria-hidden="true"><img src="assets/projects/hummingbird-shot.jpg" alt="" loading="lazy" decoding="async"></span>
-        <span class="fc-bar">
-          <span class="fc-icon ft-icon" aria-hidden="true"><img src="assets/projects/icons/hummingbird.png?v=2" alt=""></span>
-          <span class="fc-txt"><b>Hummingbird</b><small>Case study · Paradox, 2026</small></span>
-          <span class="fc-get" aria-hidden="true">VIEW</span>
-        </span>
-      </a>
-
       <!-- 13. Books: three covers from the shelf (product, design, money); the full list is on books.html -->
       <a class="tile tile--books" data-id="books" href="books.html" aria-labelledby="bk-h bk-all"><span class="visually-hidden" id="bk-all">See all books</span>
         <span class="tile-head"><svg class="appicon" aria-hidden="true"><use href="#i-books"/></svg>Books</span>
@@ -448,19 +473,6 @@ Always asking questions and trying to get to the source just so the customer wil
             <img class="bk bk--img" src="assets/books/investing-for-the-lazy.jpg" alt="" decoding="async">
           </div>
         </div>
-      </a>
-
-      <!-- 13b. Timer: the Retina UI handoff time (moved from the old profile page) -->
-      <a class="tile tile--timer" data-id="timer" href="work/retina.html" aria-labelledby="tm-h tm-v tm-cs"><span class="visually-hidden" id="tm-cs">Retina UI case study</span>
-        <span class="tile-head"><span class="hm-ic hm-ic--orange" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span id="tm-h">Timer</span></span>
-        <span class="arrow arrow--fwd tm-arrow bk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <p class="tm-value" id="tm-v"><span class="visually-hidden">From about 5 hours to about 8 minutes: </span><span aria-hidden="true">~5h <span class="tm-to">→</span> ~8<span class="tm-unit">min</span></span></p>
-        <p class="tm-desc">Time to take a complex flow from design to developer-ready handoff, before and after the Retina UI design system.</p>
-        <span class="fc-bar tm-bar" aria-hidden="true">
-          <span class="fc-icon ft-icon"><img src="assets/projects/icons/retina.png?v=2" alt=""></span>
-          <span class="fc-txt"><b>Retina UI</b><small>Case study · Paradox</small></span>
-          <span class="fc-get">VIEW</span>
-        </span>
       </a>
 
       <!-- 14. Shortcut -->
@@ -487,11 +499,44 @@ Always asking questions and trying to get to the source just so the customer wil
     </div>
 
     <div class="edit-row">
-      <button class="edit-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/></svg><span>Edit layout</span></button>
-      <button class="reset-btn" type="button" hidden>Reset</button>
+      <button class="edit-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.2"/></svg><span>Edit Widgets</span></button>
+      <button class="reset-btn" type="button" hidden>Reset Layout</button>
     </div>
-    <p class="edit-hint" hidden>Drag tiles to rearrange them, or tap two tiles to swap.</p>
+    <p class="edit-hint" hidden>Drag widgets to rearrange them, or tap two to swap.</p>
   </main>
+
+  <!-- Clicking the spam email: a board game style card about phishing -->
+  <dialog class="jail" aria-labelledby="jail-h" aria-describedby="jail-d">
+    <div class="jail-card">
+      <h2 class="jail-h" id="jail-h">Go to jail</h2>
+      <svg class="jail-art" viewBox="0 0 200 160" aria-hidden="true" fill="none" stroke="#24405f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M146 86 L184 58 Q176 86 184 114 Z" fill="#3f70b3"/>
+        <path d="M84 58 Q104 30 128 58" fill="#3f70b3"/>
+        <ellipse cx="100" cy="88" rx="54" ry="34" fill="#4a7cc0"/>
+        <path d="M112 72 q8 8 0 16 M124 70 q8 10 0 20 M112 92 q8 8 0 16" stroke-width="2.5"/>
+        <path d="M92 104 q10 8 20 0" stroke-width="3"/>
+        <circle cx="72" cy="80" r="11" fill="#fff"/>
+        <circle cx="69" cy="83" r="4.5" fill="#24405f" stroke="none"/>
+        <path d="M60 64 L82 70" stroke-width="3.5"/>
+        <path d="M50 102 Q57 95 64 102" stroke-width="3.5"/>
+        <path d="M56 58 L52 38 L63 48 L70 34 L77 48 L88 40 L84 60 Z" fill="#f2c94c"/>
+        <rect x="16" y="14" width="168" height="134" rx="8" stroke-width="5"/>
+        <path d="M44 14 V148 M72 14 V148 M100 14 V148 M128 14 V148 M156 14 V148" stroke-width="5"/>
+        <path d="M16 46 H184" stroke-width="5"/>
+      </svg>
+      <p class="jail-sub">Phishing attempt detected</p>
+      <div id="jail-d" class="jail-d">
+        <p>This “prince” has been sent straight to jail. Real royalty doesn’t email strangers asking for card details.</p>
+        <ul>
+          <li>Never share passwords or card numbers by email.</li>
+          <li>Check who really sent it, not just the name shown.</li>
+          <li>Urgent and too good to be true? Don’t click.</li>
+        </ul>
+      </div>
+      <p class="jail-fine">Do not pass Go. Do not share your card number.</p>
+      <form method="dialog"><button class="jail-btn" type="submit" autofocus>Got it, I’ll stay safe</button></form>
+    </div>
+  </dialog>
 
   <dialog class="booth" aria-label="Photo Booth">
     <div class="booth-stage">
@@ -518,8 +563,8 @@ Always asking questions and trying to get to the source just so the customer wil
     </div>
   </dialog>
 
-  <script src="assets/config.js?v=20261205k"></script>
-  <script src="assets/main.js?v=20261205k"></script>
-  <script src="assets/home.js?v=20261205k"></script>
+  <script src="assets/config.js?v=20261206e"></script>
+  <script src="assets/main.js?v=20261206e"></script>
+  <script src="assets/home.js?v=20261206e"></script>
 </body>
 </html>
