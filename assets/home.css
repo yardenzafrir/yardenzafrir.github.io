@@ -1434,3 +1434,35 @@ a.tile--books { text-decoration: none; color: var(--text); }
   .home .tile--featured:hover .fc-get,
   .home .tile--timer:hover .tm-bar .fc-get { background: #007aff; color: #fff; box-shadow: 0 4px 12px -4px rgba(0, 122, 255, .6); }
 }
+
+/* Home project widgets: the app icon travels into the case study header and back */
+@media (prefers-reduced-motion: reduce) { .fc-icon { view-transition-name: none !important; } }
+
+/* Where to find me: a Mac window bar on top (traffic lights, then the app's icon and name), like Freeform */
+.tile--switcher { --sw-pad: 24px; padding-top: 0; justify-content: flex-start; }
+.sw-bar { display: flex; align-items: center; gap: 12px; margin: 0 0 16px calc(-1 * var(--sw-pad)); padding: 12px 16px; background: var(--tile); border-bottom: 1px solid var(--line); }
+.sw-bar .sw-label { margin: 0; color: var(--text); }
+.sw-bar + .sw-cards { margin-top: auto; }
+.tile--switcher .sw-dock { margin-bottom: auto; }
+@media (max-width: 640px) { .tile--switcher { --sw-pad: 16px; padding-top: 0; } .sw-bar { padding: 10px 12px; } }
+/* no lift when hovering a card */
+.sw-card:hover { transform: none; }
+/* 900–1180px: the tile is shorter, so the bar, cards and dock tighten up to keep the dock inside */
+@media (min-width: 641px) and (max-width: 1180px) {
+  .tile--switcher { padding-bottom: 14px; }
+  .sw-bar { padding: 8px 14px; margin-bottom: 8px; }
+  .tile--switcher .sw-cards { padding: 6px; margin-bottom: 12px; }
+  .tile--switcher .sw-app { --size: 50px; padding: 4px; }
+}
+@media (min-width: 900px) and (max-width: 1080px) {
+  .sw-bar { padding: 6px 14px; margin-bottom: 6px; }
+  .tile--switcher .sw-cards { margin-bottom: 8px; }
+  .tile--switcher .sw-card { padding: 7px 12px; }
+  .tile--switcher .sw-app { --size: 46px; }
+}
+
+/* Edit Widgets dragging: the held tile follows the finger or mouse exactly (no easing), the others glide */
+.grid { position: relative; }
+.grid.is-editing > .tile.is-dragging, .grid.is-editing > .tile.is-dropping { transition: box-shadow .2s; }
+.grid.is-editing > .tile.is-dropping { position: relative; z-index: 19; animation: none; }
+.grid.is-dragging-tile { -webkit-user-select: none; user-select: none; }

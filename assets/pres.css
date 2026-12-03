@@ -177,3 +177,55 @@ body.has-pres .pres { margin-top: 24px; }
 /* Portrait video in a presentation beat */
 .pres-video { max-width: 340px; }
 .pres-video video { display: block; width: 100%; height: auto; background: #000; }
+
+/* pause: when the <mark> phrase lights up, everything else goes dark grey for a second */
+.pres-words.is-pulse span:not(.pulse) { color: #3a3a3f; text-shadow: none; }
+
+/* alarm: the <b> phrase lights up in red and flashes like an alarm (it stays lit through the spotlight) */
+.pres-words--long { height: 320vh; }
+.pres-words span.hot.alarm.on { color: #ff3b30; animation: pres-alarm 1s linear infinite; }
+@keyframes pres-alarm {
+  0%, 45% { color: #ff3b30; text-shadow: 0 0 18px rgba(255, 59, 48, .85), 0 0 46px rgba(255, 59, 48, .45); }
+  55%, 100% { color: #5c1714; text-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pres-words--long { height: auto; }
+  .pres-words span.hot.alarm, .pres-words span.hot.alarm.on { color: #ff3b30; animation: none; text-shadow: 0 0 18px rgba(255, 59, 48, .6); }
+}
+/* A wide video inside a media frame fills it like a picture */
+.pres-frame > video { display: block; width: 100%; height: auto; background: #000; }
+
+/* "for seconds:00": the hundredths keep a fixed width so the headline doesn't wobble */
+.pres-ms { display: inline-block; width: 1.25em; text-align: left; font-variant-numeric: tabular-nums; }
+/* "dared": white to red as the headline scrolls up */
+.pres-red { --r: 0; color: color-mix(in srgb, #ff3b30 calc(var(--r) * 100%), #fff); text-shadow: 0 0 18px rgba(255, 59, 48, calc(var(--r) * .8)), 0 0 60px rgba(255, 59, 48, calc(var(--r) * .45)); }
+
+/* 1989: a full-screen street photo with the year, like a title card; scrolling turns it into the plain layout */
+.pres-cine { position: relative; height: 400vh; }
+.pres-cine__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
+.pres-cine__bg { position: absolute; inset: 0; overflow: hidden; will-change: clip-path, opacity; }
+.pres .pres-cine__bg img { transform: scale(1.12); will-change: transform; }
+.pres .pres-cine__bg img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) contrast(1.06) blur(.4px); }
+.pres-cine__bg::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(0, 0, 0, .52), rgba(0, 0, 0, .85) 100%), linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .1) 30%, rgba(0, 0, 0, .1) 70%, rgba(0, 0, 0, .6)); }
+.pres-cine__text { position: relative; width: 100%; }
+.pres-cine__text [data-cine-in] { opacity: 0; will-change: opacity, transform; }
+.pres-cine__mega { position: relative; will-change: transform; }
+.pres-cine__place { position: absolute; left: 0; right: 0; top: 100%; margin: 26px 0 0; font-size: clamp(12px, 1.3vw, 15px); font-weight: 600; letter-spacing: .38em; text-transform: uppercase; color: rgba(255, 255, 255, .82); text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
+.pres-beat--after { min-height: auto; padding: 0 0 18vh; }
+.pres-beat--after .pres-media { position: relative; margin-top: -14vh; }
+@media (prefers-reduced-motion: reduce) { .pres-beat--after .pres-media { margin-top: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pres-cine { height: auto; }
+  .pres-cine__stage { position: relative; height: auto; min-height: 100vh; padding: 18vh 0; box-sizing: border-box; }
+  .pres .pres-cine__bg img { transform: none; }
+  .pres-cine__text [data-cine-in] { opacity: 1; }
+  .pres-cine__place { position: static; }
+  .pres-cine .pres-sub { color: #c7c7cc; }
+}
+
+/* red: the <u> word lights up in red with a red glow */
+.pres-words span.hot.red.on { color: #ff3b30; text-shadow: 0 0 18px rgba(255, 59, 48, .8), 0 0 60px rgba(255, 59, 48, .45); }
+@media (prefers-reduced-motion: reduce) { .pres-words span.hot.red { color: #ff3b30; text-shadow: 0 0 18px rgba(255, 59, 48, .6); } }
+.pres-cine__place { transform-origin: 50% 0; }
+@media (prefers-reduced-motion: reduce) { .pres-cine__place { transform: none; } }

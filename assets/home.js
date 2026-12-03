@@ -781,16 +781,21 @@
       unpick();
     });
 
-    // FLIP: move the DOM, then animate every other tile from where it was to where it lands
-    function rects() { var m = new Map(); $$(".tile", grid).forEach(function (t) { m.set(t, t.getBoundingClientRect()); }); return m; }
+    // Positions come from the layout (offsetLeft/Top ignore transforms), so running animations never confuse them
+    var anims = new WeakMap();
+    function tiles() { return $$(".tile", grid); }
+    function rects() { var m = new Map(); tiles().forEach(function (t) { m.set(t, t.getBoundingClientRect()); }); return m; }
+    // FLIP: move the DOM, then animate every other tile from where it is on screen now to its new slot
     function flip(before, skip) {
       if (reduce.matches) return;
-      $$(".tile", grid).forEach(function (t) {
+      var g = grid.getBoundingClientRect();
+      tiles().forEach(function (t) {
         if (t === skip) return;
-        var o = before.get(t), n = t.getBoundingClientRect(); if (!o) return;
-        var dx = o.left - n.left, dy = o.top - n.top;
+        var o = before.get(t); if (!o) return;
+        var run = anims.get(t); if (run) run.cancel();
+        var dx = o.left - (g.left + t.offsetLeft), dy = o.top - (g.top + t.offsetTop);
         if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-        t.animate([{ transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" });
+        anims.set(t, t.animate([{ transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,.9,.3,1)" }));
       });
     }
     reset.addEventListener("click", function () { var r = rects(); applyOrder(DEFAULT_ORDER); flip(r); save(); toast("Layout reset"); });
@@ -809,65 +814,72 @@
       unpick();
     }, true);
 
-    // Drag: a mouse or pen starts after a small move; touch starts after a short press, so a swipe still scrolls the page
+    // Drag: a mouse or pen starts after a small move; touch starts after a short press, so a swipe still scrolls the page.
+    // Everything visual happens once per frame: follow the pointer, scroll near the edges, reorder.
     function place() {
-      if (!d) return;
-      var slot = d.el.getBoundingClientRect();     // includes the current translate
-      var lx = slot.left - d.tx, ly = slot.top - d.ty; // the tile's own grid slot
-      d.tx = d.px - d.gx - lx; d.ty = d.py - d.gy - ly;
-      d.el.style.transform = "translate(" + d.tx + "px," + d.ty + "px) scale(1.03)";
+      var g = grid.getBoundingClientRect();
+      var x = d.px - d.gx - (g.left + d.el.offsetLeft), y = d.py - d.gy - (g.top + d.el.offsetTop);
+      d.el.style.transform = "translate3d(" + x + "px," + y + "px,0) scale(1.03)";
+      return g;
     }
-    function over(x, y) {
-      var hit = null;
-      $$(".tile", grid).forEach(function (t) {
+    function reorder(g) {
+      if (performance.now() < d.lock) return;
+      var x = d.px - g.left, y = d.py - g.top, hit = null;
+      tiles().forEach(function (t) {
         if (t === d.el) return;
-        var r = t.getBoundingClientRect();
-        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) hit = t;
+        var l = t.offsetLeft, tp = t.offsetTop, w = t.offsetWidth, h = t.offsetHeight, ix = w * .18, iy = h * .18;
+        if (x > l + ix && x < l + w - ix && y > tp + iy && y < tp + h - iy) hit = t;
       });
-      return hit;
+      if (!hit) { d.last = null; return; }
+      if (hit === d.last) return;
+      d.last = hit;
+      var list = tiles(), from = list.indexOf(d.el), to = list.indexOf(hit), r = rects();
+      grid.insertBefore(d.el, from < to ? hit.nextSibling : hit);
+      flip(r, d.el);
+      d.lock = performance.now() + 160;   // let the layout settle before the next swap, so tiles never ping-pong
+      place();
     }
-    function reorder() {
-      var t = over(d.px, d.py);
-      if (!t) { d.last = null; return; }
-      if (t === d.last) return;
-      d.last = t;
-      var tiles = $$(".tile", grid), from = tiles.indexOf(d.el), to = tiles.indexOf(t), r = rects();
-      grid.insertBefore(d.el, from < to ? t.nextSibling : t);
-      flip(r, d.el); place();
+    function frame() {
+      raf = 0;
+      if (!d || !d.on) return;
+      var edge = 80, v = 0;
+      if (d.py < edge) v = -Math.ceil((edge - d.py) / 5);
+      else if (d.py > innerHeight - edge) v = Math.ceil((d.py - (innerHeight - edge)) / 5);
+      if (v) window.scrollBy(0, v);
+      reorder(place());
+      if (v) raf = requestAnimationFrame(frame);   // keep scrolling while held at an edge
     }
-    function tick() { // scroll the page when the tile is held near the top or bottom edge
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(function step() {
-        if (!d || !d.on) return;
-        var edge = 70, v = 0;
-        if (d.py < edge) v = -Math.ceil((edge - d.py) / 6);
-        else if (d.py > innerHeight - edge) v = Math.ceil((d.py - (innerHeight - edge)) / 6);
-        if (v) { window.scrollBy(0, v); place(); reorder(); }
-        raf = requestAnimationFrame(step);
-      });
-    }
+    function schedule() { if (!raf) raf = requestAnimationFrame(frame); }
     function start() {
       unpick();
-      d.on = true; d.el.classList.add("is-dragging"); grid.classList.add("is-dragging-tile");
-      var r = d.el.getBoundingClientRect(); d.gx = d.sx - r.left; d.gy = d.sy - r.top; d.tx = 0; d.ty = 0;
+      d.on = true; d.lock = 0;
+      var run = anims.get(d.el); if (run) run.cancel();
+      var r = d.el.getBoundingClientRect(); d.gx = d.sx - r.left; d.gy = d.sy - r.top;
+      d.el.style.transformOrigin = d.gx + "px " + d.gy + "px";   // grow from the grab point, so it stays under the finger
+      d.el.classList.add("is-dragging"); grid.classList.add("is-dragging-tile");
       if (d.touch && navigator.vibrate) navigator.vibrate(10);
-      place(); tick();
+      schedule();
     }
     function finish() {
       if (!d) return;
-      var el = d.el, was = d.on; clearTimeout(d.timer); cancelAnimationFrame(raf); d = null;
+      var el = d.el, was = d.on; clearTimeout(d.timer); cancelAnimationFrame(raf); raf = 0; d = null;
       if (!was) return;
       justDragged = true; setTimeout(function () { justDragged = false; }, 0);
-      var from = el.style.transform; el.style.transform = "";
-      el.classList.remove("is-dragging"); grid.classList.remove("is-dragging-tile");
-      if (!reduce.matches) el.animate([{ transform: from }, { transform: "none" }], { duration: 240, easing: "cubic-bezier(.2,.9,.3,1)" });
+      var from = el.style.transform;
+      el.style.transform = "";
+      grid.classList.remove("is-dragging-tile");
+      if (reduce.matches) { el.classList.remove("is-dragging"); el.style.transformOrigin = ""; save(); return; }
+      el.classList.add("is-dropping"); el.classList.remove("is-dragging");
+      var drop = el.animate([{ transform: from }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" });
+      anims.set(el, drop);
+      drop.onfinish = drop.oncancel = function () { el.classList.remove("is-dropping"); el.style.transformOrigin = ""; };
       save();
     }
     grid.addEventListener("pointerdown", function (e) {
-      if (!editing() || e.button > 0) return;
+      if (!editing() || e.button > 0 || d) return;
       var t = e.target.closest(".tile"); if (!t) return;
-      d = { el: t, id: e.pointerId, sx: e.clientX, sy: e.clientY, px: e.clientX, py: e.clientY, on: false, last: null, touch: e.pointerType === "touch" };
-      if (d.touch) d.timer = setTimeout(function () { if (d && !d.on) start(); }, 280);
+      d = { el: t, id: e.pointerId, sx: e.clientX, sy: e.clientY, px: e.clientX, py: e.clientY, on: false, last: null, lock: 0, touch: e.pointerType === "touch" };
+      if (d.touch) d.timer = setTimeout(function () { if (d && !d.on) start(); }, 260);
     });
     window.addEventListener("pointermove", function (e) {
       if (!d || e.pointerId !== d.id) return;
@@ -877,10 +889,11 @@
         if (d.touch) { if (moved > 10) { clearTimeout(d.timer); d = null; } return; } // a swipe: let the page scroll
         if (moved > 6) start(); else return;
       }
-      place(); reorder();
+      schedule();
     });
-    window.addEventListener("pointerup", finish);
-    window.addEventListener("pointercancel", finish);
+    window.addEventListener("pointerup", function (e) { if (d && e.pointerId === d.id) finish(); });
+    window.addEventListener("pointercancel", function (e) { if (d && e.pointerId === d.id) finish(); });
+    window.addEventListener("blur", finish);
     // While a tile is held by touch, keep the page from scrolling under it
     grid.addEventListener("touchmove", function (e) { if (d && d.on) e.preventDefault(); }, { passive: false });
     grid.addEventListener("contextmenu", function (e) { if (editing()) e.preventDefault(); });

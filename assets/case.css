@@ -429,3 +429,26 @@ body.is-summary .cs-section ul.bullets--cards > li.detail { display: none; }
   .cs2-glance .cs2-section:has(.cs2-note) { grid-template-columns: minmax(0, 1fr); }
   .cs2-glance .cs2-info { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Small figures stay centered under the text (they don't break out wider like full images) */
+.cs-fig--small,
+.cs2-story .cs-section > .cs-fig.cs-fig--small { margin-left: auto; margin-right: auto; }
+
+/* The product work: three cards per row, as wide as the pictures */
+@media (min-width: 900px) {
+  .cs2-story .cs-pm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cs2-story .cs-pm li:last-child:nth-child(odd) { grid-column: auto; }
+  .cs2-story .cs-pm li:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) { .cs2-story .cs-section > .cs-pm { margin-left: -100px; margin-right: -100px; } }
+@media (min-width: 1280px) { .cs2-story .cs-section > .cs-pm { margin-left: -150px; margin-right: -150px; } }
+
+/* Hummingbird levels: the picture starts level with the first card and ends with the last one */
+@media (min-width: 721px) {
+  .cs-levels { align-items: stretch; margin-bottom: 64px; }
+  .cs2-story .cs-levels .cs-fig { position: relative; min-height: 0; margin: 0; }
+  .cs-levels .cs-fig-btn { position: absolute; inset: 0; height: 100%; }
+  .cs-levels .cs-fig-btn img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: top; }
+  .cs-levels .cs-fig figcaption { position: absolute; top: 100%; left: 0; right: 0; }
+  .cs-levels-list { align-content: start; }
+}

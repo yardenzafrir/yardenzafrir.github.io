@@ -212,7 +212,7 @@
     { g: "Case studies", e: "🎨", t: "Retina UI", s: "Design system", w: "case study", u: base + "work/retina.html" },
     { g: "Case studies", e: "⚙️", t: "Scenarios", s: "Automation framework", w: "case study", u: base + "work/scenarios.html" },
     { g: "Case studies", e: "⌨️", t: "K70M keypad", s: "Hardware interface", w: "case study", u: base + "work/k70m.html" },
-    { g: "Case studies", e: "🧠", t: "FACTS", s: "Growth & retention", w: "case study app", u: base + "work/facts-commando.html" },
+    { g: "Case studies", e: "🧠", t: "FACTS", s: "Growth & retention", w: "case study app", u: base + "work/facts.html" },
     { id: "cv", g: "Links", e: "📄", t: "Download CV", s: "PDF", a: "Open PDF", w: "cv resume pdf", u: cfg.cv, x: true },
     { id: "linkedin", g: "Links", e: "💼", t: "LinkedIn", s: "Posts and profile", a: "Open linkedin.com", w: "linkedin posts profile writing", u: cfg.linkedin, x: true }
   ];
@@ -356,7 +356,7 @@
 })();
 
 
-/* Projects <-> case study: only the icon of the project you open (or come back from) travels.
+/* Projects or Home <-> case study: only the icon of the project you open (or come back from) travels.
    Nothing carries a fixed view-transition-name; we name just that one icon at navigation time. */
 (function () {
   "use strict";
@@ -364,6 +364,7 @@
   function page(u) { try { return new URL(u, location.href).pathname.replace(/\/index\.html$/, "/"); } catch (e) { return ""; } }
   function isCase(p) { return /\/work\/[^/]+\.html$/.test(p); }
   function isProjects(p) { return /\/projects\.html$/.test(p); }
+  function isHome(p) { return /\/$/.test(p); }
   // The icon on this page that stands for the case study at path p
   function iconFor(p) {
     var here = page(location.href);
@@ -372,6 +373,10 @@
       var links = document.querySelectorAll(".pj-story[href]");
       for (var i = 0; i < links.length; i++) if (page(links[i].href) === p) return links[i].querySelector(".pj-icon");
     }
+    if (isHome(here)) {
+      var tiles = document.querySelectorAll("a.tile[href]");
+      for (var j = 0; j < tiles.length; j++) if (page(tiles[j].href) === p) return tiles[j].querySelector(".fc-icon");
+    }
     return null;
   }
   function name(el, vt) {
@@ -379,7 +384,20 @@
     el.style.viewTransitionName = NAME;
     if (vt && vt.finished) vt.finished.finally(function () { el.style.viewTransitionName = ""; });
   }
-  function paired(a, b) { return (isProjects(a) && isCase(b)) || (isCase(a) && isProjects(b)); }
+  function hub(p) { return isProjects(p) || isHome(p); }
+  function paired(a, b) { return (hub(a) && isCase(b)) || (isCase(a) && hub(b)); }
+  // Came to a case study from Home: its back link returns Home (so the icon can fly back into its widget)
+  (function () {
+    var back = document.querySelector(".cs2-back");
+    if (!back || !isCase(page(location.href))) return;
+    var from = "";
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin) from = page(document.referrer); } catch (e) {}
+    try { if (from) sessionStorage.setItem("yz-case-from:" + page(location.href), isHome(from) ? "home" : "other"); else from = sessionStorage.getItem("yz-case-from:" + page(location.href)) === "home" ? "/" : ""; } catch (e) {}
+    if (!isHome(from)) return;
+    back.setAttribute("href", "../index.html");
+    var label = back.lastChild;
+    if (label && label.nodeType === 3) label.textContent = "Home";
+  })();
   // Old page: name the icon for the project we're going to (Projects) or the one we're on (case study)
   window.addEventListener("pageswap", function (e) {
     if (!e.viewTransition || !e.activation || !e.activation.entry) return;
