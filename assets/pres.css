@@ -179,7 +179,7 @@ body.has-pres .pres { margin-top: 24px; }
 .pres-video video { display: block; width: 100%; height: auto; background: #000; }
 
 /* pause: when the <mark> phrase lights up, everything else goes dark grey for a second */
-.pres-words.is-pulse span:not(.pulse) { color: #3a3a3f; text-shadow: none; }
+.pres-words.is-pulse span:not(.pulse-now) { color: #3a3a3f; text-shadow: none; }
 
 /* alarm: the <b> phrase lights up in red and flashes like an alarm (it stays lit through the spotlight) */
 .pres-words--long { height: 320vh; }
@@ -201,10 +201,10 @@ body.has-pres .pres { margin-top: 24px; }
 .pres-red { --r: 0; color: color-mix(in srgb, #ff3b30 calc(var(--r) * 100%), #fff); text-shadow: 0 0 18px rgba(255, 59, 48, calc(var(--r) * .8)), 0 0 60px rgba(255, 59, 48, calc(var(--r) * .45)); }
 
 /* 1989: a full-screen street photo with the year, like a title card; scrolling turns it into the plain layout */
-.pres-cine { position: relative; height: 400vh; }
+.pres-cine { position: relative; height: 490vh; }
 .pres-cine__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
 .pres-cine__bg { position: absolute; inset: 0; overflow: hidden; will-change: clip-path, opacity; }
-.pres .pres-cine__bg img { transform: scale(1.12); will-change: transform; }
+.pres .pres-cine__bg img { transform: scale(1); will-change: transform; }
 .pres .pres-cine__bg img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) contrast(1.06) blur(.4px); }
 .pres-cine__bg::after { content: ""; position: absolute; inset: 0;
   background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(0, 0, 0, .52), rgba(0, 0, 0, .85) 100%), linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .1) 30%, rgba(0, 0, 0, .1) 70%, rgba(0, 0, 0, .6)); }
@@ -294,3 +294,28 @@ body.has-pres .pres { margin-top: 24px; }
 .pres-fade { transition: color 1.4s ease, text-shadow 1.4s ease; }
 .pres-fade.is-faded { color: #48484d; text-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .pres-fade { transition: none; } }
+
+/* Hummingbird 1989: today's city on top, torn away like paper as the years run back */
+.pres-cine__sheet, .pres-cine__now, .pres-cine__rim { position: absolute; inset: 0; }
+.pres-cine__now, .pres-cine__rim { will-change: clip-path; }
+.pres .pres-cine__now img { width: 100%; height: 100%; object-fit: cover; transform: scale(1); filter: saturate(.95) contrast(1.04); }
+.pres-cine__rim { background: linear-gradient(90deg, #d9d2c3, #f3eee4 40%, #e6dfd0); }
+@media (prefers-reduced-motion: reduce) { .pres-cine__sheet { display: none; } }
+
+/* Cards that light up in turn while scrolling, like a hover */
+[data-scroll-hover] .pres-tile { transition: opacity 1.1s var(--ease), transform 1.1s var(--ease), filter 1.1s var(--ease), translate .5s cubic-bezier(.2, .9, .3, 1), background .5s ease, box-shadow .5s ease; transition-delay: var(--d, 0s), var(--d, 0s), var(--d, 0s), 0s, 0s, 0s; }
+[data-scroll-hover] .pres-tile.is-hot { translate: 0 -8px; background: linear-gradient(160deg, rgba(140, 190, 255, .34), rgba(70, 125, 255, .16)), #121218; box-shadow: inset 0 0 0 1px rgba(150, 196, 255, .6), 0 18px 50px rgba(0, 0, 0, .5), 0 0 50px rgba(90, 150, 255, .28); }
+[data-scroll-hover] .pres-tile small { transition: color .5s ease; }
+[data-scroll-hover] .pres-tile.is-hot small { color: #cfe2ff; }
+[data-scroll-hover] .pres-tile p { transition: color .5s ease; }
+[data-scroll-hover] .pres-tile.is-hot p { color: #e6efff; }
+
+/* Numbers standing in for letters (d3vel0pe7s) until the headline settles */
+.pres-leet { display: inline-block; text-align: center; }
+.pres-leet-word { white-space: nowrap; }
+
+/* A beat that stays on screen for a while (so its cards can light one by one, slowly) */
+@media (min-width: 761px) {
+  .pres-beat--hold { display: block; min-height: 0; height: 280vh; padding: 0; }
+  .pres-beat--hold > .pres-wrap { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+}

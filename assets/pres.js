@@ -41,7 +41,14 @@
     var spotStep = -1;
     out.forEach(function (s, i) { if (s.classList.contains("spot")) spotStep = step[i]; });
     return { box: box, spans: out, spot: $$("span.spot", p), pulse: $$("span.pulse", p), pulsed: false, timer: 0,
-             step: step, steps: u, spotStep: spotStep, holdUntil: 0, holdTimer: 0 };
+             step: step, steps: u, spotStep: spotStep, holdUntil: 0, holdTimer: 0,
+             timed: box.hasAttribute("data-timed"), shown: 0, last: 0, tick: 0,
+             // each run of neighbouring <mark> words is its own spotlight, with its own pause
+             groups: out.reduce(function (gs, s, i) {
+               if (!s.classList.contains("pulse")) return gs;
+               if (i > 0 && out[i - 1].classList.contains("pulse")) gs[gs.length - 1].push(s); else gs.push([s]);
+               return gs;
+             }, []).map(function (g) { return { spans: g, end: step[out.indexOf(g[g.length - 1])], fired: false }; }) };
   });
 
   // Count up the numbers once
@@ -79,7 +86,12 @@
 
   var cines = $$("[data-cine]", pres).map(function (el) {
     return { el: el, stage: el.querySelector(".pres-cine__stage"), bg: el.querySelector("[data-cine-bg]"), mega: el.querySelector("[data-cine-mega]"), text: el.querySelector(".pres-cine__text"), img: el.querySelector("[data-cine-bg] img"), year: el.querySelector("[data-cine-year]"),
-             ins: $$("[data-cine-in]", el), out: $$("[data-cine-out]", el) };
+             ins: $$("[data-cine-in]", el), out: $$("[data-cine-out]", el),
+             // one sheet per decade, each with its own ragged edge so every tear looks like torn paper
+             sheets: $$("[data-cine-sheet]", el).map(function (s, n) {
+               return { el: s, rim: s.firstChild, now: s.lastChild, until: +s.getAttribute("data-until"),
+                        jag: Array.apply(null, Array(29)).map(function (_, i) { var v = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return (v - Math.floor(v)) * 2 - 1; }) };
+             }) };
   });
   var loops = $$("[data-loop]", pres).map(function (el) {
     return { el: el, stage: el.querySelector(".pres-loop__stage"), head: el.querySelector("[data-loop-head]"), pile: el.querySelector("[data-loop-pile]"),
@@ -87,6 +99,7 @@
   });
   var tints = $$("[data-tint]", pres);
   var media = $$(".pres-media", pres), reds = $$("[data-scroll-red]", pres), ticking = false;
+  var hovers = $$("[data-scroll-hover]", pres).map(function (el) { return { el: el, tiles: $$(".pres-tile", el) }; });
   function frame() {
     ticking = false;
     // words that turn red as their headline scrolls up past the middle of the screen
@@ -95,27 +108,68 @@
       var k = reduce ? 1 : Math.min(1, Math.max(0, (h * .5 - (r.top + r.height / 2)) / (h * .3)));
       el.style.setProperty("--r", k.toFixed(3));
     });
+    // cards that light up one after another, as if hovered, while the row scrolls up the screen
+    if (!reduce) hovers.forEach(function (h) {
+      var vh0 = window.innerHeight, idx = -1, t = h.tiles;
+      var row = t.length > 1 && t[0].offsetTop === t[1].offsetTop;   // layout position, unaffected by the lift
+      if (row) {
+        // the section holds on screen while the cards light in turn; each card gets an equal share of that scroll
+        var bt = h.el.closest(".pres-beat"), br2 = bt.getBoundingClientRect();
+        var k = (-br2.top + vh0 * .25) / Math.max(1, br2.height - vh0 * .75);
+        if (k > 0 && k < 1) idx = Math.min(t.length - 1, Math.floor(k * t.length));
+      } else {                       // stacked on phones: the card nearest the middle of the screen
+        var best = vh0 * .22;
+        t.forEach(function (tile, i) { var r = tile.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - vh0 * .5); if (d < best) { best = d; idx = i; } });
+      }
+      t.forEach(function (tile, i) { tile.classList.toggle("is-hot", i === idx); });
+    });
     // 1989: the photo and place fade out, the year settles into place, the rest of the layout fades in
     if (!reduce) cines.forEach(function (c) {
       var cr = c.el.getBoundingClientRect(), H = c.stage.clientHeight, W = c.stage.clientWidth;
-      var p = Math.min(1, Math.max(0, -cr.top / Math.max(1, cr.height - H)));
+      var P = Math.min(1, Math.max(0, -cr.top / Math.max(1, cr.height - H)));
+      // the years (and their photos) get the first 60% of the scroll, so each decade can be read; after 1989 lands, the move into the layout is quicker
+      var B = .6, p = P < B ? P * .28 / B : .28 + (P - B) * .72 / (1 - B);
+      var ye = Math.min(1, Math.max(0, (P - .02) / (B - .04)));   // even pace: every decade gets the same scroll
       // first the photo grows from a small card in the middle to the full screen
       var sm = function (a, b) { var x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); };
       var gt = Math.min(1, p / .25), g = gt * gt * (3 - 2 * gt);
       var cw = Math.min(W * (W < 720 ? .82 : .5), 760), ch = Math.min(cw * .66, H * .5);
       var ix = (W - cw) / 2 * (1 - g), iy = (H - ch) / 2 * (1 - g);
-      c.bg.style.clipPath = "inset(" + iy.toFixed(1) + "px " + ix.toFixed(1) + "px round " + (24 * (1 - g)).toFixed(1) + "px)";
+      // the photos live inside the card itself, so each one is framed by the card and grows with it
+      c.bg.style.inset = iy.toFixed(1) + "px " + ix.toFixed(1) + "px"; c.bg.style.borderRadius = (24 * (1 - g)).toFixed(1) + "px";
+      var zoomNow = "scale(" + (1 + .04 * Math.min(1, Math.max(0, (p - .28) / .6))).toFixed(4) + ")";   // no zoom while the years run, so the whole photo shows
       // the year runs back from today and lands on 1989 as the photo reaches full screen
       if (c.year) {
-        var yt = Math.min(1, Math.max(0, (p - .01) / .27)), ye = 1 - Math.pow(1 - yt, 3);
         c.year.textContent = Math.round(2026 - (2026 - 1989) * ye);
+      }
+      // a photo per decade: each sheet tears away like a page, right to left, as the year crosses into the decade below
+      if (c.sheets.length) {
+        var yy = 2026 - (2026 - 1989) * ye;
+        var amp = Math.min(22, W * .02), zoom = zoomNow, cardW = W - 2 * ix;
+        c.sheets.forEach(function (s) {
+          var t = Math.min(1, Math.max(0, (s.until + 3 - yy) / 3)), te = t * t * (3 - 2 * t);
+          var edge = (cardW + 60) - (cardW + 120) * te;   // from the card's right edge to its left
+          var poly = function (extra) {
+            var pts = ["0 0"];
+            s.jag.forEach(function (j, i) {
+              var y = i / (s.jag.length - 1) * 100, x = edge + extra + j * amp + Math.sin(i * .9 + te * 6) * amp * .35;
+              pts.push(x.toFixed(1) + "px " + y.toFixed(2) + "%");
+            });
+            pts.push("0 100%");
+            return "polygon(" + pts.join(",") + ")";
+          };
+          s.now.style.clipPath = poly(0);
+          s.rim.style.clipPath = poly(Math.max(5, amp * .45));
+          s.el.style.visibility = te >= 1 ? "hidden" : "visible";
+          s.now.firstChild.style.transform = zoom;
+        });
       }
       // the photo holds; then the year grows to full size while the photo stays a little longer before it fades
       var k = sm(.42, .8);                 // the year: small on the photo (0) to its full size in the layout (1)
       var f = sm(.56, .88);                // the photo fading away
       c.bg.style.opacity = (1 - f).toFixed(3);
-      c.img.style.transform = "scale(" + (1.12 - .1 * Math.min(1, p / .88)).toFixed(4) + ")";
-      c.out.forEach(function (el) { el.style.opacity = (Math.min(1, Math.max(0, (g - .6) / .4)) * Math.max(0, 1 - k * 2.5)).toFixed(3); });
+      c.img.style.transform = zoomNow;
+      c.out.forEach(function (el) { el.style.opacity = (Math.min(1, Math.max(0, (ye - .9) / .1)) * Math.max(0, 1 - k * 2.5)).toFixed(3); });   // the place appears once the year lands
       c.ins.forEach(function (el) {
         var e = sm(.7, .95);
         el.style.opacity = e.toFixed(3); el.style.transform = "translateY(" + ((1 - e) * 28).toFixed(1) + "px)";
@@ -178,8 +232,21 @@
       var br = w.box.getBoundingClientRect();
       var p = Math.min(1, Math.max(0, (-br.top + vh * 0.15) / Math.max(1, br.height - vh * 1.1)));
       var n = Math.round(p * w.steps);
+      // smooth sentences: still driven by the scroll, but the words catch up one at a time instead of jumping,
+      // and the pulse phrase always gets its one-second pause, even when the scroll races past it
+      if (w.timed) {
+        var tnow = performance.now(), target = n;
+        if (target < w.shown) { w.shown = target; w.holdUntil = 0; }          // scrolling back up
+        else if (target > w.shown && !(w.holdUntil && tnow < w.holdUntil) && tnow - w.last >= 55) {
+          w.shown++; w.last = tnow;
+          if (w.groups.some(function (g) { return w.shown === g.end + 1; })) w.holdUntil = tnow + 1000;
+        }
+        n = w.shown;
+        clearTimeout(w.tick);
+        if (n !== target) w.tick = setTimeout(req, 30);
+      }
       // the spotlight phrase holds for at least a second before anything after it lights
-      if (w.spotStep >= 0) {
+      else if (w.spotStep >= 0) {
         var now = performance.now();
         if (n > w.spotStep && !w.holdUntil) w.holdUntil = now + 1000;
         if (n <= w.spotStep) w.holdUntil = 0;
@@ -190,15 +257,18 @@
       }
       w.spans.forEach(function (s, i) { s.classList.toggle("on", w.step[i] < n); });
       if (w.spot.length) w.box.classList.toggle("is-spot", w.spot.every(function (s) { return s.classList.contains("on"); }));
-      if (w.pulse.length && !reduce) {
-        var lit = w.pulse.every(function (s) { return s.classList.contains("on"); });
-        if (lit && !w.pulsed) {
-          w.pulsed = true; w.box.classList.add("is-pulse");
-          clearTimeout(w.timer); w.timer = setTimeout(function () { w.box.classList.toggle("is-pulse", false); }, 1000);
-        } else if (!lit && w.pulsed) {
-          w.pulsed = false; clearTimeout(w.timer); w.box.classList.toggle("is-pulse", false);
+      if (w.groups.length && !reduce) w.groups.forEach(function (g) {
+        var lit = g.spans.every(function (s) { return s.classList.contains("on"); });
+        var off = function () { w.box.classList.remove("is-pulse"); w.spans.forEach(function (s) { s.classList.remove("pulse-now"); }); };
+        if (lit && !g.fired) {
+          g.fired = true; off();
+          g.spans.forEach(function (s) { s.classList.add("pulse-now"); }); w.box.classList.add("is-pulse");
+          clearTimeout(w.timer); w.timer = setTimeout(off, 1000);
+        } else if (!lit && g.fired) {
+          g.fired = false;
+          if (g.spans[0].classList.contains("pulse-now")) { clearTimeout(w.timer); off(); }
         }
-      }
+      });
     });
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
@@ -343,4 +413,70 @@
     es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); go(e.target); } });
   }, { threshold: 1 });
   els.forEach(function (el) { io.observe(el); });
+})();
+
+/* A headline written partly in numbers (d3vel0pe7s), turning back into plain letters as it scrolls up to the middle of the screen */
+(function () {
+  "use strict";
+  var heads = Array.prototype.slice.call(document.querySelectorAll("[data-leet]"));
+  if (!heads.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var MAP = { a: "4", A: "4", e: "3", E: "3", i: "1", o: "0", O: "0", s: "5", S: "5", t: "7", l: "1", r: "7", b: "8", g: "9" };
+  var items = heads.map(function (h) {
+    // screen readers get the plain sentence; the numbered version is only visual
+    var plain = document.createElement("span"); plain.className = "visually-hidden"; plain.textContent = h.textContent;
+    var vis = document.createElement("span"); vis.setAttribute("aria-hidden", "true");
+    while (h.firstChild) vis.appendChild(h.firstChild);
+    h.appendChild(plain); h.appendChild(vis);
+    var nodes = [], walk = document.createTreeWalker(vis, NodeFilter.SHOW_TEXT), n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    var chars = [], idx = 0;
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment();
+      node.nodeValue.split(/(\s+)/).forEach(function (tok) {
+        if (!tok) return;
+        if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(tok)); return; }
+        // each word stays in one piece, so the line never breaks inside it
+        var word = document.createElement("span"); word.className = "pres-leet-word"; var buf = "";
+        tok.split("").forEach(function (ch) {
+          var pick = MAP[ch] && ((Math.sin(++idx * 91.7) * 1e4) % 1 + 1) % 1 < .5;   // here and there, the same every visit
+          if (!pick) { buf += ch; return; }
+          if (buf) { word.appendChild(document.createTextNode(buf)); buf = ""; }
+          var s = document.createElement("span"); s.className = "pres-leet"; s.textContent = MAP[ch];
+          s.setAttribute("data-real", ch); word.appendChild(s); chars.push(s);
+        });
+        if (buf) word.appendChild(document.createTextNode(buf));
+        frag.appendChild(word);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+    // settle mostly left to right, with a little shuffle
+    chars.forEach(function (s, i) { s._at = (i + .5) / chars.length * .85 + (((Math.sin(i * 12.3) * 1e4) % 1 + 1) % 1) * .12; });
+    return { el: h, chars: chars };
+  });
+  // each number keeps the width of its real letter, so the headline never shifts
+  function measure() {
+    items.forEach(function (it) {
+      it.chars.forEach(function (s) { s.style.width = ""; s.textContent = s.getAttribute("data-real"); });
+      it.chars.forEach(function (s) { s.style.width = s.getBoundingClientRect().width + "px"; });
+    });
+    tick();
+  }
+  var raf = 0;
+  function tick() {
+    raf = 0;
+    var h = window.innerHeight;
+    items.forEach(function (it) {
+      var r = it.el.getBoundingClientRect();
+      var k = Math.min(1, Math.max(0, (h - (r.top + r.height / 2)) / (h * .5)));   // 0 at the bottom of the screen, 1 in the middle
+      it.chars.forEach(function (s) {
+        var real = k >= s._at, want = real ? s.getAttribute("data-real") : MAP[s.getAttribute("data-real")];
+        if (s.textContent !== want) s.textContent = want;
+        s.classList.toggle("is-real", real);
+      });
+    });
+  }
+  function req() { if (!raf) raf = requestAnimationFrame(tick); }
+  window.addEventListener("scroll", req, { passive: true });
+  window.addEventListener("resize", measure);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(measure);
 })();
