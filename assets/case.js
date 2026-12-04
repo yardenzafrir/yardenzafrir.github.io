@@ -99,3 +99,43 @@
   new MutationObserver(ask).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   frame();
 })();
+
+/* This website case study: the Claude Code tokens widget, read live from the home page so the numbers always match it */
+(function () {
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-tk-live]"));
+  if (!boxes.length || !window.fetch || !window.DOMParser) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  fetch("../index.html", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (html) {
+    var doc = new DOMParser().parseFromString(html, "text/html"), tile = doc.querySelector(".tile--tokens"), sym = doc.getElementById("i-claude");
+    if (!tile) return;
+    if (sym && !document.getElementById("i-claude")) {
+      var sprite = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      sprite.setAttribute("aria-hidden", "true"); sprite.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+      sprite.appendChild(document.importNode(sym, true)); document.body.appendChild(sprite);
+    }
+    boxes.forEach(function (box, n) {
+      var t = document.importNode(tile, true);
+      // unique ids, since the widget appears once in each reading mode
+      Array.prototype.forEach.call(t.querySelectorAll("[id]"), function (el) { el.id += "-live" + n; });
+      if (t.getAttribute("aria-labelledby")) t.setAttribute("aria-labelledby", t.getAttribute("aria-labelledby") + "-live" + n);
+      t.removeAttribute("data-id");
+      box.innerHTML = ""; box.appendChild(t);
+      var nums = Array.prototype.slice.call(t.querySelectorAll("[data-tk]"));
+      if (reduce || !("IntersectionObserver" in window)) return;
+      function fmt(el, v) { var u = el.getAttribute("data-tk-unit") || "", to = +el.getAttribute("data-tk"); return (to % 1 ? v.toFixed(1) : Math.round(v)) + u; }
+      nums.forEach(function (el) { el.textContent = fmt(el, 0); });
+      t.classList.add("tk-wait");
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        t.classList.remove("tk-wait");
+        var t0 = null;
+        requestAnimationFrame(function step(ts) {
+          if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+          nums.forEach(function (el) { el.textContent = fmt(el, +el.getAttribute("data-tk") * e); });
+          if (k < 1) requestAnimationFrame(step);
+        });
+      }, { threshold: .4 });
+      io.observe(t);
+    });
+  }).catch(function () {});
+})();
