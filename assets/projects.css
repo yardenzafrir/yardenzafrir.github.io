@@ -216,3 +216,12 @@
 
 /* Coming-soon card: a pale blue pill on hover instead of the solid one */
 .home .pj-story--soon:hover .pj-get { background: color-mix(in srgb, var(--select) 22%, #fff); color: var(--select); opacity: 1; }
+
+/* This website card: the home page screenshot, tucked into the card like the other shots */
+.pj-shot--portfolio { left: 18%; top: 38%; width: 118%; }
+.pj-shot--portfolio img { border-radius: 14px; box-shadow: 0 18px 40px rgba(20, 40, 90, .22); }
+/* The archive card now sits in a single column on wide screens: the chat moves below the title */
+@media (min-width: 721px) { .pj-archive .pj-chat { top: 160px; left: 28px; right: 28px; } }
+
+.pj-icon--fill { overflow: hidden; }
+.pj-icon--fill img { width: 100%; height: 100%; object-fit: cover; }

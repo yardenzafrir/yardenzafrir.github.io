@@ -29,6 +29,11 @@
       return (hot ? hot.split(/\s+/).map(function (x) { return '<span class="' + cls + '">' + x + "</span>"; }).join(" ") : "<span>" + w + "</span>");
     });
     out = $$("span", p);
+    // data-app-icons: an app icon in front of each app name, like an Apple product page
+    if (box.hasAttribute("data-app-icons")) out.forEach(function (s) {
+      var k = s.textContent.replace(/[^a-z]/gi, "").toLowerCase();
+      if (["health", "podcasts", "photos", "mail", "camera", "calendar", "timer", "books"].indexOf(k) > -1) s.insertAdjacentHTML("afterbegin", '<i class="app-ic app-ic--' + k + '" aria-hidden="true"></i>');
+    });
     if (reduce) out.forEach(function (s) { s.classList.add("on"); });
     var step = [], u = 0, HOLD = 6;
     out.forEach(function (s, i) {

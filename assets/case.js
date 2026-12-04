@@ -76,3 +76,26 @@
     });
   }, true);
 })();
+
+
+/* Wireframe → live: as a [data-morph] figure moves up the screen, --m runs from 0 (wireframe) to 1 (live) */
+(function () {
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-morph]"));
+  if (!els.length) return;
+  var raf = 0;
+  function frame() {
+    raf = 0;
+    var vh = window.innerHeight;
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (!r.height || r.bottom < 0 || r.top > vh) return;
+      var c = r.top + r.height / 2, m = (vh * 0.72 - c) / (vh * 0.36);
+      el.style.setProperty("--m", Math.min(1, Math.max(0, m)).toFixed(3));
+    });
+  }
+  function ask() { if (!raf) raf = requestAnimationFrame(frame); }
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", ask);
+  new MutationObserver(ask).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  frame();
+})();
