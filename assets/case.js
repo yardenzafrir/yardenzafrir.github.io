@@ -139,3 +139,66 @@
     });
   }).catch(function () {});
 })();
+
+/* A pixel me: play the desk animation in the big frame, and light up the matching frame in the sheet */
+(function () {
+  var box = document.querySelector("[data-px-sheet]");
+  if (!box) return;
+  var now = box.querySelector("[data-px-now]"), cells = Array.prototype.slice.call(box.querySelectorAll(".px-sheet__grid img"));
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, i = 0, timer = null;
+  // the same timing as the room itself: quick typing frames, longer holds on the story beats
+  var hold = [220, 220, 220, 1200, 1000, 900, 1000, 900, 1000, 550, 700, 1000, 1100, 1200, 1000, 700];
+  function show(k) { now.src = cells[k].src; cells.forEach(function (c, j) { c.classList.toggle("is-on", j === k); }); }
+  function step() { show(i); timer = setTimeout(function () { i = (i + 1) % cells.length; step(); }, hold[i] || 400); }
+  show(0);
+  if (reduce || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { if (!timer) step(); } else { clearTimeout(timer); timer = null; }
+  }).observe(box);
+})();
+
+/* Look-alike portfolio heroes, made from one template: data-clones="COLSxROWS". In the presentation the
+   columns drift in opposite directions as you scroll, then the wall dims and the point lands */
+(function () {
+  var walls = Array.prototype.slice.call(document.querySelectorAll("[data-clones]"));
+  if (!walls.length) return;
+  var names = ["Dana", "Alex", "Noa", "Sam", "Maya", "Jordan", "Lior", "Eden", "Tom", "Roni", "Shira", "Omer"];
+  var lines = ["UX/UI designer crafting user-centered experiences.", "Product designer who loves solving problems.", "I design intuitive digital experiences.",
+               "Passionate about human-centered design.", "Turning complex problems into simple solutions.", "Designing products people love to use."];
+  var btns = ["View my work", "See my projects", "View my work", "View portfolio"];
+  var accents = ["#5b6cff", "#ff6b6b", "#1fb58f", "#9b5cff", "#ff9f43", "#2e86de", "#e84393", "#10ac84"];
+  function card(i) {
+    var n = names[i % names.length], u = n.toLowerCase();
+    return '<div class="clone" style="--a:' + accents[(i * 3) % accents.length] + '"><div class="clone__bar"><i></i><i></i><i></i><span>' + u + (i % 2 ? ".design" : "-portfolio.com") + '</span></div>' +
+      '<div class="clone__nav"><b>' + n + '.</b><span>Work</span><span>About</span><span>Contact</span></div>' +
+      '<div class="clone__hero"><div><div class="clone__hi">Hi, I’m ' + n + '.</div><div class="clone__line">' + lines[(i * 5) % lines.length] + '</div><span class="clone__btn">' + btns[i % btns.length] + '</span></div><div class="clone__face">' + n[0] + '</div></div></div>';
+  }
+  walls.forEach(function (w) {
+    var d = (w.dataset.clones || "3x3").split("x"), cols = +d[0], rows = +d[1], k = 0, html = "";
+    if (w.closest("[data-clones-scene]")) {
+      for (var c = 0; c < cols; c++) { html += '<div class="pres-clones__col">'; for (var r = 0; r < rows; r++) html += card(k++); html += "</div>"; }
+    } else { for (var j = 0; j < cols * rows; j++) html += card(j); }
+    w.innerHTML = html;
+  });
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  Array.prototype.slice.call(document.querySelectorAll("[data-clones-scene]")).forEach(function (el) {
+    var stage = el.firstElementChild, wall = el.querySelector("[data-clones]"), text = el.querySelector("[data-clones-text]");
+    var cols = Array.prototype.slice.call(wall.children), ticking = false;
+    function frame() {
+      ticking = false;
+      var r = el.getBoundingClientRect(), H = stage.clientHeight;
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - H)));
+      var sm = function (a, b) { var x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); };
+      cols.forEach(function (c, i) { c.style.transform = "translateY(" + ((p - .5) * H * .7 * (i % 2 ? 1 : -1)).toFixed(1) + "px)"; });
+      var dim = sm(.5, .75);
+      wall.style.opacity = (1 - dim * .82).toFixed(3);
+      wall.style.filter = dim > .01 ? "blur(" + (dim * 4).toFixed(2) + "px)" : "none";
+      var t = sm(.58, .8);
+      text.style.opacity = t.toFixed(3); text.style.transform = "scale(" + (.92 + .08 * t).toFixed(4) + ")";
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    window.addEventListener("scroll", req, { passive: true }); window.addEventListener("resize", req); frame();
+  });
+})();

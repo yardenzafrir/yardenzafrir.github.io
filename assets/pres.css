@@ -201,7 +201,7 @@ body.has-pres .pres { margin-top: 24px; }
 .pres-red { --r: 0; color: color-mix(in srgb, #ff3b30 calc(var(--r) * 100%), #fff); text-shadow: 0 0 18px rgba(255, 59, 48, calc(var(--r) * .8)), 0 0 60px rgba(255, 59, 48, calc(var(--r) * .45)); }
 
 /* 1989: a full-screen street photo with the year, like a title card; scrolling turns it into the plain layout */
-.pres-cine { position: relative; height: 380vh; }
+.pres-cine { position: relative; height: 300vh; }
 .pres-cine__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
 .pres-cine__bg { position: absolute; inset: 0; overflow: hidden; will-change: clip-path, opacity; }
 .pres .pres-cine__bg img { transform: scale(1); will-change: transform; }
@@ -333,3 +333,80 @@ body.has-pres .pres { margin-top: 24px; }
 .app-ic--timer { background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Cdefs%3E%3C/defs%3E%3Crect width="64" height="64" rx="14" fill="%231c1c1e"/%3E%3Crect x="28" y="11" width="8" height="4" rx="1.5" fill="%23ff9f0a"/%3E%3Ccircle cx="32" cy="35" r="16" fill="none" stroke="%23ff9f0a" stroke-width="3.2"/%3E%3Cpath d="M32 35V24.5" stroke="%23ff9f0a" stroke-width="3.2" stroke-linecap="round"/%3E%3Ccircle cx="32" cy="35" r="2.6" fill="%23ff9f0a"/%3E%3C/svg%3E'); }
 .app-ic--books { background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23ffa31a"/%3E%3Cstop offset="1" stop-color="%23ff7a00"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="64" height="64" rx="14" fill="url(%23g)"/%3E%3Cpath d="M13 22c6.5-3.5 13-3.5 18 .8V48c-5-4-11.5-4.4-18-1.2Z" fill="%23fff"/%3E%3Cpath d="M51 22c-6.5-3.5-13-3.5-18 .8V48c5-4 11.5-4.4 18-1.2Z" fill="%23fff" opacity=".88"/%3E%3C/svg%3E'); }
 .pres-words[data-app-icons] span { white-space: nowrap; }
+
+/* HD10M: darkness and footsteps before "I was walking in the dark" */
+.pres-dark { position: relative; height: 280vh; }
+.pres-dark__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #000; }
+.pres-dark__stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 50% at 50% var(--lamp, 80%), rgba(255, 255, 255, .05), transparent 70%); }
+.pres-dark__steps { position: absolute; inset: 0; }
+.pres-dark__print { position: absolute; width: 26px; height: 58px; margin: -29px 0 0 -13px; opacity: 0; transition: opacity .5s ease; }
+.pres-dark__print svg { display: block; width: 100%; height: 100%; fill: rgba(235, 235, 245, .85); }
+.pres-dark__sound { position: absolute; left: 50%; bottom: 96px; translate: -50% 0; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .1); color: rgba(235, 235, 245, .8); font: 600 13px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(10px); transition: background .2s ease, opacity .4s ease; }
+.pres-dark__sound:hover { background: rgba(255, 255, 255, .18); }
+.pres-dark__sound:focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; }
+.pres-dark__ic { width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat;
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.pres-dark__sound[aria-pressed="true"] .pres-dark__ic { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+@media (max-width: 720px) { .pres-dark { height: 240vh; } .pres-dark__print { width: 20px; height: 45px; margin: -22px 0 0 -10px; } .pres-dark__sound { bottom: 92px; } }
+@media (prefers-reduced-motion: reduce) { .pres-dark { height: 100vh; } .pres-dark__print { transition: none; } }
+
+.pres-warn.is-calm { animation: none; color: #ffd60a; text-shadow: 0 0 18px rgba(255, 214, 10, .55); transition: text-shadow .6s ease; }
+/* an iOS style notification banner */
+.pres-note { position: fixed; z-index: 95; top: 18px; left: 50%; width: min(380px, calc(100vw - 24px)); display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 22px;
+  background: rgba(40, 40, 44, .72); color: #fff; box-shadow: 0 0 0 .5px rgba(255, 255, 255, .14), 0 18px 50px -12px rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; transform: translate(-50%, -140%); opacity: 0; transition: transform .55s cubic-bezier(.2, .9, .25, 1.15), opacity .3s ease; pointer-events: none; }
+.pres-note.is-in { transform: translate(-50%, 0); opacity: 1; }
+.pres-note__ic { flex: none; width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; background: linear-gradient(#ffd60a, #ffb800); }
+.pres-note__ic svg { width: 22px; height: 22px; }
+.pres-note__txt { min-width: 0; line-height: 1.3; }
+.pres-note__row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.pres-note__row b { font-weight: 600; } .pres-note__row small { font-size: 12px; color: rgba(235, 235, 245, .6); }
+.pres-note__txt p { margin: 1px 0 0; font-size: 13px; color: rgba(235, 235, 245, .85); }
+@media (max-width: 720px) { .pres-note { top: 10px; } }
+@media (prefers-reduced-motion: reduce) { .pres-note { transition: opacity .2s ease; transform: translate(-50%, 0); } }
+
+/* The pixel me: rows of animation frames, like sprite sheets, slide past as you scroll, then the count lands */
+.pres-sheet { position: relative; height: 320vh; }
+.pres-sheet__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
+.pres-sheet__rows { position: absolute; left: 50%; top: 50%; width: 140%; display: flex; flex-direction: column; gap: 14px; transform: translate(-50%, -50%) rotate(-7deg); will-change: opacity, filter; }
+.pres-sheet__row { --cell: clamp(72px, 8.4vw, 124px); display: flex; gap: 10px; width: max-content; will-change: transform; }
+.pres-sheet__row img { flex: none; width: var(--cell); height: var(--cell); object-fit: contain; image-rendering: pixelated; border-radius: 14px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); transition: background .15s, box-shadow .15s, transform .15s; }
+.pres-sheet__row img.is-on { background: rgba(255, 255, 255, .2); box-shadow: inset 0 0 0 2px var(--g2, #7aa7ff), 0 0 24px color-mix(in srgb, var(--g2, #7aa7ff) 55%, transparent); transform: scale(1.06); }
+.pres-sheet__tag { flex: none; align-self: center; width: calc(var(--cell) * 1.4); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .55); text-align: right; }
+.pres-sheet__text { position: relative; z-index: 2; padding: 0 24px; opacity: 0; will-change: opacity, transform; }
+.pres-sheet__text .pres-mega { margin: 6px 0 0; }
+.pres-link { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--g2, #7aa7ff) 80%, transparent); }
+.pres-link:hover { text-decoration-color: #fff; }
+@media (max-width: 640px) { .pres-sheet__rows { gap: 10px; width: 180%; } .pres-sheet__row { gap: 8px; } .pres-sheet__row img { border-radius: 10px; } .pres-sheet__tag { font-size: 10px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pres-sheet { height: auto; }
+  .pres-sheet__stage { position: relative; height: auto; min-height: 100vh; }
+  .pres-sheet__rows { opacity: .22; }
+  .pres-sheet__text { opacity: 1; }
+}
+
+/* "Hi, I'm a UX designer": columns of look-alike portfolio heroes drift past, then the point lands */
+.pres-clones { position: relative; height: 300vh; }
+.pres-clones__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
+.pres-clones__wall { position: absolute; left: 50%; top: 50%; display: flex; gap: 22px; transform: translate(-50%, -50%) rotate(-8deg); will-change: opacity, filter; }
+.pres-clones__col { display: flex; flex-direction: column; gap: 22px; will-change: transform; }
+.pres-clones__col .clone { font-size: clamp(7px, .82vw, 11px); }
+.pres-clones__text { position: relative; z-index: 2; max-width: 860px; padding: 0 24px; opacity: 0; will-change: opacity, transform; }
+@media (max-width: 640px) { .pres-clones__wall, .pres-clones__col { gap: 12px; } .pres-clones__col .clone { font-size: 6.5px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pres-clones { height: auto; }
+  .pres-clones__stage { position: relative; height: auto; min-height: 100vh; }
+  .pres-clones__wall { opacity: .2; }
+  .pres-clones__text { opacity: 1; }
+}
+
+/* "…a possible widget about me.": my portrait as the last app icon; once it lights, the rest goes dark grey */
+.app-ic--me { background-image: url('yarden-portrait.jpg'); background-color: #1c1c1e; }
+.pres-words span.on .app-ic--me { animation: app-ic-pop .5s cubic-bezier(.2, 1.4, .4, 1) both; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 0 28px rgba(255, 255, 255, .35); }
+@keyframes app-ic-pop { from { transform: scale(.4); } to { transform: scale(1); } }
+.pres-words.is-spot span:not(.spot) .app-ic { opacity: .3; filter: grayscale(1); }
+@media (prefers-reduced-motion: reduce) { .pres-words span.on .app-ic--me { animation: none; } }
+/* my portrait takes no space and stays hidden until "me." itself lights up */
+.pres-words .app-ic--me { width: 0; margin-right: 0; opacity: 0; box-shadow: none; transition: width .35s cubic-bezier(.2, .9, .3, 1), margin .35s cubic-bezier(.2, .9, .3, 1), opacity .25s; }
+.pres-words span.on .app-ic--me { width: .82em; margin-right: .2em; opacity: 1; filter: none; }
+@media (prefers-reduced-motion: reduce) { .pres-words .app-ic--me { width: .82em; margin-right: .2em; opacity: 1; transition: none; } }

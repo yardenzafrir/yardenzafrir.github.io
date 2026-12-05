@@ -104,6 +104,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
+/* No sideways scrolling: clip on both html and body (iOS ignores it on body alone). clip, unlike hidden, keeps sticky sections working */
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 a:hover { text-decoration-color: currentColor; }

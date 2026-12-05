@@ -32,7 +32,7 @@
     // data-app-icons: an app icon in front of each app name, like an Apple product page
     if (box.hasAttribute("data-app-icons")) out.forEach(function (s) {
       var k = s.textContent.replace(/[^a-z]/gi, "").toLowerCase();
-      if (["health", "podcasts", "photos", "mail", "camera", "calendar", "timer", "books"].indexOf(k) > -1) s.insertAdjacentHTML("afterbegin", '<i class="app-ic app-ic--' + k + '" aria-hidden="true"></i>');
+      if (["health", "podcasts", "photos", "mail", "camera", "calendar", "timer", "books", "me"].indexOf(k) > -1) s.insertAdjacentHTML("afterbegin", '<i class="app-ic app-ic--' + k + '" aria-hidden="true"></i>');
     });
     if (reduce) out.forEach(function (s) { s.classList.add("on"); });
     var step = [], u = 0, HOLD = 6;
@@ -64,6 +64,7 @@
     el.textContent = fmt(0);
     var o = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; o.disconnect();
+      to = +el.dataset.count;   // it may have been updated since load (live figures)
       var t0 = null, dur = 1400;
       requestAnimationFrame(function step(t) {
         if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
@@ -133,7 +134,7 @@
       var cr = c.el.getBoundingClientRect(), H = c.stage.clientHeight, W = c.stage.clientWidth;
       var P = Math.min(1, Math.max(0, -cr.top / Math.max(1, cr.height - H)));
       // the years (and their photos) get the first 60% of the scroll, so each decade can be read; after 1989 lands, the move into the layout is quicker
-      var B = .6, p = P < B ? P * .28 / B : .28 + (P - B) * .72 / (1 - B);
+      var B = .43, p = P < B ? P * .28 / B : .28 + (P - B) * .72 / (1 - B);
       var ye = Math.min(1, Math.max(0, (P - .02) / (B - .04)));   // even pace: every decade gets the same scroll
       // first the photo grows from a small card in the middle to the full screen
       var sm = function (a, b) { var x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); };
@@ -484,4 +485,140 @@
   window.addEventListener("scroll", req, { passive: true });
   window.addEventListener("resize", measure);
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(measure);
+})();
+
+/* HD10M: darkness, and a footstep for every print that appears as you scroll.
+   The steps are synthesised with Web Audio (no sound file). Browsers only allow sound after the
+   visitor has clicked or tapped the page, so a button offers it when it can't start on its own. */
+(function () {
+  var el = document.querySelector("[data-dark]");
+  if (!el) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var box = el.querySelector(".pres-dark__steps"), btn = el.querySelector(".pres-dark__sound"), label = el.querySelector("[data-dark-label]");
+  var N = 12, prints = [], shown = 0, ctx = null, soundOn = false, wanted = true;
+  var SOLE = '<svg viewBox="0 0 26 58"><path d="M13 1C5.5 1 1.5 9 2 19c.4 8 3.6 13 4.6 17h12.8c1-4 4.2-9 4.6-17C24.5 9 20.5 1 13 1z"/><ellipse cx="13" cy="48" rx="7.6" ry="9"/></svg>';
+  for (var i = 0; i < N; i++) {
+    var p = document.createElement("span"), left = i % 2 === 0;
+    p.className = "pres-dark__print"; p.innerHTML = SOLE;
+    // walk up the screen on a gentle curve, left and right foot in turn
+    var y = 88 - i * (76 / (N - 1)), x = 50 + Math.sin(i * .45) * 7 + (left ? -3.2 : 3.2);
+    p.style.left = x + "%"; p.style.top = y + "%";
+    p.style.transform = "rotate(" + (Math.cos(i * .45) * 9 + (left ? -6 : 6)).toFixed(1) + "deg)" + (left ? " scaleX(-1)" : "");
+    box.appendChild(p); prints.push(p);
+  }
+  function step(k) {
+    if (!soundOn || !ctx || ctx.state !== "running") return;
+    var t = ctx.currentTime, len = .18, buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate), d = buf.getChannelData(0);
+    for (var j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / d.length, 3);
+    var noise = ctx.createBufferSource(); noise.buffer = buf;
+    var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700 + Math.random() * 400 - (k % 2) * 120;
+    var g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.9, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    noise.connect(lp); lp.connect(g); g.connect(ctx.destination); noise.start(t); noise.stop(t + len);
+    // the heel: a soft low thump under the scuff
+    var o = ctx.createOscillator(), og = ctx.createGain(); o.type = "sine"; o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(45, t + .12);
+    og.gain.setValueAtTime(.0001, t); og.gain.exponentialRampToValueAtTime(.7, t + .006); og.gain.exponentialRampToValueAtTime(.0001, t + .16);
+    o.connect(og); og.connect(ctx.destination); o.start(t); o.stop(t + .17);
+  }
+  function setBtn() { btn.setAttribute("aria-pressed", String(soundOn)); label.textContent = soundOn ? "Sound on" : "Turn on sound"; }
+  function start() {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { btn.hidden = true; return; }
+    if (!ctx) ctx = new AC();
+    return ctx.resume().then(function () { soundOn = ctx.state === "running"; setBtn(); });
+  }
+  btn.hidden = false; setBtn();
+  btn.addEventListener("click", function () {
+    if (soundOn) { soundOn = false; wanted = false; setBtn(); return; }
+    wanted = true; start();
+  });
+  var inView = false, raf = 0;
+  function tick() {
+    raf = 0;
+    var r = el.getBoundingClientRect(), vh = window.innerHeight, span = Math.max(1, r.height - vh);
+    var prog = Math.min(1, Math.max(0, -r.top / span)), want = reduce ? N : Math.min(N, Math.floor(prog * (N + 1.5)));
+    var now = r.top < vh * .5 && r.bottom > vh * .5;
+    // sound starts by itself only if the visitor has already interacted with the page
+    if (now && !inView && wanted && !soundOn && navigator.userActivation && navigator.userActivation.hasBeenActive) start();
+    inView = now;
+    if (want > shown && !reduce) for (var k = shown; k < want; k++) step(k);
+    shown = want;
+    prints.forEach(function (p, k) { p.style.opacity = k < shown ? String(Math.max(.18, 1 - (shown - 1 - k) * .14)) : "0"; });
+    el.style.setProperty("--lamp", (88 - Math.max(0, shown - 1) * (76 / (N - 1))) + "%");
+  }
+  function req() { if (!raf) raf = requestAnimationFrame(tick); }
+  window.addEventListener("scroll", req, { passive: true });
+  window.addEventListener("resize", req);
+  tick();
+})();
+
+/* "Do not touch": once the reader stops scrolling on it, the blinking stops (it stays yellow) and a notification says why */
+(function () {
+  var w = document.querySelector(".pres-warn");
+  if (!w || !("IntersectionObserver" in window)) return;
+  var visible = false, timer = 0, done = false;
+  function note() {
+    var n = document.createElement("div");
+    n.className = "pres-note"; n.setAttribute("role", "status");
+    n.innerHTML = '<span class="pres-note__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 22 20.5H2Z" fill="#1c1c1e"/><path d="M12 10v4.6" stroke="#ffd60a" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25" fill="#ffd60a"/></svg></span>' +
+      '<span class="pres-note__txt"><span class="pres-note__row"><b>Blinking paused</b><small>now</small></span><p>You stopped to read, so I turned off the warning light.</p></span>';
+    document.body.appendChild(n);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { n.classList.add("is-in"); }); });
+    setTimeout(function () { n.classList.remove("is-in"); setTimeout(function () { n.remove(); }, 700); }, 4200);
+  }
+  function calm() { if (done || !visible || !document.body.classList.contains("is-summary")) return; done = true; w.classList.add("is-calm"); note(); }
+  function arm() { clearTimeout(timer); if (!done && visible) timer = setTimeout(calm, 1600); }
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; arm(); }, { rootMargin: "-25% 0px -25% 0px" }).observe(w);
+  window.addEventListener("scroll", arm, { passive: true });
+})();
+
+/* "This website" numbers: the prompts figure follows the live home page widget */
+(function () {
+  var el = document.querySelector("[data-live-prompts]");
+  if (!el || !window.fetch || !window.DOMParser) return;
+  fetch("../index.html", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (html) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var b = Array.prototype.slice.call(doc.querySelectorAll(".tile--tokens [data-tk]")).filter(function (x) { return !x.getAttribute("data-tk-unit"); })[0];
+    var n = b && parseInt(b.getAttribute("data-tk"), 10);
+    if (n > 0) { el.setAttribute("data-count", n); if (el.textContent !== "0") el.textContent = n; }
+  }).catch(function () {});
+})();
+
+/* The pixel me: each row of frames slides its own way with the scroll, a playhead steps through every row
+   like the animation playing, then the rows dim and the frame count takes the stage */
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scenes = Array.prototype.slice.call(document.querySelectorAll("[data-sheet]"));
+  if (!scenes.length || reduce) return;
+  scenes.forEach(function (el) {
+    var stage = el.querySelector(".pres-sheet__stage"), wrap = el.querySelector(".pres-sheet__rows"), text = el.querySelector("[data-sheet-text]");
+    var rows = Array.prototype.slice.call(el.querySelectorAll(".pres-sheet__row")).map(function (r) {
+      var frames = Array.prototype.slice.call(r.querySelectorAll("img"));
+      // repeat short sequences so every row stays wider than the screen while it slides
+      var n = frames.length, k = 0;
+      while (r.children.length < 40 && k < 6) { frames.slice(0, n).forEach(function (f) { r.appendChild(f.cloneNode(true)); }); k++; }
+      return { el: r, dir: +r.dataset.dir || 1, imgs: Array.prototype.slice.call(r.querySelectorAll("img")), n: n, on: -1 };
+    });
+    var ticking = false;
+    function frame() {
+      ticking = false;
+      var r = el.getBoundingClientRect(), H = stage.clientHeight, W = stage.clientWidth;
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - H)));
+      var sm = function (a, b) { var x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); };
+      rows.forEach(function (row, i) {
+        var shift = (p - .5) * W * .5 * row.dir - (row.dir > 0 ? W * .15 : W * .35);
+        row.el.style.transform = "translateX(" + shift.toFixed(1) + "px)";
+        // the playhead: the same frame number lights up in every copy of the sequence
+        var f = Math.floor(p * row.n * 3 + i * 2) % row.n;
+        if (f !== row.on) { row.on = f; row.imgs.forEach(function (im, j) { im.classList.toggle("is-on", j % row.n === f); }); }
+      });
+      var dim = sm(.55, .78);
+      wrap.style.opacity = (1 - dim * .8).toFixed(3);
+      wrap.style.filter = dim > .01 ? "blur(" + (dim * 3).toFixed(2) + "px)" : "none";
+      var t = sm(.62, .82);
+      text.style.opacity = t.toFixed(3);
+      text.style.transform = "scale(" + (.9 + .1 * t).toFixed(4) + ")";
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    window.addEventListener("scroll", req, { passive: true }); window.addEventListener("resize", req); frame();
+  });
 })();
