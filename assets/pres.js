@@ -861,3 +861,53 @@
   if (vid) new MutationObserver(req).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   frame();
 })();
+
+/* A beat that slides over the one before it (.pres-beat--under, then .pres-beat--dark): the beat before pins when its
+   bottom reaches the bottom of the screen, and dims while the dark panel scrolls up over it. */
+(function () {
+  var unders = Array.prototype.slice.call(document.querySelectorAll(".pres .pres-beat--under"));
+  if (!unders.length) return;
+  function size() {
+    unders.forEach(function (el) { el.style.setProperty("--stick", Math.min(0, window.innerHeight - el.offsetHeight) + "px"); });
+    dim();
+  }
+  function dim() {
+    var vh = window.innerHeight;
+    unders.forEach(function (el) {
+      var next = el.nextElementSibling; if (!next) return;
+      var f = Math.max(0, Math.min(1, (vh - next.getBoundingClientRect().top) / vh));
+      el.style.setProperty("--under-o", (1 - f * .7).toFixed(3));
+    });
+  }
+  var raf = 0;
+  window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; dim(); }); }, { passive: true });
+  window.addEventListener("resize", size);
+  window.addEventListener("load", size);
+  if (window.ResizeObserver) unders.forEach(function (el) { new ResizeObserver(size).observe(el); });
+  size();
+})();
+
+/* Fit each presentation image block (a single image or a grid of them) into one screen height by narrowing it */
+(function () {
+  var root = document.querySelector(".pres[data-fit]");
+  if (!root) return;
+  var sel = ".pres-media, .pres-pair, .gif-grid, .gif-fig--small";
+  var els = Array.prototype.filter.call(root.querySelectorAll(sel), function (e) { return !e.parentElement.closest(".pres-pair, .gif-grid"); });
+  function fit() {
+    var avail = Math.max(320, innerHeight - 190), wideEnough = innerWidth > 720;
+    els.forEach(function (e) {
+      e.style.maxWidth = "";
+      if (e.classList.contains("gif-grid") && !wideEnough) return;
+      for (var k = 0; k < 4; k++) {
+        var h = e.offsetHeight, w = e.offsetWidth;
+        if (!h || h <= avail + 2) break;
+        e.style.maxWidth = Math.max(240, Math.floor(w * avail / h)) + "px";
+      }
+    });
+  }
+  var t; function soon() { cancelAnimationFrame(t); t = requestAnimationFrame(fit); }
+  addEventListener("resize", soon); addEventListener("load", soon);
+  root.querySelectorAll("img").forEach(function (i) { if (!i.complete) i.addEventListener("load", soon, { once: true }); });
+  new MutationObserver(soon).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  fit();
+})();

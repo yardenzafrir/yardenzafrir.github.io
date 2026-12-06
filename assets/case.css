@@ -805,6 +805,51 @@ body.is-summary .cs-section ul.bullets--cards > li.detail { display: none; }
 .gif-pair__phone img { border-radius: 22px; }
 @media (max-width: 720px) { .gif-pair { gap: 12px; } .gif-pair__phone img { border-radius: 14px; } }
 
-/* Presentation: a beat on a fully dark stage, edge to edge */
-.pres-beat--dark { position: relative; isolation: isolate; }
-.pres-beat--dark::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: #000; }
+/* Presentation: a beat on a darker stage that slides up over the beat before it while you scroll past.
+   The beat before (.pres-beat--under) pins once its bottom reaches the bottom of the screen (--stick, set in pres.js)
+   and dims as the dark panel covers it. */
+.pres-stack { position: relative; }  /* keeps the pin to these two beats */
+.pres-beat--under { position: sticky; top: var(--stick, 0px); z-index: 0; opacity: var(--under-o, 1); }
+.pres-beat--dark { position: relative; z-index: 1; isolation: isolate; }
+.pres-beat--dark::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: #000; border-radius: 36px 36px 0 0; box-shadow: 0 -1px 0 rgba(255, 255, 255, .1), 0 -40px 90px rgba(0, 0, 0, .85); }
+
+/* Presentation image blocks: compact layouts so each block fits one screen (pres.js caps the width to the screen height) */
+.pres[data-fit] .gif-grid { gap: 18px 20px; }
+.pres[data-fit] .gif-fig figcaption { margin-top: 8px; font-size: 13px; line-height: 1.4; }
+@media (min-width: 900px) {
+  .pres .gif-grid--answer { grid-template-columns: minmax(0, 2.26fr) minmax(0, .93fr) minmax(0, 1fr); grid-template-areas: "splash phone siri" "role phone map"; }
+  .pres .gif-grid--answer .gif-pair { display: contents; }
+  .pres .gif-grid--answer .gif-pair > figure:first-child { grid-area: splash; }
+  .pres .gif-grid--answer .gif-pair__phone { grid-area: phone; }
+  .pres .gif-grid--answer > .gif-grid__wide { grid-area: role; }
+  .pres .gif-grid--answer > .gif-col { grid-area: siri / siri / map / map; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .pres .gif-grid--play { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr); }
+  .pres .gif-grid--play .gif-grid__wide { grid-column: auto; }
+}
+@media (max-width: 899px) {
+  .pres .gif-grid--answer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "splash splash" "role role" "phone siri" "phone map"; gap: 14px 12px; }
+  .pres .gif-grid--answer .gif-pair { display: contents; }
+  .pres .gif-grid--answer .gif-pair > figure:first-child { grid-area: splash; }
+  .pres .gif-grid--answer .gif-pair__phone { grid-area: phone; }
+  .pres .gif-grid--answer > .gif-grid__wide { grid-area: role; }
+  .pres .gif-grid--answer > .gif-col { display: contents; }
+  .pres .gif-grid--answer > .gif-col > .gif-fig--widget:first-child { grid-area: siri; }
+  .pres .gif-grid--answer > .gif-col > .gif-fig--widget:last-child { grid-area: map; }
+  .pres .gif-grid--play { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 12px; }
+}
+@media (max-width: 720px) { .pres[data-fit] .gif-fig figcaption { font-size: 12px; } }
+
+/* Story draft: chapter openers (presentation + article) and the wireframes grid */
+.pres-chap .pres-eyebrow { letter-spacing: .14em; text-transform: uppercase; }
+.pres-chap .pres-sub { max-width: 30ch; margin-inline: auto; }
+.cs2-story .cs-chap { padding: 56px 0 28px; border-top: 1px solid var(--hairline, rgba(127, 127, 127, .22)); scroll-margin-top: 96px; }
+.cs2-story .cs-chap:first-child { padding-top: 8px; border-top: 0; }
+.cs2-story .cs-chap + .cs-section { padding-top: 0; }
+.cs-chap__n { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--select, #0071e3); }
+.cs-chap__t { margin: 0; font-family: var(--font-display); font-size: clamp(32px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.03em; }
+.cs-chap__q { margin: 8px 0 0; font-size: 19px; line-height: 1.4; color: var(--muted); text-wrap: balance; }
+.pres .gif-grid--wf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) { .pres .gif-grid--wf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; } }
+.home .cs2-story .cs-chap h2.cs-chap__t { margin: 0; font-size: clamp(30px, 4vw, 42px); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+
+.gif-col > figure { margin: 0; }
