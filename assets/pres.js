@@ -285,7 +285,7 @@
   frame();
 
   // Videos play (muted) while on screen in Summary mode; with reduced motion they wait for the viewer
-  var vids = $$(".pres video", pres);
+  var vids = $$(".pres video:not(.pres-rx__photo)", pres);
   if (vids.length && !reduce && "IntersectionObserver" in window) {
     var vo = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
@@ -348,7 +348,7 @@
   function measure() { dots.forEach(lift); }
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(measure);
   window.addEventListener("resize", measure);
-  function go(el) { setTimeout(function () { el.classList.add("is-live"); }, reduce ? 0 : 1200); }
+  function go(el) { setTimeout(function () { el.classList.add("is-live"); }, reduce ? 0 : 400); }
   if (reduce || !("IntersectionObserver" in window)) { dots.forEach(go); return; }
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); go(e.target); } });
@@ -525,14 +525,13 @@
 })();
 
 /* Anything that blinks: once the reader stops scrolling on it, the blinking stops (it stays lit) and a
-   notification says why. Scroll away and back, and it blinks again until the reader stops again. Covers the yellow warning ("do not touch"), the red alarm words and the red live dot. */
+   notification says why. Scroll away and back, and it blinks again until the reader stops again. Covers the yellow warning ("do not touch") and the red alarm words; the red live dot on HD10M keeps looping. */
 (function () {
   if (!("IntersectionObserver" in window)) return;
   var kinds = [
     { sel: ".pres-warn", msg: "You stopped to read, so I turned off the warning light.", active: function () { return true; } },
     { sel: ".pres-words", msg: "You stopped to read, so I silenced the alarm.", only: function (el) { return el.querySelector("span.hot.alarm"); },
-      active: function (el) { return !!el.querySelector("span.hot.alarm.on"); } },
-    { sel: ".pres-live", msg: "You stopped to read, so I turned off the recording light.", active: function (el) { return el.classList.contains("is-live"); } }
+      active: function (el) { return !!el.querySelector("span.hot.alarm.on"); } }
   ];
   var targets = [];
   kinds.forEach(function (k) {
@@ -679,10 +678,13 @@
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function frame() {
     ticking = false;
-    if (!document.body.classList.contains("is-summary")) { shade.style.setProperty("--o", "0"); return; }
+    if (!document.body.classList.contains("is-summary")) { shade.style.setProperty("--o", "0"); shade.style.clipPath = ""; return; }
     var r = pres.getBoundingClientRect(), vh = window.innerHeight;
-    var o = Math.min(clamp((vh - r.top) / (vh * .7)), clamp(r.bottom / (vh * .7)));
+    // it fades in as the presentation comes up; on the way out it simply ends where the presentation ends, so what
+    // comes after (more case studies, the footer) is never shaded
+    var o = r.bottom > 0 ? clamp((vh - r.top) / (vh * .7)) : 0;
     shade.style.setProperty("--o", o.toFixed(3));
+    shade.style.clipPath = "inset(0 0 " + Math.max(0, Math.round(vh - r.bottom)) + "px 0)";
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener("scroll", req, { passive: true });
@@ -747,7 +749,9 @@
     if (cv.width !== Math.round(sw * dpr) || cv.height !== Math.round(sh * dpr)) { cv.width = Math.round(sw * dpr); cv.height = Math.round(sh * dpr); last = ""; }
     var r = el.getBoundingClientRect(), run = r.height - window.innerHeight, P = clamp(-r.top / run);
     stage.style.setProperty("--ph", clamp((P - .74) / .12).toFixed(3));
-    stage.style.setProperty("--hd", clamp((P - .84) / .10).toFixed(3));
+    // "HD10M," comes in first; a little more scrolling adds "now available."
+    stage.style.setProperty("--hd", clamp((P - .80) / .08).toFixed(3));
+    stage.style.setProperty("--hd2", clamp((P - .88) / .09).toFixed(3));
     var turn = clamp(P / .74), f = Math.round(turn * (N + END)) % N;
     var im = imgs[f];
     if (!im || !im.complete || !im.naturalWidth) { for (var k = 1; k < N && (!im || !im.naturalWidth); k++) im = imgs[(f - k + N) % N]; }
@@ -785,14 +789,21 @@
   var el = document.querySelector("[data-rx]");
   if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var stage = el.querySelector(".pres-rx__stage"), hbox = el.querySelector(".pres-rx__hbox"), h = el.querySelector(".pres-rx__h");
-  var ticking = false, A = 2000 / 1333;
+  var media = el.querySelector(".pres-rx__photo"), mh = el.querySelector(".pres-rx__mh"), tph = el.querySelector(".pres-rx__t--photo");
+  var vid = media && media.tagName === "VIDEO" ? media : null, rev = el.hasAttribute("data-rx-reverse"), tail = el.hasAttribute("data-rx-tail");
+  var ticking = false, A = (+media.getAttribute("width") || 2000) / (+media.getAttribute("height") || 1333);
   el.classList.add("is-live");
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(v) { return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
   function set(k, v) { stage.style.setProperty(k, v); }
+  set("--ar", A.toFixed(4));
   function frame() {
     ticking = false;
     var r = el.getBoundingClientRect(), run = r.height - window.innerHeight, P = clamp(-r.top / run);
+    // with a tail (Retina): the scene plays over the first 78% of the scroll, then a note appears on the photo
+    if (tail) { var raw = P; P = clamp(raw / .78); set("--cap", clamp((raw - .82) / .1).toFixed(3)); }
+    // backwards (Hummingbird): it opens on the gradient headline and scrolling opens the photo out of the letters
+    if (rev) P = 1 - P;
     var sr = stage.getBoundingClientRect(), hr = hbox.getBoundingClientRect();
     var W = sr.width, H = sr.height, w = h.offsetWidth, hh = h.offsetHeight;
     var cx = hr.left - sr.left + hr.width / 2, cy = hr.top - sr.top + hr.height / 2;
@@ -802,20 +813,51 @@
     var g = ease(clamp(P / .16)), pw = framed + (cover - framed) * g;
     var cut = clamp((P - .16) / .06);
     // giant: the word about three screens wide (or its letters most of the screen tall on a phone)
-    var s0 = Math.max(3 * W / w, .8 * H / hh, 3);
+    // so big you can't read it: the screen sits inside one thick stroke (the --ox/--oy point, set per page), and the
+    // letters only take shape as they shrink
+    var s0 = Math.max(9 * W / w, 3.2 * H / hh, 9);
     var k = clamp((P - .22) / .58), kk = 1 - Math.pow(1 - k, 2.2);
     var sc = s0 * Math.pow(1 / s0, kk);
     // the photo inside the letters: screen-filling at the cut, shrinking until the whole photo fits the word
     var inner = cover * Math.pow(w * 1.02 / cover, ease(k));
     set("--cx", cx.toFixed(1) + "px"); set("--cy", cy.toFixed(1) + "px");
     set("--pw", pw.toFixed(1) + "px"); set("--pr", (22 * (1 - g)).toFixed(1) + "px");
-    set("--po", (1 - cut).toFixed(3)); set("--tp", (cut > 0 ? 1 : 0) + "");
+    set("--po", (1 - cut).toFixed(3));
+    // the photo letters step away once the gradient letters fully cover them, so no dark fringe shows at their edges
+    set("--tp", (cut > 0 && P < .9 ? 1 : 0) + "");
     set("--s", sc.toFixed(4)); set("--bgw", (inner / sc).toFixed(1) + "px");
-    set("--f", clamp((P - .78) / .12).toFixed(3));
+    // the letters grow from that point, not their centre: keep the photo centred on the screen anyway
+    var to = getComputedStyle(h).transformOrigin.split(" ");
+    var hx = hr.left - sr.left + (hr.width - w) / 2, hy = hr.top - sr.top + (hr.height - hh) / 2;
+    var ox = hx + parseFloat(to[0]), oy = hy + parseFloat(to[1]);
+    // measured from the photo layer's own centre (it has extra room below for descenders), so at the cut the photo in
+    // the letters sits exactly on the full photo and the hand-off is seamless
+    var lx = tph.offsetLeft + tph.offsetWidth / 2, ly = tph.offsetTop + tph.offsetHeight / 2;
+    set("--bgx", ((cx - ox) / sc + (ox - hx) - lx).toFixed(2) + "px"); set("--bgy", ((cy - oy) / sc + (oy - hy) - ly).toFixed(2) + "px");
+    var f = clamp((P - .78) / .12);
+    set("--f", f.toFixed(3));
     set("--l3", clamp((P - .86) / .11).toFixed(3));
+    if (mh) {
+      // one photo or video throughout, so there is no second copy to line up and the hand-off is seamless: after the
+      // cut it sits behind a black layer with see-through letters (the same size and spot as the headline), shrinking
+      // with them; then it fades into the gradient letters and the black layer lifts
+      set("--tp", "0");
+      if (cut > 0) { set("--pw", inner.toFixed(1) + "px"); set("--pr", "0px"); }
+      set("--po", (1 - clamp(f / .6)).toFixed(3));
+      set("--mo", (cut * (1 - clamp((f - .6) / .4))).toFixed(3));
+      set("--mx", (hr.left - sr.left + (hr.width - w) / 2).toFixed(1) + "px");
+      set("--my", (hr.top - sr.top + (hr.height - hh) / 2).toFixed(1) + "px");
+      set("--mw", w + "px");
+    }
+    if (vid) {
+      var seen = r.top < window.innerHeight && r.bottom > 0 && f < 1 && document.body.classList.contains("is-summary");
+      if (seen && vid.paused) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else if (!seen && !vid.paused) vid.pause();
+    }
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener("scroll", req, { passive: true });
   window.addEventListener("resize", req);
+  if (vid) new MutationObserver(req).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   frame();
 })();

@@ -271,15 +271,21 @@ body.has-pres .pres { margin-top: 24px; }
 .pres-beat--loop-after { min-height: auto; padding: 0 0 18vh; }
 .pres-beat--loop-after .pres-sub { margin-top: 0; }
 
-/* "simple." — the full stop becomes a red live dot at the top of the letters, blinking like a recording light */
-.pres-live { display: inline-block; --lift: -0.62em; transition: transform .7s cubic-bezier(.5, 0, .2, 1), color .5s ease .2s, text-shadow .5s ease .2s; }
-.pres-live.is-live { transform: translateY(var(--lift)); color: #ff3b30; text-shadow: 0 0 14px rgba(255, 59, 48, .9), 0 0 40px rgba(255, 59, 48, .5); animation: pres-live 1.4s ease-in-out .8s infinite; }
+/* "simple." — on a loop: the white full stop rises to the top of the letters and turns red, blinks three times like a
+   recording light, then turns white and drops back to a full stop, and again */
+.pres-live { display: inline-block; --lift: -0.62em; }
+.pres-live.is-live { animation: pres-live 6.4s ease-in-out infinite; }
 @keyframes pres-live {
-  0%, 50% { color: #ff3b30; text-shadow: 0 0 14px rgba(255, 59, 48, .9), 0 0 40px rgba(255, 59, 48, .5); }
-  65%, 90% { color: #4a1210; text-shadow: none; }
-  100% { color: #ff3b30; text-shadow: 0 0 14px rgba(255, 59, 48, .9), 0 0 40px rgba(255, 59, 48, .5); }
+  0%, 14% { transform: none; color: inherit; text-shadow: inherit; }
+  24%, 32% { transform: translateY(var(--lift)); color: #ff3b30; text-shadow: 0 0 14px rgba(255, 59, 48, .9), 0 0 40px rgba(255, 59, 48, .5); }
+  36%, 42% { transform: translateY(var(--lift)); color: #4a1210; text-shadow: none; }
+  46%, 54% { transform: translateY(var(--lift)); color: #ff3b30; text-shadow: 0 0 14px rgba(255, 59, 48, .9), 0 0 40px rgba(255, 59, 48, .5); }
+  58%, 64% { transform: translateY(var(--lift)); color: #4a1210; text-shadow: none; }
+  68%, 76% { transform: translateY(var(--lift)); color: #ff3b30; text-shadow: 0 0 14px rgba(255, 59, 48, .9), 0 0 40px rgba(255, 59, 48, .5); }
+  88%, 100% { transform: none; color: inherit; text-shadow: inherit; }
 }
-@media (prefers-reduced-motion: reduce) { .pres-live, .pres-live.is-live { transition: none; animation: none; } }
+/* reduced motion: a still red dot at the top of the letters */
+@media (prefers-reduced-motion: reduce) { .pres-live.is-live { animation: none; transform: translateY(var(--lift)); color: #ff3b30; text-shadow: 0 0 14px rgba(255, 59, 48, .7); } }
 
 /* "confusing": scrambled letters are dimmer; each one lights up as it settles */
 .pres-scramble { white-space: nowrap; }
@@ -455,7 +461,6 @@ body.has-pres .pres { margin-top: 24px; }
 
 /* Blinking stops once the reader pauses on it; it stays lit */
 .pres-words.is-calm span.hot.alarm.on { animation: none; color: #ff3b30; text-shadow: 0 0 18px rgba(255, 59, 48, .6); }
-.pres-live.is-live.is-calm { animation: none; color: #ff3b30; text-shadow: 0 0 14px rgba(255, 59, 48, .7); }
 
 /* "small bites": the word starts whole. When the heading has scrolled up to about two thirds of the screen, the word
    gets bitten: three overlapping round holes in a zig-zag appear on the right side of the final "s" (at their final
@@ -502,6 +507,10 @@ body.has-pres .pres { margin-top: 24px; }
 .pres .pres-spin.is-live img.pres-spin__still { display: none; }
 .pres-spin.is-live .pres-spin__end { position: relative; z-index: 1; margin: 0; }
 .pres-spin.is-live .pres-spin__h { opacity: var(--hd, 0); transform: translateY(calc((1 - var(--hd, 0)) * 18px)); }
+/* "now available." opens out after "HD10M,": its width grows so "HD10M," glides aside, and the words sharpen in */
+.pres-spin.is-live .pres-spin__more { display: inline-block; vertical-align: bottom; white-space: nowrap; max-width: calc(var(--hd2, 0) * 8em); overflow: clip; overflow-clip-margin: 24px; opacity: var(--hd2, 0); filter: blur(calc((1 - var(--hd2, 0)) * 8px)); }
+.pres-spin.is-live .pres-spin__more > .pres-glow { margin-left: .26em; } /* the space at its start is dropped inside the box */
+@media (max-width: 760px) { .pres-spin.is-live .pres-spin__more > .pres-glow { margin-left: 0; } .pres-spin.is-live .pres-spin__more { display: block; max-width: none; transform: translateY(calc((1 - var(--hd2, 0)) * 14px)); } }
 .pres-spin.is-live .pres-spin__fig { width: min(80vw, calc((100vh - 310px) * .75)); }
 .pres-spin.is-live .pres-spin__frame { opacity: var(--ph, 0); box-shadow: 0 0 0 1px rgba(255, 255, 255, calc(.08 * var(--ph, 0))), 0 40px 120px -30px rgba(80, 130, 255, calc(.45 * var(--ph, 0))); }
 .pres-spin.is-live .pres-spin__fig figcaption { opacity: var(--hd, 0); }
@@ -517,19 +526,53 @@ body.has-pres .pres { margin-top: 24px; }
 .pres-rx__col .pres-eyebrow { margin-bottom: 18px; }
 .pres-rx__hbox { display: flex; justify-content: center; }
 .pres-rx__h { position: relative; display: inline-block; text-shadow: none; filter: drop-shadow(0 0 18px rgba(255, 255, 255, calc(.4 * var(--f, 1)))) drop-shadow(0 0 60px rgba(130, 170, 255, calc(.25 * var(--f, 1)))); }
-.pres-rx__t { display: block; padding: 0 .03em; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-.pres-rx__t--photo { visibility: hidden; background-image: url(work/hd10m/roles.jpg); background-position: 50% 50%; background-size: var(--bgw, 100%) auto; background-repeat: no-repeat; }
+/* the bottom padding gives descenders (the g of Hummingbird) room inside the clipped text; the negative margin keeps the layout */
+.pres-rx__t { display: block; padding: 0 .03em .16em; margin-bottom: -.16em; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.pres-rx__t--photo { visibility: hidden; background-image: url(work/hd10m/roles.jpg); background-position: calc(50% + var(--bgx, 0px)) calc(50% + var(--bgy, 0px)); background-size: var(--bgw, 100%) auto; background-repeat: no-repeat; }
 .pres-rx__t--final { position: absolute; inset: 0; }
 .pres-rx__col .pres-sub { margin-top: 28px; }
-.pres .pres-rx img.pres-rx__photo { display: block; width: min(960px, 100%); height: auto; margin-top: 48px; border-radius: 22px; }
+.pres .pres-rx .pres-rx__photo { display: block; width: min(960px, 100%); height: auto; margin-top: 48px; border-radius: 22px; }
 .pres-rx__col .pres-note { margin-top: 20px; }
 .pres-rx.is-live { height: 560vh; }
+/* phones: the same scenes over a shorter scroll, so they don't drag */
+@media (max-width: 760px) { .pres-rx.is-live { height: 320vh; } .pres-spin.is-live { height: 280vh; } }
 .pres-rx.is-live .pres-rx__stage { position: sticky; top: 0; height: 100vh; padding: 0 24px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .pres-rx.is-live .pres-rx__t--photo { visibility: visible; opacity: var(--tp, 0); }
 .pres-rx.is-live .pres-rx__t--final { opacity: var(--f, 0); }
-.pres-rx.is-live .pres-rx__h { transform: scale(var(--s, 1)); will-change: transform; }
+/* no will-change here: with it the browser draws the letters once at a small size and stretches that picture, so the
+   giant letters come out blurry and pixelated; without it they are redrawn sharp (as vectors) at every size */
+.pres-rx.is-live .pres-rx__h { transform: scale(var(--s, 1)); transform-origin: var(--ox, 50%) var(--oy, 50%); }
 .pres-rx.is-live .pres-rx__fade { opacity: var(--l3, 0); transform: translateY(calc((1 - var(--l3, 0)) * 18px)); }
-.pres .pres-rx.is-live img.pres-rx__photo { position: absolute; margin: 0; max-width: none; left: var(--cx, 50%); top: var(--cy, 50%); width: var(--pw, 70vw); transform: translate(-50%, -50%); border-radius: var(--pr, 22px); opacity: var(--po, 1); z-index: 2; pointer-events: none; }
+.pres .pres-rx.is-live .pres-rx__photo { position: absolute; margin: 0; max-width: none; left: var(--cx, 50%); top: var(--cy, 50%); width: var(--pw, 70vw); transform: translate(-50%, -50%); border-radius: var(--pr, 22px); opacity: var(--po, 1); z-index: 2; pointer-events: none; }
+
+/* the letter-scene headlines get a little more room between letters than the other big headlines */
+.pres-mega.pres-rx__h, .pres-mega.pres-rx__mh { letter-spacing: -0.025em; }
+
+/* a long word (Hummingbird.) gets a smaller headline so it fits the screen */
+.pres-mega.pres-rx__h--long { font-size: clamp(44px, 11.5vw, 168px); }
+@media (max-width: 760px) { .pres-mega.pres-rx__h--long { font-size: 14.2vw; } }
+
+/* With a tail (Retina): a longer scene; once the photo has settled in its frame, a ring finds the retina on the diagram
+   and a note explains it, on the photo itself (below it on phones) */
+.pres-rx__over { display: none; }
+.pres-rx--tail.is-live { height: 680vh; }
+.pres-rx--tail.is-live .pres-rx__over { display: block; position: absolute; left: var(--cx, 50%); top: var(--cy, 50%); width: var(--pw, 70vw); aspect-ratio: var(--ar, 1.5); transform: translate(-50%, -50%); z-index: 3; pointer-events: none; }
+.pres-rx__ring { position: absolute; left: 67%; top: 41.8%; width: 5.9%; height: 4.1%; border-radius: 6px; box-shadow: 0 0 0 2px #ff3b30, 0 0 22px 4px rgba(255, 59, 48, .45); opacity: var(--cap, 0); transform: scale(calc(1.6 - var(--cap, 0) * .6)); }
+.pres-rx__cap { position: absolute; left: 2.5%; bottom: 3.5%; width: min(42%, 440px); margin: 0; padding: 12px 15px; border-radius: 14px; text-align: left; font-size: clamp(12px, 1vw, 15px); line-height: 1.4; color: #e8e8ed; background: rgba(18, 18, 22, .78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 10px 40px rgba(0, 0, 0, .35); opacity: var(--cap, 0); transform: translateY(calc((1 - var(--cap, 0)) * 16px)); }
+.pres-rx__cap b { display: block; margin-bottom: 4px; font-size: 1.15em; color: #fff; }
+@media (max-width: 760px) {
+  .pres-rx--tail.is-live { height: 400vh; }
+  .pres-rx__cap { left: 0; right: 0; top: calc(100% + 16px); bottom: auto; width: auto; }
+}
+
+/* The same scene with a video (K70M): a video can't fill text the way a photo can, so a black layer with white letters
+   is laid over the playing video and multiplied: the video shows only through the letters, which stay sharp vectors. */
+.pres-rx__mask { display: none; }
+.pres-rx--video.is-live .pres-rx__t--photo, .pres-rx--mask.is-live .pres-rx__t--photo { visibility: hidden; }
+.pres-rx--video.is-live .pres-rx__mask, .pres-rx--mask.is-live .pres-rx__mask { display: block; position: absolute; inset: 0; z-index: 3; background: #000; mix-blend-mode: multiply; opacity: var(--mo, 0); pointer-events: none; }
+.pres-rx__mh { position: absolute; left: var(--mx, 0); top: var(--my, 0); width: var(--mw, auto); margin: 0; text-align: center; text-shadow: none; transform: scale(var(--s, 1)); transform-origin: var(--ox, 50%) var(--oy, 50%); }
+.pres-rx__mh .pres-rx__t { color: #fff; -webkit-text-fill-color: #fff; background: none; }
+.pres .pres-rx--video .pres-rx__photo { aspect-ratio: 848 / 480; object-fit: cover; background: #000; }
 
 /* Full-screen image scenes (the 1989 street photo, the pixel sprite sheets, the wall of look-alike portfolios): their
    top and bottom edges fade into the black instead of ending on a hard line as the scene scrolls in and out. */

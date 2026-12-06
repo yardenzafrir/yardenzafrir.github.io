@@ -27,14 +27,18 @@ body.case-page {
 .cs2-head h1 { margin: 0; font-family: var(--font-display); font-size: clamp(34px, 3.4vw, 44px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; }
 .cs2-sub { margin: 0; font-size: 20px; line-height: 1.35; color: var(--body-text); text-wrap: balance; }
 .cs2-meta { margin: 0; font-size: 14px; color: var(--muted); }
-.cs2-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.cs2-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 12px; }
 .home .cs2-btn {
   padding: 10px 24px; border: 0; border-radius: 999px; background: var(--select); color: #fff;
-  font-size: 15px; font-weight: 700; cursor: pointer; transition: filter .2s, transform .2s var(--ease-spring);
+  font-size: 15px; font-weight: 400; cursor: pointer; transition: filter .2s, transform .2s var(--ease-spring);
 }
 .cs2-btn:hover { filter: brightness(1.1); }
 .home .cs2-btn:active { transform: scale(.96); }
-.home .cs2-btn--soft { background: var(--cs-pill); color: var(--cs-link); font-weight: 600; }
+/* the second action is a text link in the accent blue with a chevron, like "Buy ›"; it underlines on hover */
+.home .cs2-btn--soft { padding: 10px 2px; background: none; color: var(--select); font-weight: 400; text-underline-offset: 3px; }
+.home .cs2-btn--soft::after { content: "\203A"; display: inline-block; margin-left: .3em; font-size: 1.15em; line-height: 1; transform: translateY(.02em); }
+.home .cs2-btn--soft:hover, .home .cs2-btn--soft:focus-visible { filter: none; text-decoration: underline; }
+.home .cs2-btn--soft:active { transform: none; opacity: .7; }
 
 /* App icons: the project's colour and monogram, squircle like the homepage tiles */
 .cs2-icon {
@@ -262,7 +266,19 @@ body.is-summary .cs-fig-pair.detail, body.is-summary .cs-gallery.detail, body.is
 .cs-lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 64px 24px 24px; box-sizing: border-box; animation: cs-lb-in .25s var(--ease-arrive, ease-out); }
 .cs-lightbox::backdrop { background: #000; }
 @keyframes cs-lb-in { from { opacity: 0; } }
-.cs-lightbox img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 140px); object-fit: contain; border-radius: 10px; cursor: zoom-out; }
+.cs-lightbox img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 140px); object-fit: contain; border-radius: 10px; cursor: zoom-in; touch-action: pan-y; transform-origin: 50% 50%; user-select: none; -webkit-user-select: none; position: relative; z-index: 1; }
+/* zoomed: the picture can spill past the edges, is dragged to look around, and the caption steps aside */
+.cs-lightbox.is-zoomed { overflow: hidden; }
+.cs-lightbox.is-zoomed img { cursor: grab; touch-action: none; }
+.cs-lightbox.is-zoomed img:active { cursor: grabbing; }
+.cs-lightbox.is-zoomed .cs-lightbox-cap { opacity: 0; }
+.cs-lightbox-zoom { position: fixed; left: 50%; bottom: 20px; z-index: 2; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(40, 40, 44, .72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.cs-lightbox-zoom button { width: 40px; height: 40px; margin: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font: 400 22px/1 inherit; cursor: pointer; }
+.cs-lightbox-zoom button:hover:not(:disabled) { background: rgba(255, 255, 255, .14); }
+.cs-lightbox-zoom button:disabled { opacity: .35; cursor: default; }
+.cs-lightbox-zoom button:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
+.cs-lightbox-zoom output { min-width: 52px; text-align: center; font-size: 13px; color: #d1d1d6; font-variant-numeric: tabular-nums; }
+.cs-lightbox[open] { padding-bottom: 76px; }
 .cs-lightbox-cap { margin: 0; max-width: 60ch; padding: 0; font-size: 14px; text-align: center; color: #a1a1a6; }
 .cs-lightbox-cap:empty { display: none; }
 .cs-lightbox-close { position: fixed; top: 16px; right: 16px; z-index: 2; width: 44px; height: 44px; margin: 0; float: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
@@ -284,7 +300,7 @@ img.is-zoomable:focus-visible { outline: 3px solid #0a84ff; outline-offset: 3px;
   .cs-pm li:last-child:nth-child(odd) { grid-column: auto; }
   .cs-team div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .cs-fig-zoom { opacity: 1; gap: 0; padding: 8px; font-size: 0; }
-  .cs-lightbox[open] { padding: 64px 12px 16px; }
+  .cs-lightbox[open] { padding: 64px 12px 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-fig-btn img { transition: none; }
@@ -740,7 +756,9 @@ body.is-summary .cs-section ul.bullets--cards > li.detail { display: none; }
   .cs2-head-text { display: contents; }
   .cs2-head-text > * { grid-column: 2; }
   .cs2-head-text > .cs2-actions { grid-column: 1 / -1; grid-row: 4; display: flex; flex-wrap: nowrap; gap: 10px; margin-top: 16px; }
-  .cs2-head-text > .cs2-actions .cs2-btn { flex: 1 1 0; padding: 11px 12px; font-size: 15px; }
+  .cs2-head-text > .cs2-actions { gap: 24px; }
+  .cs2-head-text > .cs2-actions .cs2-btn { flex: none; padding: 11px 22px; font-size: 15px; }
+  .cs2-head-text > .cs2-actions .cs2-btn--soft { padding: 11px 2px; }
 }
 
 /* Liquid glass vs solid: the same contact widget twice over a busy, colorful background */

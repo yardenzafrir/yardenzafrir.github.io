@@ -66,7 +66,106 @@
   });
   box.querySelector(".cs-lightbox-close").addEventListener("click", function () { box.close(); });
   box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("cs-lightbox-stage")) box.close(); });
-  box.addEventListener("close", function () { img.removeAttribute("src"); if (opener) opener.focus({ preventScroll: true }); });
+  box.addEventListener("close", function () { reset(false); img.removeAttribute("src"); if (opener) opener.focus({ preventScroll: true }); });
+
+  // Zoom: click or tap to zoom in where you point (again to zoom out), wheel or pinch for finer zoom, drag to look
+  // around, and buttons / + - 0 keys for keyboard and screen-reader users
+  var z = 1, tx = 0, ty = 0, MAX = 6;
+  var bar = document.createElement("div");
+  bar.className = "cs-lightbox-zoom";
+  bar.innerHTML = '<button type="button" data-z="-1" aria-label="Zoom out">\u2212</button><output aria-live="polite">100%</output><button type="button" data-z="1" aria-label="Zoom in">+</button>';
+  box.appendChild(bar);
+  var out = bar.querySelector("output"), bOut = bar.querySelector('[data-z="-1"]');
+  function lim() {
+    var w = img.offsetWidth, h = img.offsetHeight, mx = (z - 1) * w / 2, my = (z - 1) * h / 2;
+    tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty));
+  }
+  function paint(anim) {
+    lim();
+    img.style.transition = anim ? "transform .32s cubic-bezier(.2,.7,.2,1)" : "none";
+    img.style.transform = z === 1 ? "" : "translate(" + tx + "px," + ty + "px) scale(" + z + ")";
+    box.classList.toggle("is-zoomed", z > 1);
+    out.textContent = Math.round(z * 100) + "%";
+    bOut.disabled = z <= 1;
+  }
+  function reset(anim) { z = 1; tx = 0; ty = 0; paint(anim); }
+  // zoom to nz keeping the screen point (sx, sy) still; no point = the picture's centre
+  function zoomAt(nz, sx, sy, anim) {
+    nz = Math.max(1, Math.min(MAX, nz));
+    var r = img.getBoundingClientRect(), cx = r.left + r.width / 2 - tx, cy = r.top + r.height / 2 - ty;
+    if (sx == null) { sx = cx + tx; sy = cy + ty; }
+    var ux = (sx - cx - tx) / z, uy = (sy - cy - ty) / z;
+    tx = sx - cx - nz * ux; ty = sy - cy - nz * uy; z = nz;
+    if (z === 1) { tx = 0; ty = 0; }
+    paint(anim);
+  }
+  function stepZoom() { return Math.max(2.5, Math.min(MAX, (img.naturalWidth || 0) / (img.offsetWidth || 1))); }
+  bar.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    zoomAt(+b.dataset.z > 0 ? z * 1.6 : z / 1.6, null, null, true);
+  });
+  box.addEventListener("keydown", function (e) {
+    if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomAt(z * 1.6, null, null, true); }
+    else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomAt(z / 1.6, null, null, true); }
+    else if (e.key === "0") { e.preventDefault(); reset(true); }
+    else if (z > 1 && /^Arrow/.test(e.key)) {
+      e.preventDefault(); var d = 80;
+      if (e.key === "ArrowLeft") tx += d; if (e.key === "ArrowRight") tx -= d;
+      if (e.key === "ArrowUp") ty += d; if (e.key === "ArrowDown") ty -= d;
+      paint(true);
+    }
+  });
+  // wheel: trackpad pinch (ctrlKey) or the mouse wheel zooms; a long screenshot still scrolls with the wheel until zoomed
+  box.addEventListener("wheel", function (e) {
+    if (!box.classList.contains("is-tall") || e.ctrlKey || z > 1) {
+      e.preventDefault();
+      zoomAt(z * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0025)), e.clientX, e.clientY, false);
+    }
+  }, { passive: false });
+  // pointers: drag to pan, two fingers to pinch, a click/tap without moving toggles zoom
+  var pts = {}, start = null, pinch = null, moved = false;
+  img.addEventListener("pointerdown", function (e) {
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    try { img.setPointerCapture(e.pointerId); } catch (_) {}
+    var ids = Object.keys(pts);
+    if (ids.length === 1) { start = { x: e.clientX, y: e.clientY, tx: tx, ty: ty }; moved = false; }
+    if (ids.length === 2) {
+      var a = pts[ids[0]], b = pts[ids[1]];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: z }; moved = true;
+    }
+  });
+  img.addEventListener("pointermove", function (e) {
+    if (!pts[e.pointerId]) return;
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pts);
+    if (ids.length >= 2 && pinch) {
+      var a = pts[ids[0]], b = pts[ids[1]];
+      zoomAt(pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / (pinch.d || 1), (a.x + b.x) / 2, (a.y + b.y) / 2, false);
+    } else if (start) {
+      var dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+      if (z > 1 && moved) { tx = start.tx + dx; ty = start.ty + dy; paint(false); }
+    }
+  });
+  function up(e) {
+    if (!pts[e.pointerId]) return;
+    delete pts[e.pointerId];
+    var left = Object.keys(pts).length;
+    if (left === 0) {
+      if (!moved && e.type === "pointerup") {
+        if (z > 1) reset(true); else zoomAt(stepZoom(), e.clientX, e.clientY, true);
+      }
+      start = null; pinch = null;
+    } else if (left === 1) {
+      var p = pts[Object.keys(pts)[0]]; start = { x: p.x, y: p.y, tx: tx, ty: ty }; pinch = null;
+    }
+  }
+  img.addEventListener("pointerup", up);
+  img.addEventListener("pointercancel", up);
+  img.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  window.addEventListener("resize", function () { if (box.open) paint(false); });
+  var openBase = box.showModal;
+  box.showModal = function () { reset(false); return openBase.apply(box, arguments); };
 })();
 
 
