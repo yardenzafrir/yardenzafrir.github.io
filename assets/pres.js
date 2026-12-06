@@ -668,6 +668,30 @@
   frame();
 })();
 
+/* Immersive: black spreads over the whole screen as the presentation comes into view (it is fully black once the
+   presentation's top has risen 70% of the screen height), and lifts as its end scrolls away. Presentation mode only. */
+(function () {
+  var pres = document.querySelector(".pres");
+  if (!pres) return;
+  var shade = document.createElement("div"), ticking = false;
+  shade.className = "pres-shade"; shade.setAttribute("aria-hidden", "true");
+  document.body.appendChild(shade);
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function frame() {
+    ticking = false;
+    if (!document.body.classList.contains("is-summary")) { shade.style.setProperty("--o", "0"); return; }
+    var r = pres.getBoundingClientRect(), vh = window.innerHeight;
+    var o = Math.min(clamp((vh - r.top) / (vh * .7)), clamp(r.bottom / (vh * .7)));
+    shade.style.setProperty("--o", o.toFixed(3));
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", req, { passive: true });
+  window.addEventListener("resize", req);
+  // the Presentation / Article switch changes the page under us
+  new MutationObserver(req).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  frame();
+})();
+
 /* "small bites": the bite follows the scroll. When the heading has risen to about two thirds of the screen height the
    word is bitten (the mark appears and the word chomps, see pres.css); scroll back down past that point (with a little
    slack, so it does not flicker) and it is whole again, ready to be bitten again. */

@@ -6,6 +6,11 @@
 
 .pres { display: none; }
 body.has-pres { overflow-x: clip; }
+/* Immersive: as the presentation scrolls into view, black spreads over the rest of the page (the header, the
+   "The story" bar, anything around it) until the whole screen is the presentation; it lifts again as the
+   presentation scrolls away. Only the floating menu and the theme button stay above it. --o is set from the scroll. */
+.pres-shade { position: fixed; inset: 0; z-index: 3; background: #000; opacity: var(--o, 0); pointer-events: none; }
+body.has-pres.is-summary .pres { z-index: 4; }
 body.has-pres.is-summary .pres { display: block; }
 body.has-pres.is-summary .cs2-cols { display: block; }
 body.has-pres.is-summary .cs2-story > :not(.cs2-section-head),
@@ -525,3 +530,9 @@ body.has-pres .pres { margin-top: 24px; }
 .pres-rx.is-live .pres-rx__h { transform: scale(var(--s, 1)); will-change: transform; }
 .pres-rx.is-live .pres-rx__fade { opacity: var(--l3, 0); transform: translateY(calc((1 - var(--l3, 0)) * 18px)); }
 .pres .pres-rx.is-live img.pres-rx__photo { position: absolute; margin: 0; max-width: none; left: var(--cx, 50%); top: var(--cy, 50%); width: var(--pw, 70vw); transform: translate(-50%, -50%); border-radius: var(--pr, 22px); opacity: var(--po, 1); z-index: 2; pointer-events: none; }
+
+/* Full-screen image scenes (the 1989 street photo, the pixel sprite sheets, the wall of look-alike portfolios): their
+   top and bottom edges fade into the black instead of ending on a hard line as the scene scrolls in and out. */
+.pres-cine__stage, .pres-sheet__stage, .pres-clones__stage {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); }
