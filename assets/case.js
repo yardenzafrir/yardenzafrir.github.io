@@ -21,29 +21,52 @@
   });
 })();
 
-/* Pictures in the story open bigger in a dialog, with their caption; Esc, the close button or a click outside closes it */
+/* Every photo in a case study (the article and the presentation) opens full screen when clicked: black around it,
+   the whole picture fitted to the screen, its caption underneath. Very tall pictures (long page screenshots) open at a
+   readable width and scroll instead. Esc, the close button or a click on the black closes it. Pictures that are part
+   of an animation (sprite frames, backgrounds, the camera turntable), icons and the contact avatar are left alone. */
 (function () {
   "use strict";
   var box = document.querySelector(".cs-lightbox");
-  var btns = Array.prototype.slice.call(document.querySelectorAll(".cs-fig-btn"));
-  if (!btns.length) return;
-  if (!box || typeof box.showModal !== "function") {
-    btns.forEach(function (b) { b.addEventListener("click", function () { window.open(b.dataset.full, "_blank", "noopener"); }); });
-    return;
-  }
+  if (!box || typeof box.showModal !== "function") return;
   var img = box.querySelector("img"), cap = box.querySelector(".cs-lightbox-cap"), opener = null;
-  btns.forEach(function (b) {
+  var SKIP = ".pres-sheet, .pres-clones, .pres-cine__bg, .pres-ct, .pres-ct-wrap, .pres-spin__still, .pres-rx, .cs2-head, a, .cs-lightbox";
+  function open(src, alt, caption, from) {
+    opener = from;
+    img.src = src; img.alt = alt || "";
+    cap.textContent = caption || "";
+    box.setAttribute("aria-label", caption || alt || "Image");
+    box.classList.remove("is-tall");
+    function fit() { if (img.naturalWidth && img.naturalHeight / img.naturalWidth > 2.2) box.classList.add("is-tall"); }
+    if (img.complete) fit(); else img.onload = fit;
+    box.showModal(); box.scrollTop = 0;
+  }
+  function captionFor(el) {
+    var fig = el.closest("figure"), fc = fig && fig.querySelector("figcaption");
+    return fc ? fc.textContent.trim() : "";
+  }
+  // the article's figure buttons (they carry a bigger file in data-full)
+  Array.prototype.slice.call(document.querySelectorAll(".cs-fig-btn")).forEach(function (b) {
     b.addEventListener("click", function () {
-      var thumb = b.querySelector("img"), fc = b.closest("figure") && b.closest("figure").querySelector("figcaption");
-      opener = b; img.src = b.dataset.full; img.alt = thumb ? thumb.alt : "";
-      cap.textContent = fc ? fc.textContent : "";
-      box.setAttribute("aria-label", fc ? fc.textContent : (thumb ? thumb.alt : "Image"));
-      box.scrollTop = 0; box.showModal();
+      var t = b.querySelector("img");
+      open(b.dataset.full || (t && (t.currentSrc || t.src)), t && t.alt, captionFor(b), b);
     });
   });
+  // every other photo: made clickable and reachable from the keyboard
+  Array.prototype.slice.call(document.querySelectorAll("main img")).forEach(function (im) {
+    if (im.closest(SKIP) || im.closest(".cs-fig-btn") || im.closest("button")) return;
+    var w = +im.getAttribute("width") || 0;
+    if (w && w < 200) return; // icons and tiny marks
+    im.classList.add("is-zoomable");
+    im.setAttribute("tabindex", "0"); im.setAttribute("role", "button");
+    im.setAttribute("aria-label", "Open full screen" + (im.alt ? ": " + im.alt : ""));
+    function go() { open(im.currentSrc || im.src, im.alt, captionFor(im), im); }
+    im.addEventListener("click", go);
+    im.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
   box.querySelector(".cs-lightbox-close").addEventListener("click", function () { box.close(); });
-  box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
-  box.addEventListener("close", function () { img.removeAttribute("src"); if (opener) opener.focus(); });
+  box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("cs-lightbox-stage")) box.close(); });
+  box.addEventListener("close", function () { img.removeAttribute("src"); if (opener) opener.focus({ preventScroll: true }); });
 })();
 
 

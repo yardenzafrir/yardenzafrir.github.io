@@ -714,7 +714,7 @@
   frame();
 })();
 
-/* HD10M, in the flesh: a 48-frame turntable of the camera, scrubbed by the scroll, that ends in the hand-held photo.
+/* HD10M, now available: a 48-frame turntable of the camera, scrubbed by the scroll, that ends in the hand-held photo.
    .00–.74  all at once: one full turn landing on the front three-quarter view (frame 5, the angle of the camera in the
             photo), while it tilts 43° and moves and shrinks from a close-up into exactly where the camera sits in the
             photo (lens on lens)

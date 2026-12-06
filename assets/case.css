@@ -257,16 +257,24 @@ body.is-summary .cs-fig-pair.detail, body.is-summary .cs-gallery.detail, body.is
 .cs2-shot--img .cs-fig-btn { position: absolute; inset: 0; height: 100%; border-radius: 0; box-shadow: none; }
 .cs2-shot--img .cs-fig-btn img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Lightbox */
-.cs-lightbox { width: min(1400px, calc(100% - 32px)); max-width: none; max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: 20px; background: var(--card); color: var(--text); overflow: auto; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6); }
-.cs-lightbox::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.cs-lightbox[open] { animation: cs-lb-in .25s var(--ease-arrive, ease-out); }
-@keyframes cs-lb-in { from { opacity: 0; transform: scale(.98); } }
-.cs-lightbox img { display: block; width: 100%; height: auto; }
-.cs-lightbox-cap { margin: 0; padding: 14px 64px 16px 20px; font-size: 14px; color: var(--body-text); }
+/* Lightbox: full screen, black, the picture fitted to the screen with its caption under it */
+.cs-lightbox { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #000; color: #f5f5f7; overflow: auto; box-shadow: none; }
+.cs-lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 64px 24px 24px; box-sizing: border-box; animation: cs-lb-in .25s var(--ease-arrive, ease-out); }
+.cs-lightbox::backdrop { background: #000; }
+@keyframes cs-lb-in { from { opacity: 0; } }
+.cs-lightbox img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 140px); object-fit: contain; border-radius: 10px; cursor: zoom-out; }
+.cs-lightbox-cap { margin: 0; max-width: 60ch; padding: 0; font-size: 14px; text-align: center; color: #a1a1a6; }
 .cs-lightbox-cap:empty { display: none; }
-.cs-lightbox-close { position: sticky; top: 12px; float: right; margin: 12px 12px -48px 0; z-index: 2; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(20, 20, 22, .72); color: #fff; cursor: pointer; }
-.cs-lightbox-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.cs-lightbox-close { position: fixed; top: 16px; right: 16px; z-index: 2; width: 44px; height: 44px; margin: 0; float: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.cs-lightbox-close:hover { background: rgba(255, 255, 255, .24); }
+.cs-lightbox-close:focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; }
+.cs-lightbox-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+/* long page screenshots: a readable width, scrolled instead of shrunk */
+.cs-lightbox.is-tall[open] { justify-content: flex-start; }
+.cs-lightbox.is-tall img { width: min(1000px, 100%); max-height: none; }
+/* any photo can be opened */
+img.is-zoomable { cursor: zoom-in; }
+img.is-zoomable:focus-visible { outline: 3px solid #0a84ff; outline-offset: 3px; }
 
 @media (max-width: 720px) {
   .cs-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -276,7 +284,7 @@ body.is-summary .cs-fig-pair.detail, body.is-summary .cs-gallery.detail, body.is
   .cs-pm li:last-child:nth-child(odd) { grid-column: auto; }
   .cs-team div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .cs-fig-zoom { opacity: 1; gap: 0; padding: 8px; font-size: 0; }
-  .cs-lightbox { width: 100%; max-height: 100%; border-radius: 0; }
+  .cs-lightbox[open] { padding: 64px 12px 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-fig-btn img { transition: none; }
