@@ -67,7 +67,7 @@
       to = +el.dataset.count;   // it may have been updated since load (live figures)
       var t0 = null, dur = 1400;
       requestAnimationFrame(function step(t) {
-        if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        if (!t0) t0 = t; to = +el.dataset.count; var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
         el.textContent = fmt(dec ? to * e : Math.round(to * e));
         if (k < 1) requestAnimationFrame(step);
       });
@@ -487,15 +487,14 @@
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(measure);
 })();
 
-/* HD10M: darkness, and a footstep for every print that appears as you scroll.
-   The steps are synthesised with Web Audio (no sound file). Browsers only allow sound after the
-   visitor has clicked or tapped the page, so a button offers it when it can't start on its own. */
+/* HD10M: darkness, and a footprint for every step of the scroll. The prints walk up the screen (the first 60% of the
+   scene), then they fade back and "I was walking in the dark" comes in on the same screen. */
 (function () {
   var el = document.querySelector("[data-dark]");
   if (!el) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var box = el.querySelector(".pres-dark__steps"), btn = el.querySelector(".pres-dark__sound"), label = el.querySelector("[data-dark-label]");
-  var N = 12, prints = [], shown = 0, ctx = null, soundOn = false, wanted = true;
+  var box = el.querySelector(".pres-dark__steps"), stage = el.querySelector(".pres-dark__stage");
+  var N = 12, prints = [];
   var SOLE = '<svg viewBox="0 0 26 58"><path d="M13 1C5.5 1 1.5 9 2 19c.4 8 3.6 13 4.6 17h12.8c1-4 4.2-9 4.6-17C24.5 9 20.5 1 13 1z"/><ellipse cx="13" cy="48" rx="7.6" ry="9"/></svg>';
   for (var i = 0; i < N; i++) {
     var p = document.createElement("span"), left = i % 2 === 0;
@@ -506,43 +505,18 @@
     p.style.transform = "rotate(" + (Math.cos(i * .45) * 9 + (left ? -6 : 6)).toFixed(1) + "deg)" + (left ? " scaleX(-1)" : "");
     box.appendChild(p); prints.push(p);
   }
-  function step(k) {
-    if (!soundOn || !ctx || ctx.state !== "running") return;
-    var t = ctx.currentTime, len = .18, buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate), d = buf.getChannelData(0);
-    for (var j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / d.length, 3);
-    var noise = ctx.createBufferSource(); noise.buffer = buf;
-    var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700 + Math.random() * 400 - (k % 2) * 120;
-    var g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.9, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len);
-    noise.connect(lp); lp.connect(g); g.connect(ctx.destination); noise.start(t); noise.stop(t + len);
-    // the heel: a soft low thump under the scuff
-    var o = ctx.createOscillator(), og = ctx.createGain(); o.type = "sine"; o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(45, t + .12);
-    og.gain.setValueAtTime(.0001, t); og.gain.exponentialRampToValueAtTime(.7, t + .006); og.gain.exponentialRampToValueAtTime(.0001, t + .16);
-    o.connect(og); og.connect(ctx.destination); o.start(t); o.stop(t + .17);
-  }
-  function setBtn() { btn.setAttribute("aria-pressed", String(soundOn)); label.textContent = soundOn ? "Sound on" : "Turn on sound"; }
-  function start() {
-    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { btn.hidden = true; return; }
-    if (!ctx) ctx = new AC();
-    return ctx.resume().then(function () { soundOn = ctx.state === "running"; setBtn(); });
-  }
-  btn.hidden = false; setBtn();
-  btn.addEventListener("click", function () {
-    if (soundOn) { soundOn = false; wanted = false; setBtn(); return; }
-    wanted = true; start();
-  });
-  var inView = false, raf = 0;
+  if (reduce) return;
+  var raf = 0;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function tick() {
     raf = 0;
     var r = el.getBoundingClientRect(), vh = window.innerHeight, span = Math.max(1, r.height - vh);
-    var prog = Math.min(1, Math.max(0, -r.top / span)), want = reduce ? N : Math.min(N, Math.floor(prog * (N + 1.5)));
-    var now = r.top < vh * .5 && r.bottom > vh * .5;
-    // sound starts by itself only if the visitor has already interacted with the page
-    if (now && !inView && wanted && !soundOn && navigator.userActivation && navigator.userActivation.hasBeenActive) start();
-    inView = now;
-    if (want > shown && !reduce) for (var k = shown; k < want; k++) step(k);
-    shown = want;
-    prints.forEach(function (p, k) { p.style.opacity = k < shown ? String(Math.max(.18, 1 - (shown - 1 - k) * .14)) : "0"; });
-    el.style.setProperty("--lamp", (88 - Math.max(0, shown - 1) * (76 / (N - 1))) + "%");
+    var prog = clamp(-r.top / span);
+    var shown = Math.min(N, Math.floor(clamp(prog / .6) * (N + 1.5)));
+    var t = clamp((prog - .62) / .2), dim = 1 - .88 * t;
+    prints.forEach(function (p, k) { p.style.opacity = k < shown ? String(Math.max(.18, 1 - (shown - 1 - k) * .14) * dim) : "0"; });
+    stage.style.setProperty("--lamp", (88 - Math.max(0, shown - 1) * (76 / (N - 1))) + "%");
+    stage.style.setProperty("--t", t.toFixed(3));
   }
   function req() { if (!raf) raf = requestAnimationFrame(tick); }
   window.addEventListener("scroll", req, { passive: true });
@@ -550,35 +524,78 @@
   tick();
 })();
 
-/* "Do not touch": once the reader stops scrolling on it, the blinking stops (it stays yellow) and a notification says why */
+/* Anything that blinks: once the reader stops scrolling on it, the blinking stops (it stays lit) and a
+   notification says why. Scroll away and back, and it blinks again until the reader stops again. Covers the yellow warning ("do not touch"), the red alarm words and the red live dot. */
 (function () {
-  var w = document.querySelector(".pres-warn");
-  if (!w || !("IntersectionObserver" in window)) return;
-  var visible = false, timer = 0, done = false;
-  function note() {
+  if (!("IntersectionObserver" in window)) return;
+  var kinds = [
+    { sel: ".pres-warn", msg: "You stopped to read, so I turned off the warning light.", active: function () { return true; } },
+    { sel: ".pres-words", msg: "You stopped to read, so I silenced the alarm.", only: function (el) { return el.querySelector("span.hot.alarm"); },
+      active: function (el) { return !!el.querySelector("span.hot.alarm.on"); } },
+    { sel: ".pres-live", msg: "You stopped to read, so I turned off the recording light.", active: function (el) { return el.classList.contains("is-live"); } }
+  ];
+  var targets = [];
+  kinds.forEach(function (k) {
+    Array.prototype.slice.call(document.querySelectorAll(".pres " + k.sel)).forEach(function (el) {
+      if (k.only && !k.only(el)) return;
+      targets.push({ el: el, kind: k, visible: false, done: false });
+    });
+  });
+  if (!targets.length) return;
+  var timer = 0;
+  function toast(msg) {
+    var old = document.querySelector(".pres-toast"); if (old) old.remove();
     var n = document.createElement("div");
-    n.className = "pres-note"; n.setAttribute("role", "status");
-    n.innerHTML = '<span class="pres-note__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 22 20.5H2Z" fill="#1c1c1e"/><path d="M12 10v4.6" stroke="#ffd60a" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.25" fill="#ffd60a"/></svg></span>' +
-      '<span class="pres-note__txt"><span class="pres-note__row"><b>Blinking paused</b><small>now</small></span><p>You stopped to read, so I turned off the warning light.</p></span>';
+    n.className = "pres-toast"; n.setAttribute("role", "status");
+    n.innerHTML = '<span class="pres-toast__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 22 20.5H2Z" fill="#1c1c1e"/><path d="M12 10v4.6" stroke="#ffd60a" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.25" fill="#ffd60a"/></svg></span>' +
+      '<span class="pres-toast__txt"><span class="pres-toast__row"><b>Blinking paused</b><small>now</small></span><p></p></span>';
+    n.querySelector("p").textContent = msg;
+    // sit below the floating menu bar, with room to breathe
+    var bar = document.querySelector(".topnav, nav[aria-label='Main']");
+    var r = bar && bar.getBoundingClientRect();
+    if (r && r.height && r.bottom > 0 && r.bottom < window.innerHeight / 3) n.style.top = Math.round(r.bottom + 20) + "px";
     document.body.appendChild(n);
     requestAnimationFrame(function () { requestAnimationFrame(function () { n.classList.add("is-in"); }); });
     setTimeout(function () { n.classList.remove("is-in"); setTimeout(function () { n.remove(); }, 700); }, 4200);
   }
-  function calm() { if (done || !visible || !document.body.classList.contains("is-summary")) return; done = true; w.classList.add("is-calm"); note(); }
-  function arm() { clearTimeout(timer); if (!done && visible) timer = setTimeout(calm, 1600); }
-  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; arm(); }, { rootMargin: "-25% 0px -25% 0px" }).observe(w);
+  function calm() {
+    if (!document.body.classList.contains("is-summary")) return;
+    targets.forEach(function (t) {
+      if (t.done || !t.visible || !t.kind.active(t.el)) return;
+      t.done = true; t.el.classList.add("is-calm"); toast(t.kind.msg);
+    });
+  }
+  function arm() {
+    clearTimeout(timer);
+    if (targets.some(function (t) { return !t.done && t.visible; })) timer = setTimeout(calm, 1600);
+  }
+  // for the sticky sentences, the box on screen is the inner one
+  targets.forEach(function (t) { if (t.kind.sel === ".pres-words") t.watch = t.el.querySelector(".pres-words__inner"); });
+  var io2 = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { targets.forEach(function (t) {
+      if ((t.watch || t.el) !== e.target) return;
+      t.visible = e.isIntersecting;
+      // scrolled away: it blinks again next time, until the reader stops on it again
+      if (!t.visible && t.done) { t.done = false; t.el.classList.remove("is-calm"); }
+    }); });
+    arm();
+  }, { rootMargin: "-25% 0px -25% 0px" });
+  targets.forEach(function (t) { io2.observe(t.watch || t.el); });
   window.addEventListener("scroll", arm, { passive: true });
 })();
 
 /* "This website" numbers: the prompts figure follows the live home page widget */
 (function () {
-  var el = document.querySelector("[data-live-prompts]");
-  if (!el || !window.fetch || !window.DOMParser) return;
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-live-prompts]"));
+  if (!els.length || !window.fetch || !window.DOMParser) return;
   fetch("../index.html", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (html) {
     var doc = new DOMParser().parseFromString(html, "text/html");
     var b = Array.prototype.slice.call(doc.querySelectorAll(".tile--tokens [data-tk]")).filter(function (x) { return !x.getAttribute("data-tk-unit"); })[0];
     var n = b && parseInt(b.getAttribute("data-tk"), 10);
-    if (n > 0) { el.setAttribute("data-count", n); if (el.textContent !== "0") el.textContent = n; }
+    if (n > 0) els.forEach(function (el) {
+      if (el.hasAttribute("data-count")) { el.setAttribute("data-count", n); if (el.textContent !== "0") el.textContent = n; }
+      else el.textContent = n;
+    });
   }).catch(function () {});
 })();
 
@@ -621,4 +638,160 @@
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
     window.addEventListener("scroll", req, { passive: true }); window.addEventListener("resize", req); frame();
   });
+})();
+
+/* The numbers: as you scroll, the other figures fade back and the 0 travels to the center of the screen,
+   growing into a mini-title: "0 lines of code I typed" */
+(function () {
+  var el = document.querySelector("[data-zero-scene]");
+  if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var stage = el.querySelector(".pres-zs__stage"), z = el.querySelector("[data-zs-zero]"), cell = z.parentNode;
+  el.classList.add("is-live");
+  var ticking = false;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(v) { return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+  function frame() {
+    ticking = false;
+    var r = el.getBoundingClientRect(), run = r.height - window.innerHeight;
+    if (run <= 0) return;
+    var p = clamp(-r.top / run), t = ease(clamp((p - .22) / .5));
+    stage.style.setProperty("--zs", t.toFixed(3));
+    var s = stage.getBoundingClientRect(), c = cell.getBoundingClientRect();
+    // the cell is never transformed, so its box is the 0's resting place
+    var dx = (s.left + s.width / 2) - (c.left + c.width / 2), dy = (s.top + s.height / 2) - (c.top + c.height / 2);
+    var S = Math.min(3, (s.width * .9) / z.offsetWidth);
+    z.style.transform = t ? "translate(" + (dx * t).toFixed(1) + "px," + (dy * t).toFixed(1) + "px) scale(" + (1 + (S - 1) * t).toFixed(3) + ")" : "";
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", req, { passive: true });
+  window.addEventListener("resize", req);
+  frame();
+})();
+
+/* "small bites": the bite follows the scroll. When the heading has risen to about two thirds of the screen height the
+   word is bitten (the mark appears and the word chomps, see pres.css); scroll back down past that point (with a little
+   slack, so it does not flicker) and it is whole again, ready to be bitten again. */
+(function () {
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-bite]"));
+  if (!els.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var vh = window.innerHeight;
+    els.forEach(function (e) {
+      var w = e.parentNode, top = e.getBoundingClientRect().top, bitten = w.classList.contains("is-bitten");
+      if (!bitten && top < vh * .64) w.classList.add("is-bitten");
+      else if (bitten && top > vh * .72) w.classList.remove("is-bitten");
+    });
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", req, { passive: true });
+  window.addEventListener("resize", req);
+  frame();
+})();
+
+/* HD10M, in the flesh: a 48-frame turntable of the camera, scrubbed by the scroll, that ends in the hand-held photo.
+   .00–.74  all at once: one full turn landing on the front three-quarter view (frame 5, the angle of the camera in the
+            photo), while it tilts 43° and moves and shrinks from a close-up into exactly where the camera sits in the
+            photo (lens on lens)
+   .74–.86  the photo fades in around it, so the render becomes the real thing
+   .84–.94  the heading and caption come in */
+(function () {
+  var el = document.querySelector("[data-spin]");
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var base = el.getAttribute("data-spin"), N = +el.getAttribute("data-frames") || 48;
+  var cv = el.querySelector(".pres-spin__cv"), stage = el.querySelector(".pres-spin__stage"), ctx = cv.getContext("2d");
+  var frameBox = el.querySelector(".pres-spin__frame");
+  // where the camera is: the lens centre in a frame (1000×453) and in the photo (1200×1600), the render's scale
+  // relative to the photo, and the photo's tilt
+  var LF = { x: 298, y: 212 }, LP = { x: 465, y: 640 }, K = 1.42, TILT = 43 * Math.PI / 180, END = 4;
+  var imgs = [], loaded = 0, last = "", ticking = false, started = false;
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function load() {
+    if (started) return; started = true;
+    for (var i = 0; i < N; i++) { var im = new Image(); im.decoding = "async"; im.onload = function () { loaded++; if (loaded === 1 || loaded === N) draw(true); }; im.src = base + pad(i + 1) + ".jpg"; imgs.push(im); }
+  }
+  el.classList.add("is-live");
+  // start fetching the frames a screen or two before the scene arrives
+  new IntersectionObserver(function (es) { if (es[0].isIntersecting) load(); }, { rootMargin: "150% 0px" }).observe(el);
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(v) { return 1 - Math.pow(1 - v, 3); }
+  function inout(v) { return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+  function draw(force) {
+    ticking = false; if (!started) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1), sw = stage.clientWidth, sh = stage.clientHeight;
+    if (cv.width !== Math.round(sw * dpr) || cv.height !== Math.round(sh * dpr)) { cv.width = Math.round(sw * dpr); cv.height = Math.round(sh * dpr); last = ""; }
+    var r = el.getBoundingClientRect(), run = r.height - window.innerHeight, P = clamp(-r.top / run);
+    stage.style.setProperty("--ph", clamp((P - .74) / .12).toFixed(3));
+    stage.style.setProperty("--hd", clamp((P - .84) / .10).toFixed(3));
+    var turn = clamp(P / .74), f = Math.round(turn * (N + END)) % N;
+    var im = imgs[f];
+    if (!im || !im.complete || !im.naturalWidth) { for (var k = 1; k < N && (!im || !im.naturalWidth); k++) im = imgs[(f - k + N) % N]; }
+    if (!im || !im.naturalWidth) return;
+    var key = f + ":" + P.toFixed(4) + ":" + cv.width;
+    if (!force && key === last) return; last = key;
+    var W = cv.width, H = cv.height, iw = im.naturalWidth, ih = im.naturalHeight;
+    // start: a centred close-up; end: the camera's pose in the photo (the photo frame's place on the stage, in canvas
+    // pixels). The turn, the tilt, the move and the shrink all run together and arrive together.
+    var big = Math.min(W * .92 / iw, H * .7 / ih);
+    var fr = frameBox.getBoundingClientRect(), st = stage.getBoundingClientRect(), k2 = fr.width / 1200;
+    var tx = (fr.left - st.left + LP.x * k2) * dpr, ty = (fr.top - st.top + LP.y * k2) * dpr, ts = K * k2 * dpr;
+    var sx0 = W / 2 + (LF.x - iw / 2) * big, sy0 = H / 2 + (LF.y - ih / 2) * big;
+    var m = inout(turn);
+    var sc = big + (ts - big) * m, lx = sx0 + (tx - sx0) * m, ly = sy0 + (ty - sy0) * m, ang = TILT * m;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+    ctx.translate(lx, ly); ctx.rotate(ang); ctx.scale(sc, sc);
+    ctx.drawImage(im, -LF.x, -LF.y, iw, ih);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(function () { draw(false); }); } }
+  window.addEventListener("scroll", req, { passive: true });
+  window.addEventListener("resize", function () { last = ""; req(); });
+})();
+
+/* HD10M, the result: the product photo turns into the name. Phases of the scroll through the scene:
+   .00–.16  the framed photo grows until it covers the screen (its corners square off)
+   .16–.22  the photo is cut into giant letters: "HD10M." appears so big that a letter or two fill the screen, with the
+            photo inside at the same size, and the photo around the letters fades away
+   .22–.80  the letters slowly shrink to a headline; the photo inside shrinks too, until the whole photo fits the word
+   .78–.90  the photo inside the letters gives way to the case study's gradient (and the glow comes up)
+   .86–.97  the eyebrow, the sentence and the note come in */
+(function () {
+  var el = document.querySelector("[data-rx]");
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var stage = el.querySelector(".pres-rx__stage"), hbox = el.querySelector(".pres-rx__hbox"), h = el.querySelector(".pres-rx__h");
+  var ticking = false, A = 2000 / 1333;
+  el.classList.add("is-live");
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(v) { return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+  function set(k, v) { stage.style.setProperty(k, v); }
+  function frame() {
+    ticking = false;
+    var r = el.getBoundingClientRect(), run = r.height - window.innerHeight, P = clamp(-r.top / run);
+    var sr = stage.getBoundingClientRect(), hr = hbox.getBoundingClientRect();
+    var W = sr.width, H = sr.height, w = h.offsetWidth, hh = h.offsetHeight;
+    var cx = hr.left - sr.left + hr.width / 2, cy = hr.top - sr.top + hr.height / 2;
+    // framed: no taller than 62% of the screen; cover: wide enough to fill the screen around the text's centre
+    var framed = Math.min(W * .72, H * .62 * A);
+    var cover = Math.max(W, H * A) * 1.08 + Math.abs(W / 2 - cx) * 2 + Math.abs(H / 2 - cy) * 2 * A;
+    var g = ease(clamp(P / .16)), pw = framed + (cover - framed) * g;
+    var cut = clamp((P - .16) / .06);
+    // giant: the word about three screens wide (or its letters most of the screen tall on a phone)
+    var s0 = Math.max(3 * W / w, .8 * H / hh, 3);
+    var k = clamp((P - .22) / .58), kk = 1 - Math.pow(1 - k, 2.2);
+    var sc = s0 * Math.pow(1 / s0, kk);
+    // the photo inside the letters: screen-filling at the cut, shrinking until the whole photo fits the word
+    var inner = cover * Math.pow(w * 1.02 / cover, ease(k));
+    set("--cx", cx.toFixed(1) + "px"); set("--cy", cy.toFixed(1) + "px");
+    set("--pw", pw.toFixed(1) + "px"); set("--pr", (22 * (1 - g)).toFixed(1) + "px");
+    set("--po", (1 - cut).toFixed(3)); set("--tp", (cut > 0 ? 1 : 0) + "");
+    set("--s", sc.toFixed(4)); set("--bgw", (inner / sc).toFixed(1) + "px");
+    set("--f", clamp((P - .78) / .12).toFixed(3));
+    set("--l3", clamp((P - .86) / .11).toFixed(3));
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", req, { passive: true });
+  window.addEventListener("resize", req);
+  frame();
 })();

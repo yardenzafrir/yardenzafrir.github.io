@@ -334,36 +334,32 @@ body.has-pres .pres { margin-top: 24px; }
 .app-ic--books { background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23ffa31a"/%3E%3Cstop offset="1" stop-color="%23ff7a00"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="64" height="64" rx="14" fill="url(%23g)"/%3E%3Cpath d="M13 22c6.5-3.5 13-3.5 18 .8V48c-5-4-11.5-4.4-18-1.2Z" fill="%23fff"/%3E%3Cpath d="M51 22c-6.5-3.5-13-3.5-18 .8V48c5-4 11.5-4.4 18-1.2Z" fill="%23fff" opacity=".88"/%3E%3C/svg%3E'); }
 .pres-words[data-app-icons] span { white-space: nowrap; }
 
-/* HD10M: darkness and footsteps before "I was walking in the dark" */
-.pres-dark { position: relative; height: 280vh; }
+/* HD10M: darkness and footsteps, then "I was walking in the dark" comes in on the same screen as the steps fade */
+.pres-dark { position: relative; height: 300vh; }
 .pres-dark__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #000; }
 .pres-dark__stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 50% at 50% var(--lamp, 80%), rgba(255, 255, 255, .05), transparent 70%); }
 .pres-dark__steps { position: absolute; inset: 0; }
 .pres-dark__print { position: absolute; width: 26px; height: 58px; margin: -29px 0 0 -13px; opacity: 0; transition: opacity .5s ease; }
 .pres-dark__print svg { display: block; width: 100%; height: 100%; fill: rgba(235, 235, 245, .85); }
-.pres-dark__sound { position: absolute; left: 50%; bottom: 96px; translate: -50% 0; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .1); color: rgba(235, 235, 245, .8); font: 600 13px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(10px); transition: background .2s ease, opacity .4s ease; }
-.pres-dark__sound:hover { background: rgba(255, 255, 255, .18); }
-.pres-dark__sound:focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; }
-.pres-dark__ic { width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat;
-  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
-.pres-dark__sound[aria-pressed="true"] .pres-dark__ic { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
-@media (max-width: 720px) { .pres-dark { height: 240vh; } .pres-dark__print { width: 20px; height: 45px; margin: -22px 0 0 -10px; } .pres-dark__sound { bottom: 92px; } }
-@media (prefers-reduced-motion: reduce) { .pres-dark { height: 100vh; } .pres-dark__print { transition: none; } }
+.pres-dark__text { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 24px;
+  opacity: var(--t, 1); transform: translateY(calc((1 - var(--t, 1)) * 28px)); filter: blur(calc((1 - var(--t, 1)) * 8px)); }
+@media (max-width: 720px) { .pres-dark { height: 260vh; } .pres-dark__print { width: 20px; height: 45px; margin: -22px 0 0 -10px; } }
+@media (prefers-reduced-motion: reduce) { .pres-dark { height: auto; } .pres-dark__stage { position: relative; height: auto; min-height: 100vh; } .pres-dark__print { transition: none; opacity: .12 !important; } }
 
 .pres-warn.is-calm { animation: none; color: #ffd60a; text-shadow: 0 0 18px rgba(255, 214, 10, .55); transition: text-shadow .6s ease; }
 /* an iOS style notification banner */
-.pres-note { position: fixed; z-index: 95; top: 18px; left: 50%; width: min(380px, calc(100vw - 24px)); display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 22px;
+.pres-toast { position: fixed; z-index: 95; top: 84px; left: 50%; width: min(380px, calc(100vw - 24px)); display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 22px;
   background: rgba(40, 40, 44, .72); color: #fff; box-shadow: 0 0 0 .5px rgba(255, 255, 255, .14), 0 18px 50px -12px rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; transform: translate(-50%, -140%); opacity: 0; transition: transform .55s cubic-bezier(.2, .9, .25, 1.15), opacity .3s ease; pointer-events: none; }
-.pres-note.is-in { transform: translate(-50%, 0); opacity: 1; }
-.pres-note__ic { flex: none; width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; background: linear-gradient(#ffd60a, #ffb800); }
-.pres-note__ic svg { width: 22px; height: 22px; }
-.pres-note__txt { min-width: 0; line-height: 1.3; }
-.pres-note__row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
-.pres-note__row b { font-weight: 600; } .pres-note__row small { font-size: 12px; color: rgba(235, 235, 245, .6); }
-.pres-note__txt p { margin: 1px 0 0; font-size: 13px; color: rgba(235, 235, 245, .85); }
-@media (max-width: 720px) { .pres-note { top: 10px; } }
-@media (prefers-reduced-motion: reduce) { .pres-note { transition: opacity .2s ease; transform: translate(-50%, 0); } }
+.pres-toast.is-in { transform: translate(-50%, 0); opacity: 1; }
+.pres-toast__ic { flex: none; width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; background: linear-gradient(#ffd60a, #ffb800); }
+.pres-toast__ic svg { width: 22px; height: 22px; }
+.pres-toast__txt { min-width: 0; line-height: 1.3; }
+.pres-toast__row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.pres-toast__row b { font-weight: 600; } .pres-toast__row small { font-size: 12px; color: rgba(235, 235, 245, .6); }
+.pres-toast__txt p { margin: 1px 0 0; font-size: 13px; color: rgba(235, 235, 245, .85); }
+@media (max-width: 720px) { .pres-toast { top: 80px; } }
+@media (prefers-reduced-motion: reduce) { .pres-toast { transition: opacity .2s ease; transform: translate(-50%, 0); } }
 
 /* The pixel me: rows of animation frames, like sprite sheets, slide past as you scroll, then the count lands */
 .pres-sheet { position: relative; height: 320vh; }
@@ -410,3 +406,122 @@ body.has-pres .pres { margin-top: 24px; }
 .pres-words .app-ic--me { width: 0; margin-right: 0; opacity: 0; box-shadow: none; transition: width .35s cubic-bezier(.2, .9, .3, 1), margin .35s cubic-bezier(.2, .9, .3, 1), opacity .25s; }
 .pres-words span.on .app-ic--me { width: .82em; margin-right: .2em; opacity: 1; filter: none; }
 @media (prefers-reduced-motion: reduce) { .pres-words .app-ic--me { width: .82em; margin-right: .2em; opacity: 1; transition: none; } }
+
+/* End of every presentation: a contact card instead of "End of presentation" */
+.pres-ct-wrap { margin: 16vh auto 0; padding-bottom: 8vh; width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.pres-ct-q { margin: 0; font-size: clamp(28px, 4vw, 44px); font-weight: 750; letter-spacing: -0.03em; line-height: 1.1; color: #f5f5f7; text-wrap: balance; }
+.pres-ct { width: 100%; padding: 28px 24px 22px; border-radius: 28px; background: linear-gradient(160deg, #1b1b1f, #0d0d10); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); display: flex; flex-direction: column; align-items: center; text-align: center; }
+@supports (corner-shape: squircle) { .pres-ct { corner-shape: squircle; border-radius: 48px; } }
+.pres .pres-ct img.pres-ct__ava { width: 72px !important; height: 72px !important; max-width: none; margin: 0 0 14px; border-radius: 50%; object-fit: cover; image-rendering: pixelated; box-shadow: 0 0 0 3px rgba(255, 255, 255, .08); }
+.pres .pres-ct .pres-ct__name { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: #f5f5f7; }
+.pres .pres-ct .pres-ct__sub { margin: 6px 0 0; max-width: 30ch; font-size: 15px; line-height: 1.45; color: var(--dim, #8e8e93); text-wrap: pretty; }
+.pres-ct__actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; margin-top: 20px; }
+.pres-ct__actions a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px 12px; border-radius: 16px; background: rgba(255, 255, 255, .07); color: #6ea8ff; text-decoration: none; transition: background .2s; }
+.pres-ct__actions a:hover { background: rgba(255, 255, 255, .12); }
+.pres-ct__actions svg { width: 22px; height: 22px; }
+.pres-ct__actions b { font-size: 19px; line-height: 22px; font-weight: 800; }
+.pres-ct__actions span { font-size: 12px; color: #c7c7cc; }
+.pres-ct__email { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 10px; padding: 6px 6px 6px 16px; border-radius: 16px; background: rgba(255, 255, 255, .07); }
+.pres-ct__email a { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left; color: #f5f5f7; text-decoration: none; }
+.pres-ct__email small { font-size: 11px; color: #8e8e93; }
+.pres-ct__email span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.pres-ct__email button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .08); color: #6ea8ff; cursor: pointer; }
+.pres-ct__email button svg { width: 18px; height: 18px; }
+.pres-ct a:focus-visible, .pres-ct button:focus-visible { outline: 2px solid #6ea8ff; outline-offset: 2px; }
+
+/* "The numbers nobody puts in a portfolio": the 0 sits in the grid, then the scroll pulls it to the center as a mini-title */
+.pres-zs { text-align: center; }
+.pres-zs__stage { padding: 12vh 0; box-sizing: border-box; }
+.pres-zs.is-live .pres-zs__stage { padding: 0; }
+.pres-zs .pres-nums { margin-top: 64px; }
+.pres-zs__z { display: inline-block; transform-origin: 50% 50%; will-change: transform; }
+.pres-zs__z b { position: relative; color: #fff; }
+/* the gradient is a copy of the 0 laid over the white one, faded in by the scroll */
+.pres-zs__z b::after { content: "0"; position: absolute; inset: 0; background: linear-gradient(120deg, #ff8a5b 0%, #ff4fb3 30%, #8b6bff 62%, #3fd0ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; opacity: var(--zs, 0); pointer-events: none; }
+.pres-zs__z span { color: var(--dim); }
+.pres-zs.is-live .pres-zs__z span { color: color-mix(in srgb, #f5f5f7 calc(var(--zs, 0) * 100%), var(--dim)); }
+.pres-zs.is-live { height: 260vh; }
+.pres-zs.is-live .pres-zs__stage { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
+.pres-zs.is-live .pres-zs__stage > .pres-wrap { width: 100%; }
+.pres-zs.is-live [data-zs-dim] { filter: opacity(calc(1 - var(--zs, 0) * .92)) blur(calc(var(--zs, 0) * 5px)); }
+.pres-zs.is-live .pres-zs__z b { filter: drop-shadow(0 0 calc(var(--zs, 0) * 28px) rgba(255, 79, 179, calc(var(--zs, 0) * .45))) drop-shadow(0 0 calc(var(--zs, 0) * 60px) rgba(110, 120, 255, calc(var(--zs, 0) * .5))); }
+.pres-zs.is-live .pres-zs__z span { font-weight: calc(400 + var(--zs, 0) * 300); }
+@media (max-width: 760px) { .pres-zs .pres-nums { margin-top: 44px; } .pres-zs.is-live { height: 240vh; } }
+
+/* Blinking stops once the reader pauses on it; it stays lit */
+.pres-words.is-calm span.hot.alarm.on { animation: none; color: #ff3b30; text-shadow: 0 0 18px rgba(255, 59, 48, .6); }
+.pres-live.is-live.is-calm { animation: none; color: #ff3b30; text-shadow: 0 0 14px rgba(255, 59, 48, .7); }
+
+/* "small bites": the word starts whole. When the heading has scrolled up to about two thirds of the screen, the word
+   gets bitten: three overlapping round holes in a zig-zag appear on the right side of the final "s" (at their final
+   size and place; they never move), and the word chomps: it squeezes, jerks hard side to side with a twist, flares its
+   glow and settles, in about .8s. Scrolling back up makes it whole again, ready to be bitten again. Positions are
+   measured from the span's right edge (100% minus the .5em padding = the end of the "s"). The span is padded by .5em
+   on every side (pulled back with negative margins) so the mask has room; the glow comes from the wrapper's
+   drop-shadow, so it follows the bitten outline instead of being cut. */
+.pres-bite-glow { display: inline-block; filter: drop-shadow(0 0 14px rgba(255, 255, 255, .4)) drop-shadow(0 0 50px rgba(130, 170, 255, .25)); transform-origin: 75% 65%; }
+.pres-bite { display: inline-block; padding: .5em; margin: -.5em; text-shadow: none;
+  --rr: calc(var(--on, 0) * .12em);
+  --x1: calc(100% - .5em + .07em); --y1: .99em; --x2: calc(100% - .5em - .03em); --y2: 1.14em; --x3: calc(100% - .5em + .03em); --y3: 1.32em;
+  -webkit-mask: radial-gradient(circle at var(--x1) var(--y1), transparent var(--rr), #000 calc(var(--rr) + .5px)), radial-gradient(circle at var(--x2) var(--y2), transparent var(--rr), #000 calc(var(--rr) + .5px)), radial-gradient(circle at var(--x3) var(--y3), transparent var(--rr), #000 calc(var(--rr) + .5px)); -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle at var(--x1) var(--y1), transparent var(--rr), #000 calc(var(--rr) + .5px)), radial-gradient(circle at var(--x2) var(--y2), transparent var(--rr), #000 calc(var(--rr) + .5px)), radial-gradient(circle at var(--x3) var(--y3), transparent var(--rr), #000 calc(var(--rr) + .5px)); mask-composite: intersect; }
+.pres-bite-glow.is-bitten { --on: 1; animation: pres-chomp .8s cubic-bezier(.3, .7, .3, 1) both; }
+@keyframes pres-chomp {
+  0%   { transform: none; filter: drop-shadow(0 0 14px rgba(255, 255, 255, .4)) drop-shadow(0 0 50px rgba(130, 170, 255, .25)); }
+  10%  { transform: translate(.03em, .05em) scale(.86, .92) rotate(-3deg); filter: drop-shadow(0 0 22px rgba(255, 255, 255, .75)) drop-shadow(0 0 80px rgba(130, 170, 255, .55)); }
+  22%  { transform: translate(-.12em, -.03em) scale(1.08) rotate(-9deg); filter: drop-shadow(0 0 22px rgba(255, 255, 255, .75)) drop-shadow(0 0 80px rgba(130, 170, 255, .55)); }
+  36%  { transform: translate(.1em, .01em) scale(1.03) rotate(7deg); }
+  50%  { transform: translate(-.07em, 0) rotate(-4.5deg); }
+  64%  { transform: translate(.045em, 0) rotate(2.5deg); }
+  80%  { transform: translate(-.02em, 0) rotate(-1deg); }
+  100% { transform: none; filter: drop-shadow(0 0 14px rgba(255, 255, 255, .4)) drop-shadow(0 0 50px rgba(130, 170, 255, .25)); }
+}
+@media (prefers-reduced-motion: reduce) { .pres-bite { --on: 1; } .pres-bite-glow.is-bitten { animation: none; } }
+
+/* HD10M, in the flesh: the camera turns a full circle with the scroll, lands on the front three-quarter view, then
+   tilts and moves into exactly the pose of the camera in the hand-held photo, and the photo takes over around it.
+   Without JS (or with reduced motion) it is a still of the camera, the heading and the photo. */
+.pres-spin { position: relative; }
+.pres-spin__stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10vh 24px; text-align: center; }
+.pres-spin__cv { display: none; }
+.pres .pres-spin img.pres-spin__still { display: block; width: min(720px, 90vw); height: auto; }
+.pres-spin__end { display: flex; flex-direction: column; align-items: center; margin-top: 8vh; }
+.pres-spin__h { margin: 0 0 28px; }
+.pres-spin__fig { margin: 0; width: min(520px, 86vw); }
+.pres-spin__frame { border-radius: 16px; overflow: hidden; background: #111; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 120px -30px rgba(80, 130, 255, .45); }
+.pres .pres-spin img.pres-spin__photo { display: block; width: 100%; height: auto; }
+.pres-spin__fig figcaption { margin-top: 14px; font-size: 14px; color: var(--dim); }
+.pres-spin.is-live { height: 460vh; }
+.pres-spin.is-live .pres-spin__stage { position: sticky; top: 0; height: 100vh; padding: 0 24px; overflow: hidden; }
+.pres-spin.is-live .pres-spin__cv { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.pres .pres-spin.is-live img.pres-spin__still { display: none; }
+.pres-spin.is-live .pres-spin__end { position: relative; z-index: 1; margin: 0; }
+.pres-spin.is-live .pres-spin__h { opacity: var(--hd, 0); transform: translateY(calc((1 - var(--hd, 0)) * 18px)); }
+.pres-spin.is-live .pres-spin__fig { width: min(80vw, calc((100vh - 310px) * .75)); }
+.pres-spin.is-live .pres-spin__frame { opacity: var(--ph, 0); box-shadow: 0 0 0 1px rgba(255, 255, 255, calc(.08 * var(--ph, 0))), 0 40px 120px -30px rgba(80, 130, 255, calc(.45 * var(--ph, 0))); }
+.pres-spin.is-live .pres-spin__fig figcaption { opacity: var(--hd, 0); }
+
+/* HD10M, the result: the product photo is cut into the letters of the name, like Apple's product pages. The photo
+   starts framed (smaller than the screen), grows until it covers it, then only the letters keep it: "HD10M." starts
+   giant (one or two letters fill the screen) with the photo inside, and slowly shrinks to a headline. Then the photo gives way
+   to the case study's gradient and the sentence comes in. Without JS (or with reduced motion) it is a plain headline,
+   sentence and photo. */
+.pres-rx { position: relative; }
+.pres-rx__stage { padding: 14vh 24px; }
+.pres-rx__col { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 1100px; margin: 0 auto; }
+.pres-rx__col .pres-eyebrow { margin-bottom: 18px; }
+.pres-rx__hbox { display: flex; justify-content: center; }
+.pres-rx__h { position: relative; display: inline-block; text-shadow: none; filter: drop-shadow(0 0 18px rgba(255, 255, 255, calc(.4 * var(--f, 1)))) drop-shadow(0 0 60px rgba(130, 170, 255, calc(.25 * var(--f, 1)))); }
+.pres-rx__t { display: block; padding: 0 .03em; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.pres-rx__t--photo { visibility: hidden; background-image: url(work/hd10m/roles.jpg); background-position: 50% 50%; background-size: var(--bgw, 100%) auto; background-repeat: no-repeat; }
+.pres-rx__t--final { position: absolute; inset: 0; }
+.pres-rx__col .pres-sub { margin-top: 28px; }
+.pres .pres-rx img.pres-rx__photo { display: block; width: min(960px, 100%); height: auto; margin-top: 48px; border-radius: 22px; }
+.pres-rx__col .pres-note { margin-top: 20px; }
+.pres-rx.is-live { height: 560vh; }
+.pres-rx.is-live .pres-rx__stage { position: sticky; top: 0; height: 100vh; padding: 0 24px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.pres-rx.is-live .pres-rx__t--photo { visibility: visible; opacity: var(--tp, 0); }
+.pres-rx.is-live .pres-rx__t--final { opacity: var(--f, 0); }
+.pres-rx.is-live .pres-rx__h { transform: scale(var(--s, 1)); will-change: transform; }
+.pres-rx.is-live .pres-rx__fade { opacity: var(--l3, 0); transform: translateY(calc((1 - var(--l3, 0)) * 18px)); }
+.pres .pres-rx.is-live img.pres-rx__photo { position: absolute; margin: 0; max-width: none; left: var(--cx, 50%); top: var(--cy, 50%); width: var(--pw, 70vw); transform: translate(-50%, -50%); border-radius: var(--pr, 22px); opacity: var(--po, 1); z-index: 2; pointer-events: none; }

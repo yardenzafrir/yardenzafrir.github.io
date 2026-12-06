@@ -758,3 +758,17 @@ body.is-summary .cs-section ul.bullets--cards > li.detail { display: none; }
 @media (max-width: 640px) { .gvs { border-radius: 16px; } }
 .gvs img.gvs__ava { width: 9cqw !important; height: 9cqw !important; max-width: none; margin: 0; border-radius: 50% !important; box-shadow: none; }
 .gvs__bg { position: absolute; inset: 0; pointer-events: none; }
+
+/* FACTS: appreciation evening, inside the Impact section: text on top, two tall 9:16 photos below */
+.cs2-recog { display: flex; flex-direction: column; gap: 20px; margin-top: 12px; padding: 24px; border-radius: 24px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--line); }
+@supports (corner-shape: squircle) { .cs2-recog { corner-shape: squircle; border-radius: 40px; } }
+.cs2-recog-text { max-width: 62ch; }
+.cs2-recog-text h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: clamp(19px, 1.8vw, 22px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--text); text-wrap: balance; }
+.cs2-recog-text p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+/* column widths in the photos' own ratios (9:16 and 16:9), so both come out the same height */
+.cs2-recog-photos { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 28.44fr); gap: 12px; max-width: 900px; }
+.cs2-recog-photos figure { margin: 0; min-width: 0; }
+.cs2-recog-photos img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; }
+.cs2-recog-photos img[src*="award"] { aspect-ratio: 16 / 9; object-position: 50% 50%; }
+.cs2-recog-photos figcaption { margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+@media (max-width: 760px) { .cs2-recog { padding: 16px; gap: 16px; } .cs2-recog-photos { grid-template-columns: minmax(0, 1fr); gap: 14px; } .cs2-recog-photos figure:first-child { max-width: 260px; } }
