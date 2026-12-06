@@ -16,8 +16,8 @@
   <script>addEventListener("pagereveal",function(e){window.yzReveal=e.viewTransition?e.viewTransition.finished:null;});</script>
   <!-- Login splash: shown on a refresh or when arriving from outside the site (not when clicking Home), skipped when reduced motion is on -->
   <script>try{var nv=(performance.getEntriesByType("navigation")[0]||{}).type,inside=document.referrer.indexOf(location.origin)===0;if((nv==="reload"||(nv==="navigate"&&!inside))&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot");},6000);}}catch(e){}</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261213f">
-  <link rel="stylesheet" href="assets/home.css?v=20261213f">
+  <link rel="stylesheet" href="assets/styles.css?v=20261213w">
+  <link rel="stylesheet" href="assets/home.css?v=20261213w">
 </head>
 <body class="home" data-root="">
   <!-- Login splash (decorative): plays on every load, then hands over to the home page. Click or press any key to skip. -->
@@ -42,6 +42,27 @@
       <img class="boot-avatar" src="assets/yarden-portrait.jpg" alt="" width="400" height="400" fetchpriority="high">
       <p class="boot-name">Yarden Zafrir</p>
       <div class="boot-field"><span class="boot-ph">Enter Password</span><span class="boot-dots"></span><span class="boot-go"></span></div>
+    </div>
+    <!-- Phones: an iOS lock screen instead. Padlock, date and time (filled in by home.js), a Face ID scan in the Dynamic Island, then swipe up -->
+    <div class="boot-ios">
+      <!-- Face ID runs in the Dynamic Island: it grows into a black square, the face scans, turns into a glowing ring
+           that spins in 3D until it faces front, a check draws inside, then the square shrinks back -->
+      <div class="ios-island">
+        <svg class="fid-face" viewBox="0 0 64 64" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20v-7a9 9 0 0 1 9-9h7M44 4h7a9 9 0 0 1 9 9v7M60 44v7a9 9 0 0 1-9 9h-7M20 60h-7a9 9 0 0 1-9-9v-7"/>
+            <path d="M21 23v5M43 23v5M32 23v13h-3M23 44c5 4.5 13 4.5 18 0"/>
+          </g>
+        </svg>
+        <span class="fid-orb" aria-hidden="true"><i></i><i></i><i></i>
+          <svg class="fid-check" viewBox="0 0 64 64"><path d="M21 33l8 8 15-16" pathLength="1"/></svg>
+        </span>
+      </div>
+      <svg class="ios-lock" viewBox="0 0 24 28" aria-hidden="true"><path class="ios-lock-shackle" d="M7 13V8.5a5 5 0 0 1 10 0V13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="3.5" y="12" width="17" height="14" rx="3.6" fill="currentColor"/></svg>
+      <p class="ios-date" data-ios-date>Sunday, December 6</p>
+      <p class="ios-time" data-ios-time>9:41</p>
+      <p class="ios-swipe">Swipe up to open</p>
+      <span class="ios-bar"></span>
     </div>
   </div>
   <a class="skip-link" href="#grid">Skip to content</a>
@@ -253,12 +274,12 @@
             </button>
             <!-- Kind words: testimonials, word for word as given. Each one opens to show the full text. -->
             <button type="button" class="msg msg--kind" data-box="kind" aria-expanded="false">
-              <span class="msg-row"><b>Aviram Lagrisi</b><time>Testimonial</time></span>
+              <img class="msg-av" src="assets/kind/aviram.jpg" alt="" width="80" height="80" loading="lazy" decoding="async"><span class="msg-row"><b>Aviram Lagrisi</b><time><span class="msg-tag">Testimonial</span><svg class="msg-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></time></span>
               <span class="msg-subj">Design Lead @ Paradox Security</span>
               <span class="msg-prev">Yarden is a designer with a strong visual eye and deep UX thinking, who always strives to understand not only the user experience, but also what is best for the product and the business. He brings great energy to the team, a positive attitude, and a genuine drive to move things forward. Working with him is enjoyable, open, and ego-free, which makes him an excellent partner in complex design processes.</span>
             </button>
             <button type="button" class="msg msg--kind" data-box="kind" aria-expanded="false">
-              <span class="msg-row"><b>Moran Yona</b><time>Testimonial</time></span>
+              <img class="msg-av" src="assets/kind/moran.jpg" alt="" width="80" height="80" loading="lazy" decoding="async"><span class="msg-row"><b>Moran Yona</b><time><span class="msg-tag">Testimonial</span><svg class="msg-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></time></span>
               <span class="msg-subj">CTO @ Paradox Security</span>
               <span class="msg-prev">I’m happy to recommend Yarden and believe he would be a valuable addition to any product or design team.
 
@@ -267,7 +288,7 @@ I had the opportunity to see the quality of his work and his contribution to our
 He showed a good understanding of both product requirements and user needs, and was able to contribute to clear, practical, and user-friendly design solutions.</span>
             </button>
             <button type="button" class="msg msg--kind" data-box="kind" aria-expanded="false">
-              <span class="msg-row"><b>Boaz Deri</b><time>Testimonial</time></span>
+              <img class="msg-av" src="assets/kind/boaz.jpg" alt="" width="80" height="80" loading="lazy" decoding="async"><span class="msg-row"><b>Boaz Deri</b><time><span class="msg-tag">Testimonial</span><svg class="msg-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></time></span>
               <span class="msg-subj">CEO @ FACTS</span>
               <span class="msg-prev">At a time when the product was still in its early stages, he played a key role in the planning and design of the product, helping transform an evolving idea into a clearer, more intuitive, and functional system.
 
@@ -276,19 +297,19 @@ Working with Yarden was a pleasure. He consistently demonstrated professionalism
 I highly recommend Yarden for any Product Design, UX/UI, or product strategy role. I am confident he will bring significant value to any team he joins.</span>
             </button>
             <button type="button" class="msg msg--kind" data-box="kind" aria-expanded="false">
-              <span class="msg-row"><b>Alex Gold</b><time>Testimonial</time></span>
+              <img class="msg-av" src="assets/kind/alex.jpg" alt="" width="80" height="80" loading="lazy" decoding="async"><span class="msg-row"><b>Alex Gold</b><time><span class="msg-tag">Testimonial</span><svg class="msg-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></time></span>
               <span class="msg-subj">CEO @ Arcademy</span>
               <span class="msg-prev">We worked with Yarden to create a design prototype for our product, and it felt like we added a new partner to the team. Yarden guided us, advised us, and built the product's visual language in an exceptional way, and the result was fantastic. Thank you man 🙏</span>
             </button>
             <button type="button" class="msg msg--kind" data-box="kind" aria-expanded="false">
-              <span class="msg-row"><b>Tamir Goren</b><time>Testimonial</time></span>
+              <img class="msg-av" src="assets/kind/tamir.jpg" alt="" width="80" height="80" loading="lazy" decoding="async"><span class="msg-row"><b>Tamir Goren</b><time><span class="msg-tag">Testimonial</span><svg class="msg-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></time></span>
               <span class="msg-subj">Full-Stack Developer &amp; Product Owner @ Moosh</span>
               <span class="msg-prev">Yarden and I worked in the same team for a long time and I got to say that anyone who will get to work with him will get an amazing friend and an exceptional designer!
 
 Always asking questions and trying to get to the source just so the customer will get the best product possible!</span>
             </button>
             <button type="button" class="msg msg--kind" data-box="kind" aria-expanded="false">
-              <span class="msg-row"><b>Kobi Berlinger</b><time>Testimonial</time></span>
+              <img class="msg-av" src="assets/kind/kobi.jpg" alt="" width="80" height="80" loading="lazy" decoding="async"><span class="msg-row"><b>Kobi Berlinger</b><time><span class="msg-tag">Testimonial</span><svg class="msg-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></time></span>
               <span class="msg-subj">Designer @ Moosh</span>
               <span class="msg-prev">I worked with Yarden for a few months, Yarden is a funny, friendly and caring guy, when I joined the team immediately he helped me get into the spirit of the place and the work, with a smile and a homeristic spirit It's fun to work with him, he has a lot of knowledge and talent, thanks Yarden🙏❤</span>
             </button>
@@ -396,6 +417,7 @@ Always asking questions and trying to get to the source just so the customer wil
       <a class="tile tile--chess" data-id="chess" href="https://www.chess.com/member/YardenZa" target="_blank" rel="noopener" aria-labelledby="chs-h chs-v chs-r chs-l chs-new">
         <span class="visually-hidden" id="chs-h">Chess.com:</span><span class="visually-hidden" id="chs-new">(opens in a new tab)</span>
         <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 16L16 8M9 8h7v7"/></svg></span>
+        <span class="chs-body">
         <span class="chs-top">
           <svg class="chs-pawn" viewBox="0 0 64 80" aria-hidden="true"><defs><linearGradient id="chs-pw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ecebe8"/><stop offset="1" stop-color="#b9b6b0"/></linearGradient></defs><circle cx="32" cy="16" r="11" fill="url(#chs-pw)"/><rect x="19" y="28" width="26" height="6.5" rx="3.2" fill="url(#chs-pw)"/><path d="M24.5 34.5c0 11-3.6 19.5-10 27.5h35c-6.4-8-10-16.5-10-27.5z" fill="url(#chs-pw)"/><rect x="9" y="61" width="46" height="10" rx="5" fill="url(#chs-pw)"/><circle cx="28" cy="12" r="3.2" fill="#fff" opacity=".9"/></svg>
           <span class="chs-rating" id="chs-v"><span class="visually-hidden">Rapid rating </span><b data-chs="rating">844</b><small>Rapid · Best <span data-chs="best">852</span></small></span>
@@ -405,6 +427,7 @@ Always asking questions and trying to get to the source just so the customer wil
         <span class="chs-record" id="chs-r"><span class="chs-rate"><b data-chs="rate">50%</b> win rate</span><span class="chs-bar" aria-hidden="true"><i class="w" data-chs-bar="win" style="--n:549"></i><i class="d" data-chs-bar="draw" style="--n:49"></i><i class="l" data-chs-bar="loss" style="--n:490"></i></span><span class="chs-legend"><span><b data-chs="win">549</b> W</span><span><b data-chs="draw">49</b> D</span><span><b data-chs="loss">490</b> L</span></span></span>
         <!-- /chs:record -->
         <span class="chs-last" id="chs-l">Last game <span data-chs="last" data-date="2026-11-22">Nov 22</span></span>
+        </span>
       </a>
 
       <!-- 17. Weather in Haifa: live from Open-Meteo (assets/home.js), refreshed every 15 minutes -->
@@ -617,9 +640,9 @@ Always asking questions and trying to get to the source just so the customer wil
         <div class="st-head"><span class="tile-head"><svg class="appicon" aria-hidden="true"><use href="#i-claude"/></svg>Claude Code</span></div>
         <h2 class="tk-title" id="tk-h">Tokens usage</h2>
         <ul class="st-rows">
-          <li><span><b>Total tokens</b><small>Building this site</small></span><span class="tk-bars" aria-hidden="true"><i style="--h:6%"></i><i style="--h:47%"></i><i style="--h:86%"></i><i style="--h:76%"></i><i style="--h:15%"></i><i style="--h:54%"></i><i style="--h:64%"></i><i style="--h:24%"></i><i style="--h:6%"></i><i style="--h:40%"></i><i style="--h:41%"></i><i style="--h:55%"></i><i style="--h:56%"></i><i style="--h:6%"></i><i style="--h:9%"></i><i style="--h:45%"></i><i style="--h:55%"></i><i style="--h:11%"></i><i style="--h:6%"></i><i style="--h:93%"></i><i style="--h:66%"></i><i style="--h:51%"></i><i style="--h:11%"></i><i style="--h:9%"></i><i style="--h:27%"></i><i style="--h:37%"></i><i style="--h:18%"></i><i style="--h:61%"></i><i style="--h:29%"></i><i style="--h:6%"></i><i style="--h:73%"></i><i style="--h:40%"></i><i style="--h:100%"></i><i style="--h:20%"></i><i style="--h:51%"></i><i style="--h:6%"></i><i style="--h:81%"></i><i style="--h:43%"></i></span><span class="st-num"><b data-tk="829.4" data-tk-unit="M">829.4M</b><em class="up">in 5 days</em></span></li>
-          <li><span><b>Written by Claude</b><small>Code and copy</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-tk="2.8" data-tk-unit="M">2.8M</b><em class="flat">0.3%</em></span></li>
-          <li><span><b>Prompts</b><small>From me</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-tk="360">360</b><em class="up">~72 a day</em></span></li>
+          <li><span><b>Total tokens</b><small>Building this site</small></span><span class="tk-bars" aria-hidden="true"><i style="--h:6%"></i><i style="--h:47%"></i><i style="--h:86%"></i><i style="--h:76%"></i><i style="--h:15%"></i><i style="--h:54%"></i><i style="--h:64%"></i><i style="--h:24%"></i><i style="--h:6%"></i><i style="--h:40%"></i><i style="--h:41%"></i><i style="--h:55%"></i><i style="--h:56%"></i><i style="--h:6%"></i><i style="--h:9%"></i><i style="--h:45%"></i><i style="--h:55%"></i><i style="--h:11%"></i><i style="--h:6%"></i><i style="--h:93%"></i><i style="--h:66%"></i><i style="--h:51%"></i><i style="--h:11%"></i><i style="--h:9%"></i><i style="--h:27%"></i><i style="--h:37%"></i><i style="--h:18%"></i><i style="--h:61%"></i><i style="--h:29%"></i><i style="--h:6%"></i><i style="--h:73%"></i><i style="--h:40%"></i><i style="--h:100%"></i><i style="--h:20%"></i><i style="--h:51%"></i><i style="--h:6%"></i><i style="--h:81%"></i><i style="--h:57%"></i><i style="--h:16%"></i><i style="--h:33%"></i></span><span class="st-num"><b data-tk="864.1" data-tk-unit="M">864.1M</b><em class="up">in 5 days</em></span></li>
+          <li><span><b>Written by Claude</b><small>Code and copy</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-tk="2.9" data-tk-unit="M">2.9M</b><em class="flat">0.3%</em></span></li>
+          <li><span><b>Prompts</b><small>From me</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-tk="379">379</b><em class="up">~76 a day</em></span></li>
         </ul>
       </section>
 
@@ -740,8 +763,8 @@ Always asking questions and trying to get to the source just so the customer wil
     </div>
   </dialog>
 
-  <script src="assets/config.js?v=20261213f"></script>
-  <script src="assets/main.js?v=20261213f"></script>
-  <script src="assets/home.js?v=20261213f"></script>
+  <script src="assets/config.js?v=20261213w"></script>
+  <script src="assets/main.js?v=20261213w"></script>
+  <script src="assets/home.js?v=20261213w"></script>
 </body>
 </html>

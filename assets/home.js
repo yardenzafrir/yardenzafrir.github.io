@@ -943,12 +943,32 @@
       setTimeout(function () { root.classList.remove("boot", "boot-in", "boot-out"); scr.remove(); }, 700);
     }
     root.classList.add("boot-in");
+    scr.addEventListener("click", finish);
+    addEventListener("keydown", finish, { once: true });
+    // Phones: an iOS lock screen. Today's date and time, Face ID in the Dynamic Island, the padlock opens, then it slides up
+    if (matchMedia("(max-width: 640px)").matches) {
+      var now = new Date();
+      var tEl = scr.querySelector("[data-ios-time]"), dEl = scr.querySelector("[data-ios-date]");
+      if (dEl) dEl.textContent = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+      if (tEl) {
+        try {
+          tEl.textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).formatToParts(now)
+            .filter(function (x) { return x.type === "hour" || x.type === "minute" || (x.type === "literal" && x.value.trim() === ":"); })
+            .map(function (x) { return x.value.trim(); }).join("");
+        } catch (e) { tEl.textContent = now.getHours() + ":" + String(now.getMinutes()).padStart(2, "0"); }
+      }
+      at(250, function () { scr.classList.add("is-scanning"); });      // the Face ID face
+      at(950, function () { scr.classList.add("is-processing"); });    // a glowing ring spins in 3D (.8s)
+      at(1620, function () { scr.classList.add("is-unlocked"); });     // check as the ring settles, padlock opens
+      at(2150, function () { scr.classList.add("is-done"); });         // island shrinks back
+      at(2650, finish);
+      scr.addEventListener("touchmove", finish, { passive: true });
+      return;
+    }
     var N = 8;
     for (var k = 1; k <= N; k++) (function (k) { at(800 + k * 95, function () { scr.classList.add("is-typing"); dots.textContent = new Array(k + 1).join("●"); }); })(k);
     at(800 + N * 95 + 250, function () { scr.classList.add("is-unlocking"); });
     at(800 + N * 95 + 950, finish);
-    scr.addEventListener("click", finish);
-    addEventListener("keydown", finish, { once: true });
   })();
 
   /* ---------- Intro: the role word after "Product" cycles every few seconds ---------- */

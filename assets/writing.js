@@ -56,7 +56,14 @@
   var PINNED = "7295032964583743489";
 
   function link(p, cls) { var a = el("a", cls); a.href = "#post-" + p.id; a.dataset.post = p.id; return a; }
-  function img(p, eager) { var i = el("img"); i.src = p.img; i.alt = ""; i.decoding = "async"; if (!eager) i.loading = "lazy"; return i; }
+  function pic(src, cls, eager) { var i = el("img", cls); i.src = src; i.alt = ""; i.decoding = "async"; if (!eager) i.loading = "lazy"; return i; }
+  // Posts with an illustration show it on the thumbnail; the post's own photo fades in on hover or focus
+  function img(p, eager) {
+    if (!p.art) return pic(p.img, "", eager);
+    var f = document.createDocumentFragment();
+    f.appendChild(pic(p.art, "wr-art", eager)); f.appendChild(pic(p.img, "wr-photo"));
+    return f;
+  }
 
   function cardTile(p) {
     var a = link(p, "wr-card");
@@ -123,10 +130,21 @@
   /* ---------- Reader ---------- */
   var dlg = $(".wr-reader"), body = $(".wr-reader-body"), opener = null, openId = null;
   var canModal = dlg && typeof dlg.showModal === "function";
+  var flipBtn = $(".wr-reader-flip");
+  if (flipBtn) flipBtn.addEventListener("click", function () {
+    var p = posts.filter(function (x) { return x.id === openId; })[0]; if (!p || !p.art) return;
+    var photo = flipBtn.getAttribute("aria-pressed") !== "true";
+    flipBtn.setAttribute("aria-pressed", String(photo));
+    flipBtn.setAttribute("aria-label", photo ? "Show the illustration" : "Show the post's photo");
+    var im = $(".wr-reader-img"); im.src = photo ? p.img : p.art; im.classList.toggle("is-art", !photo);
+  });
   function fill(p) {
     openId = p.id;
     $(".wr-reader-meta").textContent = p.tag + " · " + p.min + " min · " + when(p);
-    var im = $(".wr-reader-img"); im.src = p.img;
+    var im = $(".wr-reader-img"), flip = $(".wr-reader-flip");
+    im.src = p.art || p.img; im.classList.toggle("is-art", !!p.art);
+    flip.disabled = !p.art; flip.setAttribute("aria-pressed", "false");
+    if (p.art) flip.setAttribute("aria-label", "Show the post's photo"); else flip.removeAttribute("aria-label");
     $("#wr-reader-title").textContent = p.title;
     var t = $(".wr-reader-text"); t.textContent = "";
     p.blocks.forEach(function (b) {

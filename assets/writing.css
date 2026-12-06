@@ -139,3 +139,19 @@
   .wr-feature img, .wr-arrow, .wr-card, .wr-quote, .wr-chip { transition: none; }
   .wr-reader[open], .wr-reader::backdrop { animation: none; }
 }
+
+/* ---------- Illustrated thumbnails: the post's photo fades in on hover or keyboard focus ---------- */
+.wr-card-img { position: relative; }
+.wr-card-img .wr-photo { position: absolute; inset: 0; }
+.wr-photo { opacity: 0; transition: opacity .35s ease, transform .8s var(--ease-arrive); }
+@media (hover: hover) { .wr-card:hover .wr-photo, .wr-feature:hover .wr-photo { opacity: 1; } }
+.wr-card:focus-visible .wr-photo, .wr-feature:focus-visible .wr-photo { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wr-photo { transition: none; } }
+
+/* Reader: the picture is a button on illustrated posts (illustration <-> photo) */
+.wr-reader-flip { display: block; width: 100%; padding: 0; border: 0; border-radius: 18px; background: none; font: inherit; color: inherit; cursor: pointer; }
+.wr-reader-flip:disabled { cursor: default; }
+.wr-reader-flip:not(:disabled):active .wr-reader-img { transform: scale(.99); }
+.wr-reader-flip:focus-visible { outline: 2px solid var(--blue, #0a84ff); outline-offset: 3px; }
+/* The illustrations fill the frame edge to edge (the photos keep their own shape inside it) */
+.wr-reader-img.is-art { aspect-ratio: 3 / 2; max-height: none; object-fit: cover; }

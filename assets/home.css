@@ -1581,7 +1581,7 @@ a.tile.tile--chess, a.tile.tile--duo { color: #fff; }
 .chs-last { margin-top: 8px; font-size: 12px; color: rgba(255, 255, 255, .62); }
 /* wide (full-width on phones and tablets): pawn on the left, the button and week beside it, like the app widget */
 @container (min-width: 440px) {
-  .tile--chess { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto; column-gap: 22px; align-content: center; }
+  .tile--chess .chs-body { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto; column-gap: 22px; align-content: center; }
   .chs-top { display: contents; }
   .chs-pawn { grid-column: 1; grid-row: 1 / 5; align-self: center; width: 76px; }
   .chs-rating { grid-column: 2; flex-direction: row; align-items: baseline; gap: 10px; padding-right: 44px; }
@@ -1709,6 +1709,18 @@ a.tile.tile--chess, a.tile.tile--duo { color: #fff; }
 .chs-legend { display: flex; justify-content: space-between; margin-top: 7px; font-size: 12px; color: rgba(255, 255, 255, .7); }
 .chs-legend b { color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
 @container (min-width: 440px) { .chs-record { grid-column: 2; max-width: 360px; } }
+/* The tile is the container, so the layout lives on .chs-body inside it (a container can't query itself) */
+.chs-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+/* very wide: pawn | rating + button | record + last game */
+@container (min-width: 640px) {
+  .tile--chess .chs-body { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 28px; row-gap: 0; }
+  .chs-pawn { grid-row: 1 / 3; width: 84px; }
+  .chs-rating { grid-row: 1; padding-right: 0; align-self: end; }
+  .chs-play { grid-column: 2; grid-row: 2; max-width: none; }
+  .chs-record { grid-column: 3; grid-row: 1; max-width: none; align-self: end; margin-top: 0; padding-right: 44px; }
+  .chs-last { grid-column: 3; grid-row: 2; max-width: none; align-self: center; margin-top: 12px; }
+}
+
 
 /* Duolingo streak flame: big, as tall as the number */
 .duo-streak .duo-fl { width: auto; height: .95em; flex: none; font-size: clamp(44px, 4.4vw, 60px); overflow: visible; filter: drop-shadow(0 4px 12px rgba(255, 150, 0, .35)); }
@@ -1740,3 +1752,71 @@ a.tile.tile--chess, a.tile.tile--duo { color: #fff; }
 .tile--switcher .sw-fav { width: 22px; height: 22px; border-radius: 6px; box-shadow: 0 0 0 .5px rgba(0,0,0,.08); }
 .tile--switcher .sw-card-url { padding-left: 32px; font-size: 12px; }
 @supports (corner-shape: squircle) { .tile--switcher .sw-card { border-radius: 24px; } }
+
+/* ---------- Kind words: a photo next to each name and role, the quote below ---------- */
+.msg--kind { display: grid; grid-template-columns: 40px 1fr; column-gap: 10px; align-items: center; }
+.msg--kind .msg-av { grid-row: 1 / span 2; width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: var(--line); }
+.msg--kind .msg-row, .msg--kind .msg-subj { grid-column: 2; }
+.msg--kind .msg-row { align-self: end; }
+.msg--kind .msg-subj { align-self: start; }
+.msg--kind .msg-prev { grid-column: 1 / -1; margin-top: 6px; }
+.msg--kind .msg-row .msg-star { display: none; }
+/* Phones: the Kind words star (outline, orange) instead of the word "Testimonial", so the name fits on one line */
+@media (max-width: 640px) {
+  .msg--kind .msg-row time { display: inline-flex; align-items: center; }
+  .msg--kind .msg-tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .msg--kind .msg-row .msg-star { display: block; width: 14px; height: 14px; fill: none; stroke: #ff9500; stroke-width: 2; stroke-linejoin: round; }
+}
+
+/* ---------- Login splash on phones: an iOS lock screen with a Face ID unlock in the Dynamic Island ---------- */
+.boot-ios { display: none; }
+@media (max-width: 640px) {
+  html.boot .boot-screen { place-items: stretch; background: #3a0a1e url("boot-ios.jpg") center / cover no-repeat; }
+  .boot-screen .boot-wall, .boot-screen .boot-user { display: none; }
+  .boot-ios { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; padding: calc(env(safe-area-inset-top, 0px) + 60px) 24px calc(env(safe-area-inset-bottom, 0px) + 10px); box-sizing: border-box; color: #fff; font-family: -apple-system, "SF Pro Display", var(--font-display, Inter), system-ui, sans-serif; text-shadow: 0 1px 16px rgba(40, 0, 10, .3); opacity: 0; transition: opacity .5s ease; }
+  html.boot-in .boot-ios { opacity: 1; }
+  .ios-lock { width: 20px; height: 24px; overflow: visible; filter: drop-shadow(0 1px 6px rgba(40, 0, 10, .3)); }
+  .ios-lock-shackle { transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 17px 13px; }
+  .boot-screen.is-unlocked .ios-lock-shackle { transform: translate(5px, -3px) rotate(28deg); }
+  .ios-date { margin: 14px 0 0; font-size: 19px; font-weight: 600; letter-spacing: .01em; opacity: .9; }
+  .ios-time { margin: -4px 0 0; font-size: 96px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  /* Dynamic Island: a pill that grows into a rounded square for Face ID */
+  .ios-island { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 11px); left: 50%; width: 124px; height: 36px; margin-left: -62px; display: grid; place-items: center; border-radius: 20px; background: #000; color: #fff; text-shadow: none;
+    --ease-island: cubic-bezier(.25, .9, .3, 1.06);
+    transition: width .38s var(--ease-island), height .38s var(--ease-island), margin .38s var(--ease-island), border-radius .38s var(--ease-island); }
+  .ios-island { --fid: #6fdc6c; color: var(--fid); overflow: hidden; }
+  .ios-island > * { grid-area: 1 / 1; }
+  /* 1. the rectangle Face ID face fades in as the island opens, with one gentle scanning pulse */
+  .fid-face { width: 50px; height: 50px; opacity: 0; transform: scale(.7); filter: drop-shadow(0 0 4px rgba(111, 220, 108, .55)); transition: opacity .25s ease, transform .3s cubic-bezier(.3, .9, .3, 1); }
+  .boot-screen.is-scanning .ios-island { width: 104px; height: 104px; margin-left: -52px; border-radius: 30px; }
+  .boot-screen.is-scanning .fid-face { opacity: 1; transform: none; transition-delay: .1s; animation: fid-scan .55s ease-in-out .4s 1; }
+  /* 2. the face shrinks away while the ring grows in from the same spot, already spinning, then eases to face front */
+  .fid-orb { position: relative; width: 50px; height: 50px; perspective: 160px; opacity: 0; transform: scale(.6); }
+  .fid-orb i { position: absolute; inset: 0; border: 3.5px solid var(--fid); border-radius: 50%; box-shadow: 0 0 8px rgba(111, 220, 108, .65), inset 0 0 8px rgba(111, 220, 108, .45); transform: rotateX(75deg); }
+  .fid-orb i:nth-child(2) { opacity: .35; filter: blur(1.5px); }
+  .fid-orb i:nth-child(3) { opacity: .18; filter: blur(3px); }
+  .boot-screen.is-processing .fid-face { animation: none; opacity: 0; transform: scale(.55); transition: opacity .22s ease, transform .3s cubic-bezier(.4, 0, .2, 1); }
+  .boot-screen.is-processing .fid-orb { opacity: 1; transform: none; transition: opacity .22s ease, transform .35s cubic-bezier(.3, .9, .3, 1); }
+  .boot-screen.is-processing .fid-orb i { animation: fid-orb .8s cubic-bezier(.3, .55, .2, 1) forwards; }
+  .boot-screen.is-processing .fid-orb i:nth-child(2) { animation-delay: .025s; }
+  .boot-screen.is-processing .fid-orb i:nth-child(3) { animation-delay: .05s; }
+  /* 3. as the ring settles, a check draws inside it and the ring gives a small pop */
+  .fid-check { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px rgba(111, 220, 108, .6)); }
+  .fid-check path { fill: none; stroke: var(--fid); stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .boot-screen.is-unlocked .fid-check path { stroke-dashoffset: 0; transition: stroke-dashoffset .3s cubic-bezier(.4, 0, .2, 1); }
+  .boot-screen.is-unlocked .fid-orb { animation: fid-pop .3s cubic-bezier(.3, .9, .3, 1); }
+  /* 4. the square shrinks back into the pill; the ring and check slide up and fade as it closes */
+  .boot-screen.is-done .ios-island { width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; transition-duration: .34s; transition-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  .boot-screen.is-done .fid-orb { opacity: 0; transform: translateY(-12px) scale(.8); transition: opacity .2s ease, transform .3s cubic-bezier(.4, 0, .2, 1); animation: none; }
+  .ios-swipe { margin: auto 0 14px; font-size: 15px; font-weight: 500; opacity: 0; transition: opacity .3s ease; }
+  .boot-screen.is-done .ios-swipe { opacity: .85; }
+  .ios-bar { width: 134px; height: 5px; border-radius: 3px; background: #fff; opacity: .9; }
+  /* unlock: the lock screen slides up and away, like an iPhone */
+  html.boot-out .boot-screen { opacity: 1; filter: none; transform: translateY(-100%); transition: transform .55s cubic-bezier(.5, 0, .2, 1); }
+}
+@keyframes fid-scan { 0%, 100% { transform: scale(1); } 50% { transform: scale(.9); } }
+@keyframes fid-orb {
+  from { transform: rotateX(75deg) rotateY(0deg); }
+  to { transform: rotateX(0deg) rotateY(540deg); }
+}
+@keyframes fid-pop { 50% { transform: scale(1.07); } }
