@@ -36,7 +36,7 @@
     order.forEach(function (id) { var el = $('[data-id="' + id + '"]', grid); if (el) grid.appendChild(el); });
     DEFAULT_ORDER.forEach(function (id) { if (order.indexOf(id) < 0) grid.appendChild($('[data-id="' + id + '"]', grid)); });
   }
-  try { var saved = JSON.parse(store("yz-layout-v10") || "null"); if (Array.isArray(saved)) applyOrder(saved); } catch (e) {}
+  try { var saved = JSON.parse(store("yz-layout-v12") || "null"); if (Array.isArray(saved)) applyOrder(saved); } catch (e) {}
   $$(".tile", grid).forEach(function (t, i) { t.style.setProperty("--i", i); });
 
   /* ---------- Theme toggle sits inside the nav on phones ---------- */
@@ -669,7 +669,7 @@
 
   /* ---------- 10. Find My: walk the thinking route ---------- */
   (function () {
-    var tile = $(".tile--findmy"), map = $(".fm-map", tile), pin = $(".fm-pin", tile), dot = $(".fm-dot", tile);
+    var tile = $(".tile--findmy"), slide = $(".fm-slide", tile), map = $(".fm-map", slide), pin = $(".fm-pin", slide), dot = $(".fm-dot", slide);
     var route, walked, len = 0, t0 = null, LOOP = 48000;          // one lap every 48 s
     var zoom = 1, zoomTo = 1, pan = { x: 0, y: 0 }, panTo = { x: 0, y: 0 };
     fetch(map.dataset.src).then(function (r) { return r.text(); }).then(function (svg) {
@@ -685,7 +685,7 @@
     }).catch(function () { tile.classList.add("is-ready"); });
 
     function toTile(p) {
-      var svg = route.ownerSVGElement, r = tile.getBoundingClientRect();
+      var svg = route.ownerSVGElement, r = slide.getBoundingClientRect();
       var pt = svg.createSVGPoint(); pt.x = p.x; pt.y = p.y; pt = pt.matrixTransform(svg.getScreenCTM());
       return { x: pt.x - r.left, y: pt.y - r.top, w: r.width, h: r.height };
     }
@@ -714,11 +714,119 @@
     window.addEventListener("resize", redraw);
     $$("[data-fm]", tile).forEach(function (b) {
       b.addEventListener("click", function () {
+        if (tile.dataset.slide !== "0") return;          // the Haifa slide has its own zoom (below)
         zoomTo = Math.max(1, Math.min(2.6, zoomTo * (b.dataset.fm === "in" ? 1.3 : 1 / 1.3)));
         if (zoomTo === 1) panTo = { x: 0, y: 0 };
         redraw();
       });
     });
+  })();
+
+  /* ---------- 10b. Maps tile: second slide with Haifa places ---------- */
+  (function () {
+    var tile = $(".tile--findmy"), slide = $(".fm-slide--places", tile);
+    if (!slide) return;
+    var slides = $$(".fm-slide", tile), dots = $$("[data-fm-go]", tile);
+    var map = $(".fm-map", slide), places = $$(".fm-place", slide);
+    var nameEl = $("[data-fm-name]", slide), listEl = $("[data-fm-list]", slide);
+    var defName = nameEl.innerHTML, defList = listEl.innerHTML, picked = null;
+    var svg = null, loading = false, zoom = 1, zoomTo = 1, raf = 0, pan = { x: 0, y: 0 }, drag = null, dragged = false;
+
+    function go(i) {
+      tile.dataset.slide = String(i);
+      slides.forEach(function (s, k) { s.inert = k !== i; });
+      dots.forEach(function (d, k) { if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+      if (i === 1) load();
+    }
+    dots.forEach(function (d) { d.addEventListener("click", function () { go(+d.dataset.fmGo); }); });
+    // Load the Haifa map once it's wanted (it's the heavier of the two)
+    function load() {
+      if (loading) return; loading = true;
+      fetch(map.dataset.src).then(function (r) { return r.text(); }).then(function (t) {
+        map.innerHTML = t; svg = $("svg", map); slide.classList.add("is-ready"); place();
+      }).catch(function () { slide.classList.add("is-ready"); });
+    }
+    $(".fm-pager", tile).addEventListener("pointerenter", load);
+
+    function place() {
+      if (!svg) return;
+      var r = slide.getBoundingClientRect(), m = svg.getScreenCTM(), pt = svg.createSVGPoint();
+      places.forEach(function (p) {
+        pt.x = +p.dataset.x; pt.y = +p.dataset.y;
+        var q = pt.matrixTransform(m);
+        p.style.transform = "translate(" + (q.x - r.left).toFixed(1) + "px," + (q.y - r.top).toFixed(1) + "px)";
+      });
+    }
+    // Keep the map covering the whole tile: the map box is 140% of the tile (inset -20%), scaled around 38% / 52%
+    function clamp() {
+      var W = slide.clientWidth, H = slide.clientHeight;
+      function lim(v, size, f) {
+        var L0 = -0.2 * size, S = 1.4 * size, o = L0 + f * S;
+        var lo = size - o - (L0 + S - o) * zoom, hi = -o - (L0 - o) * zoom;
+        return Math.max(lo, Math.min(hi, v));
+      }
+      pan.x = lim(pan.x, W, 0.38); pan.y = lim(pan.y, H, 0.52);
+    }
+    function apply() {
+      clamp();
+      map.style.transform = "translate(" + pan.x.toFixed(1) + "px," + pan.y.toFixed(1) + "px) scale(" + zoom.toFixed(3) + ")";
+      place();
+    }
+    function animate() {
+      zoom += (zoomTo - zoom) * (reduce ? 1 : 0.15);
+      if (Math.abs(zoomTo - zoom) < 0.002) zoom = zoomTo;
+      apply();
+      raf = zoom !== zoomTo ? requestAnimationFrame(animate) : 0;
+    }
+    function editing() { return !!tile.closest(".is-editing"); }
+    slide.addEventListener("pointerdown", function (e) {
+      if (e.button > 0 || editing() || e.target.closest("button, a")) return;
+      drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: pan.x, oy: pan.y }; dragged = false;
+    });
+    slide.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if (!dragged && Math.abs(dx) + Math.abs(dy) < 5) return;
+      if (!dragged) { dragged = true; slide.classList.add("is-panning"); try { slide.setPointerCapture(e.pointerId); } catch (_) {} }
+      pan.x = drag.ox + dx; pan.y = drag.oy + dy; apply();
+    });
+    function endDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag = null; slide.classList.remove("is-panning");
+      setTimeout(function () { dragged = false; }, 0);   // let the click that ends a drag be ignored
+    }
+    slide.addEventListener("pointerup", endDrag);
+    slide.addEventListener("pointercancel", endDrag);
+    $$("[data-fm]", tile).forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (tile.dataset.slide !== "1") return;
+        zoomTo = Math.max(1, Math.min(4, zoomTo * (b.dataset.fm === "in" ? 1.4 : 1 / 1.4)));
+        if (zoomTo === 1) pan = { x: 0, y: 0 };
+        if (!raf) raf = requestAnimationFrame(animate);
+      });
+    });
+    // The tile changes size when the grid reflows or the layout is edited; keep the pins on their spots
+    if (window.ResizeObserver) new ResizeObserver(function () { apply(); }).observe(slide);
+    else window.addEventListener("resize", apply);
+
+    // Hover (or tap) a pin to see what it is
+    function show(p) {
+      nameEl.textContent = p.dataset.name;
+      listEl.textContent = "Yarden's list";
+    }
+    function reset() { nameEl.innerHTML = defName; listEl.innerHTML = defList; }
+    places.forEach(function (p) {
+      p.addEventListener("pointerenter", function () { show(p); });
+      p.addEventListener("pointerleave", function () { if (picked) show(picked); else reset(); });
+      p.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (dragged) return;
+        if (picked) picked.classList.remove("is-on");
+        picked = picked === p ? null : p;
+        if (picked) { picked.classList.add("is-on"); show(picked); } else reset();
+      });
+    });
+    slide.addEventListener("click", function () { if (dragged) return; if (picked) { picked.classList.remove("is-on"); picked = null; reset(); } });
   })();
 
   /* ---------- 11. Contact: save vCard ---------- */
@@ -834,7 +942,7 @@
     var btn = $(".edit-btn"), reset = $(".reset-btn"), hint = $(".edit-hint"), picked = null;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     var d = null, justDragged = false, raf = 0;
-    function save() { store("yz-layout-v10", JSON.stringify($$(".tile", grid).map(function (t) { return t.dataset.id; }))); }
+    function save() { store("yz-layout-v12", JSON.stringify($$(".tile", grid).map(function (t) { return t.dataset.id; }))); }
     function editing() { return grid.classList.contains("is-editing"); }
     function unpick() { if (picked) { picked.classList.remove("is-picked"); picked = null; } }
     btn.addEventListener("click", function () {
@@ -1063,4 +1171,142 @@
       e.preventDefault(); select(tabs[(j + tabs.length) % tabs.length], true);
     });
   });
+})();
+
+
+/* Weather, Chess.com and Duolingo tiles: live numbers from public data. The HTML already holds the numbers from the
+   last publish (.claude/update-widgets.py), so if a request fails the tile simply keeps them. */
+(function () {
+  "use strict";
+  function $(s, r) { return (r || document).querySelector(s); }
+  function n(v) { return Number(v).toLocaleString("en-US"); }
+  function text(sel, v, root) { var el = $(sel, root); if (el && v !== undefined && v !== null) el.textContent = v; }
+  function getJSON(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+
+  /* Weather in Haifa (Open-Meteo, no key needed) */
+  var wx = $(".tile--weather");
+  if (wx) {
+    var ICON = {
+      sun: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="6.5" fill="#ffd60a"/><g stroke="#ffd60a" stroke-width="2.4" stroke-linecap="round"><path d="M16 3v3.2M16 25.8V29M3 16h3.2M25.8 16H29M6.8 6.8l2.3 2.3M22.9 22.9l2.3 2.3M6.8 25.2l2.3-2.3M22.9 9.1l2.3-2.3"/></g></svg>',
+      moon: '<svg viewBox="0 0 32 32"><path d="M21.5 22.8A10 10 0 0 1 13.2 5.5a10.5 10.5 0 1 0 13.3 13.3 10 10 0 0 1-5 4z" fill="#f2f2f7"/></svg>',
+      cloud: '<svg viewBox="0 0 32 32"><path d="M9.5 25h14a5.5 5.5 0 0 0 .6-11A8 8 0 0 0 8.6 15.6 4.8 4.8 0 0 0 9.5 25z" fill="#fff"/></svg>',
+      part: '<svg viewBox="0 0 32 32"><circle cx="12" cy="11" r="5.5" fill="#ffd60a"/><path d="M11.5 27h13a5 5 0 0 0 .5-10 7.3 7.3 0 0 0-14 1.6A4.4 4.4 0 0 0 11.5 27z" fill="#fff"/></svg>',
+      partn: '<svg viewBox="0 0 32 32"><path d="M15 15.5A7 7 0 0 1 9.4 3.4a7.4 7.4 0 1 0 9.3 9.3 7 7 0 0 1-3.7 2.8z" fill="#f2f2f7"/><path d="M11.5 27h13a5 5 0 0 0 .5-10 7.3 7.3 0 0 0-14 1.6A4.4 4.4 0 0 0 11.5 27z" fill="#fff"/></svg>',
+      rain: '<svg viewBox="0 0 32 32"><path d="M9.5 20h14a5.5 5.5 0 0 0 .6-11A8 8 0 0 0 8.6 10.6 4.8 4.8 0 0 0 9.5 20z" fill="#fff"/><g stroke="#64d2ff" stroke-width="2.2" stroke-linecap="round"><path d="M11 23.5l-1.2 3M16.5 23.5l-1.2 3M22 23.5l-1.2 3"/></g></svg>',
+      storm: '<svg viewBox="0 0 32 32"><path d="M9.5 20h14a5.5 5.5 0 0 0 .6-11A8 8 0 0 0 8.6 10.6 4.8 4.8 0 0 0 9.5 20z" fill="#fff"/><path d="M17 20.5l-3.5 5h3l-1.5 4.5 5-6h-3l1.5-3.5z" fill="#ffd60a"/></svg>',
+      snow: '<svg viewBox="0 0 32 32"><path d="M9.5 20h14a5.5 5.5 0 0 0 .6-11A8 8 0 0 0 8.6 10.6 4.8 4.8 0 0 0 9.5 20z" fill="#fff"/><g fill="#fff"><circle cx="11" cy="25" r="1.5"/><circle cx="16.5" cy="27" r="1.5"/><circle cx="22" cy="25" r="1.5"/></g></svg>',
+      fog: '<svg viewBox="0 0 32 32"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 12h20M4 17h24M7 22h18"/></g></svg>'
+    };
+    // WMO weather codes → [label, kind, icon]
+    function describe(c, day) {
+      if (c === 0) return [day ? "Sunny" : "Clear", "clear", day ? "sun" : "moon"];
+      if (c === 1) return ["Mostly clear", "clear", day ? "part" : "partn"];
+      if (c === 2) return ["Partly cloudy", "cloud", day ? "part" : "partn"];
+      if (c === 3) return ["Cloudy", "cloud", "cloud"];
+      if (c === 45 || c === 48) return ["Foggy", "cloud", "fog"];
+      if (c >= 51 && c <= 57) return ["Drizzle", "rain", "rain"];
+      if (c >= 61 && c <= 67) return [c === 61 ? "Light rain" : c === 65 ? "Heavy rain" : "Rain", "rain", "rain"];
+      if (c >= 71 && c <= 77) return ["Snow", "cloud", "snow"];
+      if (c >= 80 && c <= 82) return ["Rain showers", "rain", "rain"];
+      if (c === 85 || c === 86) return ["Snow showers", "cloud", "snow"];
+      if (c >= 95) return ["Thunderstorms", "storm", "storm"];
+      return ["Weather", "cloud", "cloud"];
+    }
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=32.794&longitude=34.9896&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FJerusalem&forecast_days=1";
+    var loadWx = function () {
+      getJSON(url).then(function (d) {
+        var cur = d.current, day = cur.is_day === 1, info = describe(cur.weather_code, day);
+        var t = Math.round(cur.temperature_2m), hi = Math.round(d.daily.temperature_2m_max[0]), lo = Math.round(d.daily.temperature_2m_min[0]);
+        wx.setAttribute("data-wx", (day ? "day-" : "night-") + info[1]);
+        text('[data-wx="temp"]', t + "°", wx);
+        text('[data-wx="cond"]', info[0], wx);
+        text('[data-wx="hl"]', "H:" + hi + "°  L:" + lo + "°", wx);
+        $('[data-wx="icon"]', wx).innerHTML = ICON[info[2]];
+        wx.setAttribute("aria-label", "Weather in Haifa: " + t + " degrees, " + info[0].toLowerCase() + ", high " + hi + ", low " + lo);
+      }).catch(function () {
+        if ($('[data-wx="temp"]', wx).textContent === "--°") text('[data-wx="cond"]', "Weather unavailable right now", wx);
+      });
+    };
+    loadWx();
+    setInterval(function () { if (!document.hidden) loadWx(); }, 15 * 60 * 1000);
+  }
+
+  /* Chess.com: rapid rating and best, the rapid record (win rate + wins / draws / losses bar) and the last game */
+  var chs = $(".tile--chess");
+  if (chs) {
+    getJSON("https://api.chess.com/pub/player/yardenza/stats").then(function (d) {
+      var r = d.chess_rapid; if (!r || !r.last) return;
+      text('[data-chs="rating"]', r.last.rating, chs);
+      if (r.best) text('[data-chs="best"]', r.best.rating, chs);
+      var rec = r.record; if (!rec) return;
+      var total = (rec.win || 0) + (rec.draw || 0) + (rec.loss || 0); if (!total) return;
+      text('[data-chs="rate"]', Math.round(rec.win / total * 100) + "%", chs);
+      ["win", "draw", "loss"].forEach(function (k) {
+        text('[data-chs="' + k + '"]', n(rec[k] || 0), chs);
+        var bar = $('[data-chs-bar="' + k + '"]', chs); if (bar) bar.style.setProperty("--n", rec[k] || 0);
+      });
+    }).catch(function () {});
+    getJSON("https://api.chess.com/pub/player/yardenza/games/archives").then(function (d) {
+      var url = (d.archives || []).slice(-1)[0];
+      return url ? getJSON(url) : { games: [] };
+    }).then(function (m) {
+      var last = 0;
+      (m.games || []).forEach(function (g) { if (g.end_time > last) last = g.end_time; });
+      if (last) text('[data-chs="last"]', new Date(last * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" }), chs);
+    }).catch(function () {});
+  }
+
+  /* Duolingo: current streak, the last five days (checked when they're part of the streak), total XP and the five biggest courses */
+  var duo = $(".tile--duo");
+  if (duo) {
+    var week = $('[data-duo="week"]', duo), LET = ["S", "M", "T", "W", "T", "F", "S"];
+    var ymd = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+    var drawWeek = function (start, end) {
+      if (!week || !start || !end) return;
+      week.innerHTML = "";
+      var now = new Date(), on = [];
+      for (var k = 4; k >= 0; k--) { var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - k), s = ymd(d); on.push({ l: LET[d.getDay()], on: s >= start && s <= end }); }
+      on.forEach(function (o, j) {
+        var c = document.createElement("span"), l = document.createElement("small");
+        c.className = "duo-day" + (o.on ? " is-on" : "") + (o.on && !(on[j - 1] && on[j - 1].on) ? " is-s" : "") + (o.on && !(on[j + 1] && on[j + 1].on) ? " is-e" : "");
+        l.textContent = o.l; c.appendChild(l); c.appendChild(document.createElement("i")); week.appendChild(c);
+      });
+    };
+    // redraw the baked week for today's date right away (the page may be days newer than the last publish)
+    var since = $('[data-duo="since"]', duo);
+    if (week && since) drawWeek(since.getAttribute("data-date"), week.getAttribute("data-end"));
+    getJSON("https://www.duolingo.com/2017-06-30/users?username=yardenzafrir&fields=users%7BstreakData,totalXp,courses,currentCourseId%7D").then(function (d) {
+      var u = d.users && d.users[0]; if (!u) return;
+      var cs = u.streakData && u.streakData.currentStreak;
+      if (cs && cs.length !== undefined) {
+        text('[data-duo="streak"]', n(cs.length), duo);
+        if (cs.startDate) {
+          var p = cs.startDate.split("-"), dt = new Date(+p[0], +p[1] - 1, +p[2]);
+          text('[data-duo="since"]', dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }), duo);
+        }
+        drawWeek(cs.startDate, cs.endDate);
+      }
+      if (u.totalXp) text('[data-duo="xp"]', n(u.totalXp), duo);
+      // the current course is pinned on top when it's Chess (Duolingo shares no chess XP), then the five biggest
+      // language courses
+      var all = (u.courses || []).filter(function (c) { return c.xp > 0; }).sort(function (a, b) { return b.xp - a.xp; });
+      var list = all.slice(0, 5);
+      var box = $('[data-duo="courses"]', duo);
+      if (list.length && box) {
+        var max = list[0].xp, keepTop = $(".duo-row--top", box);
+        box.innerHTML = "";
+        if (/^CHESS/.test(u.currentCourseId || "")) {
+          // the Chess row (with the Duolingo chess Elo, written in the HTML) is kept as it is
+          if (keepTop) box.appendChild(keepTop);
+        }
+        list.forEach(function (c) {
+          var row = document.createElement("span"), name = document.createElement("span"), xp = document.createElement("b");
+          row.className = "duo-row"; row.style.setProperty("--p", Math.max(c.xp / max * 100, .1).toFixed(1) + "%");
+          name.textContent = c.title; xp.textContent = n(c.xp);
+          row.appendChild(name); row.appendChild(document.createElement("i")); row.appendChild(xp);
+          box.appendChild(row);
+        });
+      }
+    }).catch(function () {});
+  }
 })();

@@ -508,7 +508,7 @@ body.home { letter-spacing: -0.01em; }
 
 /* Photo Booth app icon (large) */
 .booth-icon { background: none; box-shadow: none; width: 48%; }
-.booth-icon .appicon { width: 100%; height: 100%; filter: drop-shadow(0 10px 18px rgba(217,32,42,.28)); }
+.booth-icon .appicon { width: 100%; height: 100%; filter: drop-shadow(0 10px 18px rgba(0,0,0,.22)); }
 .booth-frame, .booth-lens { display: none; }
 .chip { background: var(--card); outline: 0; box-shadow: 0 0 0 .5px var(--line), 0 1px 2px rgba(0,0,0,.05); font-size: 12px; font-weight: 600; }
 
@@ -1529,3 +1529,187 @@ html.boot .page, html.boot .topnav { opacity: 0; transform: scale(.97); }
 html.boot-out .page, html.boot-out .topnav { opacity: 1; transform: none; transition: opacity .6s ease .1s, transform .8s cubic-bezier(.2, .9, .3, 1) .1s; }
 @keyframes boot-spin { to { transform: rotate(360deg); } }
 @keyframes boot-fallback { to { visibility: hidden; } }
+
+/* ---------- 17. Weather (Haifa, live) ---------- */
+.tile--weather { justify-content: space-between; gap: 0; color: #fff; --wx-a: #5b8fd6; --wx-b: #3466b8; background: linear-gradient(180deg, var(--wx-a), var(--wx-b)); outline-color: transparent; }
+.tile--weather[data-wx="day-clear"] { --wx-a: #4aa3ff; --wx-b: #1f6fe0; }
+.tile--weather[data-wx="day-cloud"] { --wx-a: #7f9cbd; --wx-b: #4f6d92; }
+.tile--weather[data-wx="day-rain"] { --wx-a: #5f7186; --wx-b: #36475c; }
+.tile--weather[data-wx="day-storm"] { --wx-a: #55506e; --wx-b: #2c2940; }
+.tile--weather[data-wx="night-clear"] { --wx-a: #22305c; --wx-b: #0c1330; }
+.tile--weather[data-wx="night-cloud"] { --wx-a: #2f3b52; --wx-b: #151c2b; }
+.tile--weather[data-wx="night-rain"] { --wx-a: #2b3442; --wx-b: #12171f; }
+.tile--weather[data-wx="night-storm"] { --wx-a: #2b2740; --wx-b: #110f1c; }
+.wx-city { display: flex; align-items: center; gap: 5px; margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.wx-city svg { width: 11px; height: 11px; fill: #fff; }
+.wx-temp { margin: 2px 0 0; font-size: clamp(48px, 5vw, 68px); line-height: 1; font-weight: 300; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.wx-icon { display: block; width: 30px; height: 30px; margin-bottom: 6px; }
+.wx-icon svg { width: 100%; height: 100%; overflow: visible; }
+.wx-cond { margin: 0; font-size: 14px; font-weight: 600; }
+.wx-hl { margin: 2px 0 0; font-size: 13px; font-weight: 500; opacity: .85; min-height: 1.2em; }
+
+/* ---------- 18. Chess.com (live) ---------- */
+/* real app icons (from each service's own site), at the size of the other tile-head icons */
+.hm-app { width: 20px; height: 20px; flex: none; display: block; border-radius: 22.5%; overflow: hidden; }
+.hm-app img { display: block; width: 100%; height: 100%; }
+.hm-app--chess { background: #312e2b; }
+.hm-app--chess img { width: 86%; height: 86%; margin: 7%; }
+/* these two cards are dark in both themes, so their text stays white (beats the site-wide a.tile text colour) */
+a.tile.tile--chess, a.tile.tile--duo { color: #fff; }
+.tile--chess .arrow, .tile--duo .arrow { position: absolute; top: var(--pad); right: var(--pad); transition: background .2s, color .2s, border-color .2s; }
+.tile--chess { gap: 0; color: #fff; outline-color: transparent; container-type: inline-size; justify-content: space-between;
+  background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, .09), transparent 55%), linear-gradient(160deg, #4a4642 0%, #34312e 55%, #272522 100%); }
+.tile--chess .arrow { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; z-index: 2; }
+.tile--chess:hover .arrow { background: #fff; color: #312e2b; border-color: #fff; }
+.chs-top { display: flex; align-items: center; gap: 14px; padding-right: 40px; }
+.chs-pawn { width: clamp(44px, 4.4vw, 58px); height: auto; flex: none; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .4)); transform: rotate(-8deg); transition: transform .35s cubic-bezier(.2, .9, .3, 1); }
+.tile--chess:hover .chs-pawn { transform: rotate(-2deg) translateY(-4px); }
+.chs-rating { display: flex; flex-direction: column; min-width: 0; }
+.chs-rating b { font-size: clamp(38px, 3.6vw, 50px); line-height: 1; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.chs-rating small { margin-top: 4px; font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, .7); white-space: nowrap; }
+.chs-play { display: block; margin-top: 12px; padding: 9px 12px 11px; border-radius: 10px; background: #81b64c; box-shadow: inset 0 -4px 0 #5d8c34, 0 6px 16px -6px rgba(0, 0, 0, .5); text-align: center; font-size: 15.5px; font-weight: 800; letter-spacing: -.005em; text-shadow: 0 1px 0 rgba(0, 0, 0, .25); transition: background .2s, transform .2s; }
+.tile--chess:hover .chs-play { background: #95c95f; }
+.tile--chess:active .chs-play { transform: translateY(2px); box-shadow: inset 0 -2px 0 #5d8c34; }
+.chs-week { display: flex; justify-content: space-between; gap: 6px; margin-top: 12px; }
+.chs-day { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 1; }
+.chs-day small { font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, .75); }
+.chs-day i { position: relative; width: 100%; max-width: 26px; aspect-ratio: 1; border-radius: 6px; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .16); }
+.chs-day.is-on i { background: #fff; box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+.chs-day.is-on.is-today i { background: #81b64c; box-shadow: inset 0 -2px 0 #5d8c34; }
+.chs-day.is-on i::after { content: ""; position: absolute; inset: 22%; background: #312e2b; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.chs-day.is-on.is-today i::after { background: #fff; }
+.chs-last { margin-top: 8px; font-size: 12px; color: rgba(255, 255, 255, .62); }
+/* wide (full-width on phones and tablets): pawn on the left, the button and week beside it, like the app widget */
+@container (min-width: 440px) {
+  .tile--chess { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto; column-gap: 22px; align-content: center; }
+  .chs-top { display: contents; }
+  .chs-pawn { grid-column: 1; grid-row: 1 / 5; align-self: center; width: 76px; }
+  .chs-rating { grid-column: 2; flex-direction: row; align-items: baseline; gap: 10px; padding-right: 44px; }
+  .chs-play, .chs-week, .chs-last { grid-column: 2; max-width: 360px; }
+  .chs-week { justify-content: flex-start; }
+  .chs-day { flex: 0 0 30px; }
+  .chs-day i { max-width: 30px; }
+}
+
+/* ---------- 19. Duolingo (live), in the style of Duolingo's own streak widget ---------- */
+.tile--duo { grid-column: span 2; flex-direction: row; align-items: stretch; gap: 12px; color: #fff; outline-color: transparent; container-type: inline-size;
+  background: radial-gradient(90% 120% at 100% 100%, rgba(255, 70, 140, .35), transparent 60%), linear-gradient(115deg, #4f0830 0%, #7e0f46 45%, #b0185f 100%); }
+.tile--duo .arrow { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .3); color: #fff; z-index: 2; }
+.tile--duo:hover .arrow { background: #fff; color: #7e0f46; border-color: #fff; }
+.duo-main { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.duo-streak { display: flex; align-items: center; gap: 8px; color: #ffb020; }
+.duo-fl { width: clamp(34px, 3.4vw, 46px); height: clamp(34px, 3.4vw, 46px); flex: none; filter: drop-shadow(0 0 12px rgba(255, 160, 0, .45)); }
+.duo-streak b { font-size: clamp(44px, 4.4vw, 60px); line-height: 1; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.duo-streak span { font-size: clamp(30px, 3vw, 42px); line-height: 1; font-weight: 800; letter-spacing: -.02em; align-self: flex-end; padding-bottom: .08em; }
+.duo-sub { margin-top: 10px; font-size: 14px; color: rgba(255, 255, 255, .88); }
+.duo-sub b { font-weight: 600; color: #fff; }
+.duo-week { display: grid; grid-template-columns: repeat(5, 1fr); width: min(100%, 280px); margin-top: 22px; }
+.duo-day { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.duo-day small { font-size: 12px; font-weight: 800; color: rgba(255, 255, 255, .85); }
+.duo-day i { position: relative; width: 100%; height: 36px; }
+.duo-day i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; transform: translate(-50%, -50%); border-radius: 50%; box-shadow: inset 0 0 0 2.5px rgba(255, 255, 255, .28); }
+.duo-day.is-on i { background: linear-gradient(180deg, #ff8a1f, #ff5f00); }
+.duo-day.is-on i::after { box-shadow: none; width: 15px; height: 15px; border-radius: 0; background: #fff; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.duo-day.is-s i { border-radius: 18px 0 0 18px; }
+.duo-day.is-e i { border-radius: 0 18px 18px 0; }
+.duo-day.is-s.is-e i { border-radius: 18px; }
+.tile--duo { gap: 32px; }
+.duo-side { position: relative; z-index: 1; flex: 0 0 47%; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.duo-side-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding-right: 44px; }
+.duo-total { font-size: 13px; color: rgba(255, 255, 255, .78); padding-bottom: 2px; white-space: nowrap; }
+.duo-total b { font-size: 15px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.duo-art { position: relative; flex: none; width: 74px; height: 56px; }
+.duo-art::before { content: ""; position: absolute; right: -14px; bottom: -14px; width: 70px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 170, 40, .5), rgba(255, 90, 60, .15) 45%, transparent 70%); }
+.duo-owl { position: absolute; left: 0; bottom: 0; width: 50px; height: auto; transform: rotate(-9deg); filter: drop-shadow(0 8px 12px rgba(40, 0, 20, .45)); transition: transform .4s cubic-bezier(.2, .9, .3, 1); }
+.duo-fire { position: absolute; right: 0; bottom: -2px; width: 28px; height: auto; overflow: visible; filter: drop-shadow(0 0 10px rgba(255, 170, 0, .7)); transform-origin: 50% 100%; animation: duo-flicker 2.4s ease-in-out infinite; }
+@keyframes duo-flicker { 0%, 100% { transform: scale(1, 1) rotate(0); } 30% { transform: scale(1.04, .95) rotate(-3deg); } 60% { transform: scale(.96, 1.06) rotate(2deg); } }
+.tile--duo:hover .duo-owl { transform: rotate(-3deg) translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .duo-fire { animation: none; } .duo-owl { transition: none; } }
+.duo-list { display: flex; flex-direction: column; gap: 6px; }
+.duo-row.duo-row--top { grid-template-columns: max-content minmax(0, 1fr); margin-bottom: 2px; padding: 5px 10px 5px 6px; border-radius: 10px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 200, 0, .35); }
+.duo-row.duo-row--top > span { display: flex; align-items: center; gap: 7px; min-width: max-content; font-size: 14.5px; font-weight: 800; overflow: visible; text-overflow: clip; }
+.duo-row--top em { justify-self: end; font-style: normal; font-size: 12px; font-weight: 700; color: #ffd23f; white-space: nowrap; }
+.duo-row--top em b { font-size: 14px; font-weight: 800; color: #ffd23f; min-width: 0; font-variant-numeric: tabular-nums; }
+.duo-best { font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .7); }
+@media (min-width: 900px) and (max-width: 1180px) { .duo-best { display: none; } }
+.duo-medal { display: inline-grid; place-items: center; min-width: 30px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: linear-gradient(180deg, #ffe066, #ffb800); box-shadow: inset 0 -2px 0 #d99a00; color: #5a3a00; font-size: 10.5px; font-weight: 900; letter-spacing: .01em; }
+.duo-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 12.5px; }
+.duo-row > span { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.duo-row i { position: relative; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.duo-row i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: max(var(--p, 0%), 4px); border-radius: inherit; background: linear-gradient(90deg, #58cc02, #89e219); }
+.duo-row b { font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, .75); font-variant-numeric: tabular-nums; min-width: 3.8em; text-align: right; }
+@media (min-width: 900px) and (max-width: 1180px) { .tile--duo { gap: 20px; } .duo-row:nth-child(n+6) { display: none; } .duo-list { gap: 4px; } .duo-row { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 6px; font-size: 12px; } .duo-week { margin-top: 16px; } .duo-day i { height: 30px; } }
+@media (max-width: 640px) { .tile--duo { flex-direction: column; gap: 22px; } .duo-side { flex: none; } .duo-side-head { padding-right: 0; } }
+
+@media (min-width: 900px) and (max-width: 1180px) { .chs-last { display: none; } .chs-play { margin-top: 10px; } }
+/* two columns: the chess tile goes full width so it fills its row (the small tiles before it come in pairs) */
+@media (max-width: 899px) {
+  .tile--chess { grid-column: span 2; aspect-ratio: auto; min-height: 220px; }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .tile--weather { aspect-ratio: 1; }
+}
+@media (max-width: 640px) {
+  .tile--weather { aspect-ratio: 1; }
+  .wx-city { font-size: 14px; }
+  .wx-temp { font-size: 40px; }
+  .wx-icon { width: 22px; height: 22px; margin-bottom: 3px; }
+  .wx-cond { font-size: 12px; }
+  .wx-hl { font-size: 11.5px; }
+  .tile--chess { min-height: 200px; }
+  .tile--duo { min-height: 210px; }
+  .duo-streak b { font-size: 42px; }
+  .duo-streak span { font-size: 28px; }
+}
+
+/* ---------- 10b. Maps tile slides: thinking route + Haifa places (map data © OpenStreetMap contributors) ---------- */
+.tile--findmy { --sea: #a9d3f2; --wood: #c3dfb6; --beach: #f3e7c4; --rail: #bdb8ad; --tal: #ff8a00; }
+:root[data-theme="dark"] .tile--findmy { --sea: #1d2f42; --wood: #1c3022; --beach: #3a3528; --rail: #55555b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile--findmy { --sea: #1d2f42; --wood: #1c3022; --beach: #3a3528; --rail: #55555b; } }
+.fm-track { position: absolute; inset: 0; display: flex; transition: transform .55s cubic-bezier(.3,.7,.2,1); }
+.tile--findmy[data-slide="1"] .fm-track { transform: translateX(-100%); }
+.fm-slide { position: relative; flex: none; width: 100%; height: 100%; overflow: hidden; }
+.fm-sea { fill: var(--sea); }
+.fm-wood { fill: var(--wood); }
+.fm-beach { fill: var(--beach); }
+.fm-rail { fill: none; stroke: var(--rail); stroke-width: 2.2; stroke-dasharray: 6 5; }
+/* the Haifa map covers a whole city, so its roads are drawn thinner than the Afula streets */
+.fm-svg--city .fm-minor-c { stroke-width: 3.2; } .fm-svg--city .fm-minor { stroke-width: 2; }
+.fm-svg--city .fm-mid-c { stroke-width: 5.5; } .fm-svg--city .fm-mid { stroke-width: 4; }
+.fm-svg--city .fm-major-c { stroke-width: 8; } .fm-svg--city .fm-major { stroke-width: 6; }
+.fm-slide--places .fm-map { transform-origin: 38% 52%; }
+.fm-slide--places { cursor: grab; touch-action: none; }
+.fm-slide--places.is-panning { cursor: grabbing; }
+.fm-slide--places.is-panning .fm-place { pointer-events: none; }
+.fm-places { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .4s; }
+.fm-slide--places.is-ready .fm-places { opacity: 1; }
+.fm-place { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; display: grid; place-items: center; cursor: pointer; }
+.fm-place::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--tal); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); transition: transform .15s; }
+.fm-place:hover, .fm-place.is-on { z-index: 2; }
+.fm-place:hover::before, .fm-place.is-on::before { transform: scale(1.45); }
+.fm-food { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--tal); }
+.fm-food svg { width: 16px; height: 16px; fill: #fff; }
+.fm-card--places b { unicode-bidi: plaintext; }
+.fm-pager { position: absolute; left: 8px; top: 6px; z-index: 2; display: flex; padding: 0 2px; border-radius: 12px; background: color-mix(in srgb, var(--card) 70%, transparent); box-shadow: 0 1px 6px rgba(0,0,0,.12); }
+.fm-pager button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.fm-pager button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: .45; transition: opacity .2s, transform .2s; }
+.fm-pager button[aria-current="true"]::before { opacity: 1; background: var(--text); transform: scale(1.1); }
+.fm-pager button:focus-visible { outline: 2px solid var(--walk); outline-offset: -3px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .fm-track { transition: none; } }
+
+/* ---------- 18b. Chess.com record: win rate + wins / draws / losses ---------- */
+.tile--chess { --chs-w: #81b64c; --chs-d: rgba(255, 255, 255, .38); --chs-l: #e5534b; }
+.chs-record { display: block; margin-top: 14px; }
+.chs-rate { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, .75); }
+.chs-rate b { font-size: 15px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.chs-bar { display: flex; gap: 3px; height: 9px; }
+.chs-bar i { flex: var(--n) 1 0; min-width: 4px; border-radius: 5px; background: var(--chs-w); }
+.chs-bar .d { background: var(--chs-d); }
+.chs-bar .l { background: var(--chs-l); }
+.chs-legend { display: flex; justify-content: space-between; margin-top: 7px; font-size: 12px; color: rgba(255, 255, 255, .7); }
+.chs-legend b { color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+@container (min-width: 440px) { .chs-record { grid-column: 2; max-width: 360px; } }
+
+/* Duolingo streak flame: big, as tall as the number */
+.duo-streak .duo-fl { width: auto; height: .95em; flex: none; font-size: clamp(44px, 4.4vw, 60px); overflow: visible; filter: drop-shadow(0 4px 12px rgba(255, 150, 0, .35)); }
+@media (max-width: 640px) { .duo-streak .duo-fl { font-size: 42px; } }
