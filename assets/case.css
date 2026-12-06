@@ -798,3 +798,13 @@ body.is-summary .cs-section ul.bullets--cards > li.detail { display: none; }
 .cs2-recog-photos img[src*="award"] { aspect-ratio: 16 / 9; object-position: 50% 50%; }
 .cs2-recog-photos figcaption { margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--muted); }
 @media (max-width: 760px) { .cs2-recog { padding: 16px; gap: 16px; } .cs2-recog-photos { grid-template-columns: minmax(0, 1fr); gap: 14px; } .cs2-recog-photos figure:first-child { max-width: 260px; } }
+
+/* Micro animations: the desktop and phone lock screens side by side, the same height (720x450 and 300x649) */
+.gif-pair { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .4622fr); gap: 20px; align-items: start; }
+.gif-pair > figure { margin: 0; min-width: 0; }
+.gif-pair__phone img { border-radius: 22px; }
+@media (max-width: 720px) { .gif-pair { gap: 12px; } .gif-pair__phone img { border-radius: 14px; } }
+
+/* Presentation: a beat on a fully dark stage, edge to edge */
+.pres-beat--dark { position: relative; isolation: isolate; }
+.pres-beat--dark::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: #000; }
