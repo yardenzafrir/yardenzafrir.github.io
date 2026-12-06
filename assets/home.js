@@ -325,7 +325,7 @@
     var tile = $(".tile--freeform"), vp = $(".ff-viewport", tile), world = $(".ff-world", tile), ink = $(".ff-ink", tile);
     var pct = $(".ff-pct", tile), file = $(".ff-file", tile), shapeMenu = $(".ff-shapes", tile), shapeBtn = $('[data-ff="shape"]', tile);
     var view = { x: 0, y: 0, z: 1 }, history = [], future = [], penOn = false;
-    var X0 = 60, YR = 300; // 2022 sits at x=60, each year is 300px wide
+    var X0 = 60, YR = 300, DY = 120; // 2022 sits at x=60, each year is 300px wide; DY leaves room for the notes on top
     function yx(y) { return X0 + (y - 2022) * YR; }
     var ROLES = [
       { co: "MOOSH", ic: "M", c: "#7c5cf5", role: "UX/UI Designer", from: 2022.6, to: 2023.3, dates: "2022 – 2023" },
@@ -338,23 +338,57 @@
       { t: "Technion", s: "Studies · 2024", x: 2024.2 },
       { t: "Hebrew posts", s: "Writing about UX & product", x: 2025.3 }
     ];
+    var NOTES = [
+      { role: 0, x: 150, c: "#ffe066", r: -3, t: "Designed for everyone from municipalities to consumer brands" },
+      { role: 1, x: 340, c: "#b8f0c2", r: 2, t: "Web and mobile products with plenty of complex UX" },
+      { role: 2, x: 640, c: "#ffb3c7", r: -2, t: "+210% unique users and beat the retention goal" },
+      { role: 2, x: 790, c: "#ffe066", r: 3, t: "Israel Shield 2024 award from Facts Commando" },
+      { role: 3, x: 960, c: "#b3dcff", r: -2, t: "Led the new flagship smart camera from 0 to 1" },
+      { role: 3, x: 1110, c: "#b8f0c2", r: 2, t: "3 design systems with teams in Israel, Romania and Canada" }
+    ];
+    var links = [], linkSvg = null;
+    // Curved arrows from each note down to its role card; redrawn while a note or card is dragged
+    function drawLinks() {
+      if (!linkSvg) return;
+      linkSvg.innerHTML = '<defs><marker id="ff-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>';
+      links.forEach(function (l) {
+        if (!l.a.isConnected || !l.b.isConnected) return;
+        var ax = l.a.offsetLeft + l.a.offsetWidth / 2, ay = l.a.offsetTop + l.a.offsetHeight + 6;
+        var bx = Math.max(l.b.offsetLeft + 24, Math.min(l.b.offsetLeft + l.b.offsetWidth - 24, ax + (l.b.offsetLeft + l.b.offsetWidth / 2 - ax) * .55));
+        var by = l.b.offsetTop - 6;
+        if (by - ay < 12) return;   // the note sits on or below the card: no arrow
+        var mx = (ax + bx) / 2 + (bx > ax ? -18 : 18), my = (ay + by) / 2;
+        var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M" + ax.toFixed(1) + " " + ay.toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + bx.toFixed(1) + " " + by.toFixed(1));
+        path.setAttribute("marker-end", "url(#ff-head)");
+        linkSvg.appendChild(path);
+      });
+    }
     function el(cls, x, y, html, fixed) {
       var d = document.createElement("div"); d.className = "ff-el " + cls; d.style.left = x + "px"; d.style.top = y + "px";
       d.innerHTML = html; if (fixed) d.dataset.fixed = "1"; world.appendChild(d); return d;
     }
     function build() {
-      world.innerHTML = ""; ink.innerHTML = ""; history = []; future = [];
-      el("ff-label", yx(2022), 26, "Design · 2022 – now", true);
-      ROLES.forEach(function (r, i) {
-        el("ff-card", yx(r.from), 50 + (i % 2) * 14, '<div class="co"><i style="background:' + r.c + '">' + r.ic + "</i><span><b>" + r.role + "</b>" + r.co + "</span></div>" + r.dates);
-        el("ff-bar-role", yx(r.from), 190, r.role, true).style.cssText += ";width:" + (yx(r.to) - yx(r.from) - 6) + "px;background:" + r.c;
+      world.innerHTML = ""; ink.innerHTML = ""; history = []; future = []; links = [];
+      linkSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); linkSvg.setAttribute("class", "ff-links"); linkSvg.setAttribute("aria-hidden", "true");
+      world.appendChild(linkSvg);
+      el("ff-label", yx(2022), 26 + DY, "Design · 2022 – now", true);
+      var cards = ROLES.map(function (r, i) {
+        el("ff-bar-role", yx(r.from), 190 + DY, r.role, true).style.cssText += ";width:" + (yx(r.to) - yx(r.from) - 6) + "px;background:" + r.c;
+        return el("ff-card", yx(r.from), 50 + DY + (i % 2) * 14, '<div class="co"><i style="background:' + r.c + '">' + r.ic + "</i><span><b>" + r.role + "</b>" + r.co + "</span></div>" + r.dates);
       });
-      el("ff-axis", yx(2022) - 20, 250, "", true).style.width = (yx(2027) - yx(2022) + 40) + "px";
-      for (var y = 2022; y <= 2026; y++) el("ff-year", yx(y), 262, String(y), true);
-      el("ff-label", yx(2022), 300, "On the side", true);
-      SIDE.forEach(function (s) { el("ff-card", yx(s.x), 322, "<div class='co'><span><b>" + s.t + "</b>" + s.s + "</span></div>"); });
-      var st = el("ff-sticky", yx(2026) + 10, 330, '<span class="grip"></span><span contenteditable="true" spellcheck="false">Next up: product management 🚀</span>');
+      NOTES.forEach(function (n, i) {
+        var st = el("ff-sticky ff-sticky--note", n.x, 12 + (i % 2) * 8, '<span class="grip"></span><span contenteditable="true" spellcheck="false">' + n.t + "</span>");
+        st.style.background = n.c; st.style.transform = "rotate(" + n.r + "deg)";
+        links.push({ a: st, b: cards[n.role] });
+      });
+      el("ff-axis", yx(2022) - 20, 250 + DY, "", true).style.width = (yx(2027) - yx(2022) + 40) + "px";
+      for (var y = 2022; y <= 2026; y++) el("ff-year", yx(y), 262 + DY, String(y), true);
+      el("ff-label", yx(2022), 300 + DY, "On the side", true);
+      SIDE.forEach(function (s) { el("ff-card", yx(s.x), 322 + DY, "<div class='co'><span><b>" + s.t + "</b>" + s.s + "</span></div>"); });
+      var st = el("ff-sticky", yx(2026) + 10, 330 + DY, '<span class="grip"></span><span contenteditable="true" spellcheck="false">Next up: product management 🚀</span>');
       st.style.transform = "rotate(3deg)";
+      drawLinks();
       home();
     }
     function apply() {
@@ -363,14 +397,15 @@
       pct.textContent = Math.round(view.z * 100) + "%";
     }
     function fit() {
-      var w = vp.clientWidth || 600, h = vp.clientHeight || 240, bw = yx(2027) + 40, bh = 440;
+      var w = vp.clientWidth || 600, h = vp.clientHeight || 240, bw = yx(2027) + 40, bh = 440 + DY;
       view.z = Math.max(.3, Math.min(1, Math.min(w / bw, h / bh)));
       view.x = (w - bw * view.z) / 2; view.y = Math.max(0, (h - bh * view.z) / 2);
       apply();
     }
     function home() {
       var h = vp.clientHeight || 240;
-      view.z = Math.max(.6, Math.min(1, h / 300)); view.x = 0; view.y = -10 * view.z;
+      // start with the notes, role cards and role bars in view
+      view.z = Math.max(.55, Math.min(1, h / (300 + DY))); view.x = 0; view.y = -4 * view.z;
       apply();
     }
     function zoomBy(f, cx, cy) {
@@ -402,7 +437,7 @@
     vp.addEventListener("pointermove", function (e) {
       if (!drag) return;
       if (drag.mode === "pan") { view.x = drag.ox + e.clientX - drag.sx; view.y = drag.oy + e.clientY - drag.sy; apply(); }
-      else if (drag.mode === "move") { drag.el.style.left = drag.ox + (e.clientX - drag.sx) / view.z + "px"; drag.el.style.top = drag.oy + (e.clientY - drag.sy) / view.z + "px"; }
+      else if (drag.mode === "move") { drag.el.style.left = drag.ox + (e.clientX - drag.sx) / view.z + "px"; drag.el.style.top = drag.oy + (e.clientY - drag.sy) / view.z + "px"; drawLinks(); }
       else { var p = toWorld(e.clientX, e.clientY); drag.d += " L" + p.x.toFixed(1) + " " + p.y.toFixed(1); drag.path.setAttribute("d", drag.d); }
     });
     function end() { if (drag && drag.mode === "pen") record(drag.path); drag = null; vp.classList.remove("is-panning"); }

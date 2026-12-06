@@ -1713,3 +1713,30 @@ a.tile.tile--chess, a.tile.tile--duo { color: #fff; }
 /* Duolingo streak flame: big, as tall as the number */
 .duo-streak .duo-fl { width: auto; height: .95em; flex: none; font-size: clamp(44px, 4.4vw, 60px); overflow: visible; filter: drop-shadow(0 4px 12px rgba(255, 150, 0, .35)); }
 @media (max-width: 640px) { .duo-streak .duo-fl { font-size: 42px; } }
+
+/* ---------- 6b. Freeform: notes with arrows down to the role cards ---------- */
+.ff-world { height: 740px; }
+.ff-links { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; color: var(--muted); }
+.ff-links path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; opacity: .85; }
+.ff-sticky--note { width: 118px; min-height: 96px; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 11.5px; line-height: 1.35; color: #2b2b2b; }
+.ff-sticky--note .grip { flex: none; }
+
+/* ---------- 4b. Where to find me: Apple-style cards, no speech-bubble outline ---------- */
+.tile--switcher .sw-cards { padding: 0; border: 0; border-radius: 0; }
+.tile--switcher .sw-cards::before, .tile--switcher .sw-cards::after { display: none; }
+.tile--switcher .sw-panel { gap: 10px; padding: 2px 8px 10px 2px; }
+.tile--switcher .sw-card {
+  min-width: 220px; max-width: 280px; padding: 12px 14px; gap: 4px; border: 0; border-radius: 16px;
+  background: color-mix(in srgb, var(--text) 5%, var(--tile));
+  box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--text) 8%, transparent);
+  transition: background .25s, box-shadow .25s, transform .35s var(--spring);
+}
+.tile--switcher .sw-panel:not(:hover) .sw-card:first-child, .tile--switcher .sw-card:hover {
+  background: var(--card); box-shadow: 0 0 0 .5px color-mix(in srgb, var(--text) 10%, transparent), 0 2px 4px rgba(0,0,0,.05), 0 10px 22px -10px rgba(0,0,0,.25);
+}
+.tile--switcher .sw-card:focus-visible { outline: 2px solid var(--sw-purple); outline-offset: 2px; background: var(--card); }
+.tile--switcher .sw-card:active { transform: scale(.97); }
+.tile--switcher .sw-card-title { gap: 10px; padding: 0; margin: 0; border: 0; font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+.tile--switcher .sw-fav { width: 22px; height: 22px; border-radius: 6px; box-shadow: 0 0 0 .5px rgba(0,0,0,.08); }
+.tile--switcher .sw-card-url { padding-left: 32px; font-size: 12px; }
+@supports (corner-shape: squircle) { .tile--switcher .sw-card { border-radius: 24px; } }
