@@ -1704,6 +1704,33 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var run = 0, opener = null;
 
+  // Key clicks while the reply types and a short swoosh when it sends: the same synthesised tick as the Siri portrait.
+  // Audio starts only after a click on a message, which is what lets the browser play it.
+  var actx = null, noise = null;
+  function audio() {
+    if (!actx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; actx = new C(); }
+    if (actx.state === "suspended") actx.resume();
+    return actx;
+  }
+  function tick(deep) {
+    if (!actx) return;
+    if (!noise) {
+      noise = actx.createBuffer(1, Math.floor(actx.sampleRate * 0.015), actx.sampleRate);
+      var d = noise.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    }
+    var s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+    s.buffer = noise; f.type = "bandpass"; f.frequency.value = (deep ? 1500 : 2600) * (0.9 + Math.random() * 0.2); f.Q.value = 1.4;
+    g.gain.value = deep ? 0.22 : 0.16; s.connect(f).connect(g).connect(actx.destination); s.start();
+  }
+  function swoosh() {
+    if (!actx) return;
+    var t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(1500, t + 0.14);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.25);
+  }
+
   var THREADS = {
     yasmin: { time: "21:04", inText: "Did you take the trash out?", steps: [{ out: "Man, I forgot. Sorry mami" }] },
     mom: { time: "19:30", inText: "Don’t forget to bring back those plastic boxes!!", steps: [{ out: "OK okkk" }, { out: "Can I keep just one? 🙈" }] },
@@ -1741,13 +1768,13 @@
         function type() {
           if (reduce) { setDraft(st.out); return Promise.resolve(); }
           if (i >= chars.length) return Promise.resolve();
-          i++; setDraft(chars.slice(0, i).join(""));
+          i++; setDraft(chars.slice(0, i).join("")); tick(chars[i - 1] === " ");
           return wait(45 + Math.random() * 55, my).then(type);
         }
         return type().then(function () { return wait(380, my); }).then(function () {
           compose.classList.add("is-sending");
           setTimeout(function () { compose.classList.remove("is-sending"); }, 160);
-          setDraft(""); compose.classList.remove("is-typing");
+          setDraft(""); compose.classList.remove("is-typing"); swoosh();
           var old = chat.querySelector(".ms-status"); if (old) old.remove();
           chat.appendChild(txt("p", "ms-b ms-b--out" + (st.emoji ? " ms-b--emoji" : ""), st.out));
           chat.appendChild(txt("p", "ms-status", "Delivered"));
@@ -1762,7 +1789,7 @@
   function open(btn) {
     var t = THREADS[btn.dataset.ms];
     if (!t) return;
-    run++; var my = run; opener = btn;
+    run++; var my = run; opener = btn; audio();
     var av = btn.querySelector(".ms-av"), name = btn.querySelector(".ms-top b");
     whoAv.innerHTML = av ? av.innerHTML : ""; whoName.innerHTML = name ? name.innerHTML : "";
     thread.setAttribute("aria-label", "Conversation with " + (name ? name.textContent.trim() : ""));
