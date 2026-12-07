@@ -897,7 +897,7 @@
     var nums = $$("[data-tk]");
     if (!nums.length || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var tile = nums[0].closest(".tile");
-    function fmt(el, v) { var u = el.getAttribute("data-tk-unit") || "", to = +el.getAttribute("data-tk"); return (to % 1 ? v.toFixed(1) : Math.round(v)) + u; }
+    function fmt(el, v) { var u = el.getAttribute("data-tk-unit") || "", dp = (el.getAttribute("data-tk").split(".")[1] || "").length; return v.toFixed(dp) + u; }
     nums.forEach(function (el) { el.textContent = fmt(el, 0); });
     tile.classList.add("tk-wait");
     var io = new IntersectionObserver(function (es) {

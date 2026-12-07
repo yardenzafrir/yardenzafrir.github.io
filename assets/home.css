@@ -2350,3 +2350,13 @@ div.fd-row { cursor: default; }
   .home .tile--newsletter .mail-head { flex-wrap: wrap; align-items: flex-start; row-gap: 8px; }
   .home .tile--newsletter .mail-cta { font-size: 13px; padding: 6px 12px; }
 }
+
+/* Tokens: the numbers never shrink or wrap (1.014B stays whole); the bar chart takes only the room left over.
+   Each bar keeps at least 2px, and when the row is tight the oldest bars clip off on the left. */
+.home .tile--tokens .st-rows li > .st-num, .home .tile--tokens .st-num b { flex: none; white-space: nowrap; }
+.home .tile--tokens .st-rows li > span:first-child { flex: 0 1 auto; min-width: 0; }
+.home .tile--tokens .st-rows li > .spark { min-width: 0; }
+.home .tile--tokens .tk-bars { flex: 1 1 0; min-width: 0 !important; overflow: hidden; justify-content: flex-end; gap: 1.5px; }
+.home .tile--tokens .tk-bars i, .home .tile--tokens .tk-bars i:nth-child(n) { display: block; flex: 1 0 2px; max-width: 5px; }
+/* phones: the chart keeps its own full-width line under the label and number */
+@media (max-width: 640px) { .home .tile--tokens .tk-bars { flex: 0 0 100%; } }

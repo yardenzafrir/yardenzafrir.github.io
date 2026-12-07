@@ -853,3 +853,30 @@ body.is-summary .cs-section ul.bullets--cards > li.detail { display: none; }
 .home .cs2-story .cs-chap h2.cs-chap__t { margin: 0; font-size: clamp(30px, 4vw, 42px); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
 
 .gif-col > figure { margin: 0; }
+
+/* Three looks: Full-color, Clear, Tinted, over the home page wallpaper */
+.gvs--three { grid-template-columns: repeat(3, 1fr); gap: 3.5%; padding: 8% 5% 6%; background: #7f86b0; }
+.gvs--three .gvs__bg { background: radial-gradient(70% 60% at 12% 8%, #8ea3d6, transparent 70%), radial-gradient(60% 70% at 88% 38%, #b892c9, transparent 70%), radial-gradient(70% 60% at 35% 92%, #6c9db5, transparent 70%); }
+.gvs--three .gvs__card { gap: .9cqw; padding: 4cqw 2cqw 2.8cqw; border-radius: 3.2cqw; }
+.gvs--three .gvs__card b { font-size: 2.3cqw; }
+.gvs--three .gvs__card small { font-size: 1.55cqw; }
+.gvs--three .gvs__ava, .gvs--three img.gvs__ava { width: 7cqw !important; height: 7cqw !important; }
+.gvs--three .gvs__btns { gap: .8cqw; margin-top: 1.2cqw; }
+.gvs--three .gvs__btns i { padding: .8cqw 1.1cqw; border-radius: 1.2cqw; font-size: 1.45cqw; }
+.gvs--three .gvs__tag { top: -2.8cqw; font-size: 1.5cqw; padding: .5cqw 1.5cqw; }
+.gvs--three .gvs__card--glass { background: linear-gradient(160deg, rgba(255,255,255,.3), rgba(255,255,255,.1) 60%, rgba(255,255,255,.16)); color: #fff; text-shadow: none; }
+.gvs--three .gvs__card--glass small { color: rgba(255,255,255,.75); }
+.gvs--three .gvs__card--tint { background: linear-gradient(160deg, hsl(285 40% 47%), hsl(285 36% 39%)); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 2cqw 4cqw -2cqw rgba(0,0,0,.3); }
+.gvs--three .gvs__card--tint small { color: rgba(255,255,255,.75); }
+.gvs--three .gvs__card--tint .gvs__btns i { background: rgba(255,255,255,.18); color: #fff; }
+/* narrow screens: one card per row so the text stays readable */
+@media (max-width: 640px) { .gvs--three { grid-template-columns: 1fr; gap: 0; row-gap: 40px; padding: 44px 9% 32px; } }
+@media (max-width: 640px) {
+  .gvs--three .gvs__card { gap: 1.6cqw; padding: 7cqw 4cqw 5cqw; border-radius: 6cqw; }
+  .gvs--three .gvs__card b { font-size: 5cqw; }
+  .gvs--three .gvs__card small { font-size: 3.4cqw; }
+  .gvs--three .gvs__ava, .gvs--three img.gvs__ava { width: 13cqw !important; height: 13cqw !important; }
+  .gvs--three .gvs__btns { gap: 1.8cqw; margin-top: 2cqw; }
+  .gvs--three .gvs__btns i { padding: 1.6cqw 2.6cqw; border-radius: 2.6cqw; font-size: 3.2cqw; }
+  .gvs--three .gvs__tag { top: -4.4cqw; font-size: 3cqw; padding: 1cqw 3cqw; }
+}
