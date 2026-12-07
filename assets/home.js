@@ -892,23 +892,50 @@
     setInterval(function () { var s = Math.floor((Date.now() - t0) / 1000); set("time", Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0")); }, 1000);
   })();
 
-  /* ---------- 16. Claude Code tokens: count up once when the widget comes into view ---------- */
+  /* ---------- 16. Claude Code tokens: count up when the widget comes into view, and again on switching range ---------- */
   (function () {
     var nums = $$("[data-tk]");
-    if (!nums.length || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!nums.length) return;
     var tile = nums[0].closest(".tile");
+    var still = !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function fmt(el, v) { var u = el.getAttribute("data-tk-unit") || "", dp = (el.getAttribute("data-tk").split(".")[1] || "").length; return v.toFixed(dp) + u; }
-    nums.forEach(function (el) { el.textContent = fmt(el, 0); });
-    tile.classList.add("tk-wait");
-    var io = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; io.disconnect();
-      tile.classList.remove("tk-wait");
+    function count() {
+      if (still) { nums.forEach(function (el) { el.textContent = fmt(el, +el.getAttribute("data-tk")); }); return; }
       var t0 = null;
       requestAnimationFrame(function step(t) {
         if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
         nums.forEach(function (el) { el.textContent = fmt(el, +el.getAttribute("data-tk") * e); });
         if (k < 1) requestAnimationFrame(step);
       });
+    }
+
+    // All time / To launch: every value keeps both versions in data-v-all and data-v-launch
+    var seg = $$("[data-tk-set]", tile);
+    seg.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var set = btn.getAttribute("data-tk-set");
+        if (btn.getAttribute("aria-pressed") === "true") return;
+        seg.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+        $$("[data-v-" + set + "]", tile).forEach(function (el) {
+          var v = el.getAttribute("data-v-" + set);
+          if (el.hasAttribute("data-tk")) {
+            var unit = /[MB]$/.test(v) ? v.slice(-1) : "";
+            el.setAttribute("data-tk", unit ? v.slice(0, -1) : v);
+            if (unit) el.setAttribute("data-tk-unit", unit); else el.removeAttribute("data-tk-unit");
+          } else el.textContent = v;
+        });
+        $$(".tk-bars[data-set]", tile).forEach(function (b) { b.hidden = b.getAttribute("data-set") !== set; });
+        count();
+      });
+    });
+
+    if (still) return;
+    nums.forEach(function (el) { el.textContent = fmt(el, 0); });
+    tile.classList.add("tk-wait");
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      tile.classList.remove("tk-wait");
+      count();
     }, { threshold: .4 });
     io.observe(tile);
   })();
@@ -1436,4 +1463,108 @@
       if (!raf) raf = requestAnimationFrame(function () { raf = 0; t.style.setProperty("--mx", x + "px"); t.style.setProperty("--my", y + "px"); });
     });
   });
+})();
+
+/* ---------- Reminders: category cards switch the list; product rows open an example; tasks check off (kept until midnight) ---------- */
+(function () {
+  "use strict";
+  var tile = document.querySelector(".tile--reminders");
+  if (!tile) return;
+  function all(sel) { return [].slice.call(tile.querySelectorAll(sel)); }
+  var rows = all(".rm-row"), checks = all(".rm-check"), cards = all(".rm-card"), lists = all(".rm-list");
+  var pane = tile.querySelector(".rm-main"), scroller = tile.querySelector(".rm-scroll");
+  var title = tile.querySelector("[data-rm-title]"), count = tile.querySelector("[data-rm-count]");
+  var foot = tile.querySelector("[data-rm-foot]"), empty = tile.querySelector("[data-rm-empty]"), live = tile.querySelector("[data-rm-live]");
+  var NOTES = {
+    all: foot.textContent,
+    p: "These don’t get checked off. They repeat every project.",
+    h: "",
+    s: "",
+    done: "Product reminders never end up here."
+  };
+  var KEY = "yz-reminders", today = new Date().toDateString(), view = "all";
+
+  // Product: one example open at a time
+  function closeAll() { rows.forEach(function (r) { r.setAttribute("aria-expanded", "false"); document.getElementById(r.getAttribute("aria-controls")).hidden = true; }); }
+  rows.forEach(function (row) {
+    row.addEventListener("click", function () {
+      var open = row.getAttribute("aria-expanded") !== "true";
+      closeAll();
+      if (open) { row.setAttribute("aria-expanded", "true"); document.getElementById(row.getAttribute("aria-controls")).hidden = false; }
+    });
+  });
+
+  // Tasks
+  function isOn(c) { return c.getAttribute("aria-checked") === "true"; }
+  function idOf(c) { return c.closest("[data-rm]").getAttribute("data-rm"); }
+  function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); return s && s.d === today && s.v === 3 ? s.done : null; } catch (e) { return null; } }
+  function save(done) { try { localStorage.setItem(KEY, JSON.stringify({ v: 3, d: today, done: done })); } catch (e) {} }
+  function openIn(key) { return all('[data-list="' + key + '"] .rm-check').filter(function (c) { return !isOn(c); }).length; }
+
+  function render() {
+    var n = { p: rows.length, h: openIn("h"), s: openIn("s") };
+    n.all = n.p + n.h + n.s;
+    n.done = checks.filter(isOn).length;
+    Object.keys(n).forEach(function (k) { var el = tile.querySelector('[data-rm-c="' + k + '"]'); if (el) el.textContent = n[k]; });
+    count.textContent = n[view];
+
+    // Show what the selected card holds
+    lists.forEach(function (l) {
+      var key = l.getAttribute("data-list"), any = false;
+      [].slice.call(l.querySelectorAll(".rm-item")).forEach(function (it) {
+        var show = view === "all" || view === key || (view === "done" && it.classList.contains("is-done"));
+        it.hidden = !show; if (show) any = true;
+      });
+      l.hidden = !any;
+    });
+    var none = !lists.some(function (l) { return !l.hidden; });
+    empty.hidden = !none;
+    empty.textContent = view === "done" ? "Nothing completed yet." : "All done.";
+    var note = NOTES[view];
+    if (view === "all" && n.h + n.s === 0) note = "All checked. The product ones are back tomorrow.";
+    foot.textContent = note;
+    foot.hidden = !note;
+  }
+
+  var done = load();
+  if (!done) done = checks.filter(function (c) { return c.closest("[data-rm-default]"); }).map(idOf);
+  checks.forEach(function (c) {
+    var item = c.closest("[data-rm]"), id = item.getAttribute("data-rm");
+    function set(on) { c.setAttribute("aria-checked", String(on)); item.classList.toggle("is-done", on); }
+    set(done.indexOf(id) > -1);
+    c.addEventListener("click", function () {
+      var on = !isOn(c);
+      set(on);
+      done = checks.filter(isOn).map(idOf);
+      save(done);
+      live.textContent = item.querySelector(".rm-title").textContent + (on ? ": done." : ": not done.");
+      // In Completed, an unchecked task leaves after a beat, like the app
+      if (view === "done" && !on) setTimeout(render, 450); else render();
+    });
+  });
+
+  // Cards: a tablist with arrow keys
+  function select(card, focus) {
+    view = card.getAttribute("data-rm-view");
+    cards.forEach(function (c) { var on = c === card; c.setAttribute("aria-selected", String(on)); c.tabIndex = on ? 0 : -1; });
+    tile.setAttribute("data-view", view);
+    pane.setAttribute("aria-labelledby", card.id);
+    title.textContent = card.querySelector(".rm-cl").textContent;
+    closeAll();
+    scroller.scrollTop = 0;
+    render();
+    if (focus) card.focus();
+  }
+  cards.forEach(function (card, i) {
+    card.addEventListener("click", function () { select(card); });
+    card.addEventListener("keydown", function (e) {
+      var k = e.key, j = null;
+      if (k === "ArrowRight" || k === "ArrowDown") j = (i + 1) % cards.length;
+      if (k === "ArrowLeft" || k === "ArrowUp") j = (i - 1 + cards.length) % cards.length;
+      if (k === "Home") j = 0;
+      if (k === "End") j = cards.length - 1;
+      if (j !== null) { e.preventDefault(); select(cards[j], true); }
+    });
+  });
+  render();
 })();
