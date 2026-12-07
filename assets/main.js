@@ -192,7 +192,7 @@
     }
   };
   function lessMotion() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
-  function onHomepage(name) { if (onHome) HOME_ACTIONS[name](); else window.location.href = base + "index.html?spotlight=" + name; }
+  function onHomepage(name) { if (onHome) HOME_ACTIONS[name](); else window.location.href = (base || "./") + "?spotlight=" + name; }
 
   var items = [
     { id: "officehours", g: "Actions", e: "📅", t: "Book office hours", s: "A free 30 min video chat with Yarden", a: "Book", w: "office hours book call chat meeting advice calendar", run: function () { onHomepage("officehours"); } },
@@ -202,17 +202,17 @@
       if (navigator.clipboard) navigator.clipboard.writeText(cfg.email || "").then(function () { showToast("Email address copied"); }, function () { showToast(cfg.email || ""); });
       else showToast(cfg.email || "");
     } },
-    { id: "home", g: "Pages", e: "🏠", t: "Home", s: "Back to the widgets", w: "home start", u: base + "index.html" },
-    { id: "about", g: "Pages", e: "👋", t: "About", s: "Who Yarden is, in short", w: "about background bio", u: base + "about.html" },
-    { id: "writing", g: "Pages", e: "✍️", t: "Writing", s: "Posts on UX and product, in Hebrew", w: "writing posts blog linkedin thoughts", u: base + "writing.html" },
-    { id: "archive", g: "Pages", e: "💬", t: "Archive", s: "Side projects and old work, as a chat", w: "archive side projects logos marketing foly reporto dazn ivory", u: base + "archive.html" },
-    { id: "books", g: "Pages", e: "📚", t: "Books", s: "The books on my shelf", w: "books reading shelf library read", u: base + "books.html" },
-    { id: "projects", g: "Pages", e: "🗂️", t: "Projects", s: "Selected case studies", w: "projects work case studies portfolio", u: base + "projects.html" },
-    { g: "Case studies", e: "🐦", t: "Hummingbird", s: "Legacy platform", w: "case study", u: base + "work/hummingbird.html" },
-    { g: "Case studies", e: "🎨", t: "Retina UI", s: "Design system", w: "case study", u: base + "work/retina.html" },
-    { g: "Case studies", e: "⚙️", t: "Scenarios", s: "Automation framework", w: "case study", u: base + "work/scenarios.html" },
-    { g: "Case studies", e: "⌨️", t: "K70M keypad", s: "Hardware interface", w: "case study", u: base + "work/k70m.html" },
-    { g: "Case studies", e: "🧠", t: "FACTS", s: "Growth & retention", w: "case study app", u: base + "work/facts.html" },
+    { id: "home", g: "Pages", e: "🏠", t: "Home", s: "Back to the widgets", w: "home start", u: base || "./" },
+    { id: "about", g: "Pages", e: "👋", t: "About", s: "Who Yarden is, in short", w: "about background bio", u: base + "about" },
+    { id: "writing", g: "Pages", e: "✍️", t: "Writing", s: "Posts on UX and product, in Hebrew", w: "writing posts blog linkedin thoughts", u: base + "writing" },
+    { id: "archive", g: "Pages", e: "💬", t: "Archive", s: "Side projects and old work, as a chat", w: "archive side projects logos marketing foly reporto dazn ivory", u: base + "archive" },
+    { id: "books", g: "Pages", e: "📚", t: "Books", s: "The books on my shelf", w: "books reading shelf library read", u: base + "books" },
+    { id: "projects", g: "Pages", e: "🗂️", t: "Projects", s: "Selected case studies", w: "projects work case studies portfolio", u: base + "projects" },
+    { g: "Case studies", e: "🐦", t: "Hummingbird", s: "Legacy platform", w: "case study", u: base + "work/hummingbird" },
+    { g: "Case studies", e: "🎨", t: "Retina UI", s: "Design system", w: "case study", u: base + "work/retina" },
+    { g: "Case studies", e: "⚙️", t: "Scenarios", s: "Automation framework", w: "case study", u: base + "work/scenarios" },
+    { g: "Case studies", e: "⌨️", t: "K70M keypad", s: "Hardware interface", w: "case study", u: base + "work/k70m" },
+    { g: "Case studies", e: "🧠", t: "FACTS", s: "Growth & retention", w: "case study app", u: base + "work/facts" },
     { id: "cv", g: "Links", e: "📄", t: "Download CV", s: "PDF", a: "Open PDF", w: "cv resume pdf", u: cfg.cv, x: true },
     { id: "linkedin", g: "Links", e: "💼", t: "LinkedIn", s: "Posts and profile", a: "Open linkedin.com", w: "linkedin posts profile writing", u: cfg.linkedin, x: true }
   ];
@@ -361,9 +361,9 @@
 (function () {
   "use strict";
   var NAME = "cs-icon";
-  function page(u) { try { return new URL(u, location.href).pathname.replace(/\/index\.html$/, "/"); } catch (e) { return ""; } }
-  function isCase(p) { return /\/work\/[^/]+\.html$/.test(p); }
-  function isProjects(p) { return /\/projects\.html$/.test(p); }
+  function page(u) { try { return new URL(u, location.href).pathname.replace(/\/index(\.html)?$/, "/").replace(/\.html$/, ""); } catch (e) { return ""; } }
+  function isCase(p) { return /\/work\/[^/]+$/.test(p); }
+  function isProjects(p) { return /\/projects$/.test(p); }
   function isHome(p) { return /\/$/.test(p); }
   // The icon on this page that stands for the case study at path p
   function iconFor(p) {
@@ -394,7 +394,7 @@
     try { if (document.referrer && new URL(document.referrer).origin === location.origin) from = page(document.referrer); } catch (e) {}
     try { if (from) sessionStorage.setItem("yz-case-from:" + page(location.href), isHome(from) ? "home" : "other"); else from = sessionStorage.getItem("yz-case-from:" + page(location.href)) === "home" ? "/" : ""; } catch (e) {}
     if (!isHome(from)) return;
-    back.setAttribute("href", "../index.html");
+    back.setAttribute("href", "../");
     var label = back.lastChild;
     if (label && label.nodeType === 3) label.textContent = "Home";
   })();

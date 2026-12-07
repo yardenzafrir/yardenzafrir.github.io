@@ -28,8 +28,8 @@
   <script>addEventListener("pagereveal",function(e){window.yzReveal=e.viewTransition?e.viewTransition.finished:null;});</script>
   <!-- Login splash: shown on a refresh or when arriving from outside the site (not when clicking Home), skipped when reduced motion is on -->
   <script>try{var nv=(performance.getEntriesByType("navigation")[0]||{}).type,inside=document.referrer.indexOf(location.origin)===0;if((nv==="reload"||(nv==="navigate"&&!inside))&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot");},6000);}}catch(e){}</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261217f">
-  <link rel="stylesheet" href="assets/home.css?v=20261217f">
+  <link rel="stylesheet" href="assets/styles.css?v=20261217g">
+  <link rel="stylesheet" href="assets/home.css?v=20261217g">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="f2e3b175-2dd4-4345-b2f9-295f8e3a5272"></script>
 </head>
 <body class="home" data-root="">
@@ -127,12 +127,12 @@
   <span class="visually-hidden" id="wstyle-live" aria-live="polite"></span>
 
   <nav class="topnav" aria-label="Main">
-    <a class="topnav-link is-active" href="index.html" aria-current="page">Home</a>
-    <a class="topnav-link" href="about.html">About</a>
-    <a class="topnav-link" href="projects.html">Projects</a>
-    <a class="topnav-link" href="writing.html">Writing</a>
-    <a class="topnav-link" href="archive.html">Archive</a>
-    <a class="topnav-link" href="about.html" data-email-link>Contact<span class="dot" aria-hidden="true"></span></a>
+    <a class="topnav-link is-active" href="./" aria-current="page">Home</a>
+    <a class="topnav-link" href="about">About</a>
+    <a class="topnav-link" href="projects">Projects</a>
+    <a class="topnav-link" href="writing">Writing</a>
+    <a class="topnav-link" href="archive">Archive</a>
+    <a class="topnav-link" href="about" data-email-link>Contact<span class="dot" aria-hidden="true"></span></a>
   </nav>
 
   <main class="page">
@@ -152,7 +152,7 @@
         <img class="avatar-pixel" src="assets/yarden-pixel.jpg" alt="">
         <img class="avatar-photo" src="assets/yarden-portrait.jpg" alt="Photo of Yarden">
         <!-- Always opens on the photo. Only when arriving straight from About with the pixel portrait showing does it open on the pixel art, so the portrait lands on the same picture -->
-        <script>try{var n=performance.getEntriesByType("navigation")[0];if(sessionStorage.getItem("yz-look")==="pixel"&&n&&n.type!=="reload"&&new RegExp("/about\\.html([?#]|$)").test(document.referrer))document.currentScript.parentNode.dataset.look="pixel";}catch(e){}</script>
+        <script>try{var n=performance.getEntriesByType("navigation")[0];if(sessionStorage.getItem("yz-look")==="pixel"&&n&&n.type!=="reload"&&new RegExp("/about(\\.html)?([?#]|$)").test(document.referrer))document.currentScript.parentNode.dataset.look="pixel";}catch(e){}</script>
         <div class="siri-shimmer" aria-hidden="true"></div>
         <div class="siri-glow" aria-hidden="true"><span class="siri-haze"></span></div>
         <div class="siri-bar" aria-hidden="true">
@@ -224,17 +224,17 @@
         <div class="sv-panel" role="tabpanel" id="sv-hm" aria-labelledby="sv-tab-hm" tabindex="0" hidden>
           <h3>I already do much of the product work from the design seat.</h3>
           <ul class="sv-list">
-            <li>Set success criteria before designing, then measured against them: <a href="work/facts.html">FACTS</a>.</li>
-            <li>Built the case for unglamorous investment and won it after several rejections: <a href="work/retina.html">Retina UI</a>.</li>
-            <li>Broke a stalled iteration loop by anchoring decisions in shared principles: <a href="work/hummingbird.html">Hummingbird</a>.</li>
+            <li>Set success criteria before designing, then measured against them: <a href="work/facts">FACTS</a>.</li>
+            <li>Built the case for unglamorous investment and won it after several rejections: <a href="work/retina">Retina UI</a>.</li>
+            <li>Broke a stalled iteration loop by anchoring decisions in shared principles: <a href="work/hummingbird">Hummingbird</a>.</li>
           </ul>
         </div>
         <div class="sv-panel" role="tabpanel" id="sv-eng" aria-labelledby="sv-tab-eng" tabindex="0" hidden>
           <h3>I design inside the constraints, not around them.</h3>
           <ul class="sv-list">
-            <li>Simplified the K70M interface to fit a cheaper, more limited code infrastructure: <a href="work/k70m.html">K70M</a>.</li>
-            <li>Documented every trigger, condition and action before designing screens: <a href="work/scenarios.html">Scenarios</a>.</li>
-            <li>Mapped foundation tokens to component tokens so design and code share one language: <a href="work/retina.html">Retina UI</a>.</li>
+            <li>Simplified the K70M interface to fit a cheaper, more limited code infrastructure: <a href="work/k70m">K70M</a>.</li>
+            <li>Documented every trigger, condition and action before designing screens: <a href="work/scenarios">Scenarios</a>.</li>
+            <li>Mapped foundation tokens to component tokens so design and code share one language: <a href="work/retina">Retina UI</a>.</li>
           </ul>
         </div>
       </section>
@@ -348,7 +348,7 @@ Always asking questions and trying to get to the source just so the customer wil
       </section>
 
       <!-- 12. Featured project: Hummingbird, in the same card as on the Projects page -->
-      <a class="tile tile--silicon tile--featured" data-id="silicon" href="work/hummingbird.html" aria-label="Featured project: Hummingbird case study">
+      <a class="tile tile--silicon tile--featured" data-id="silicon" href="work/hummingbird" aria-label="Featured project: Hummingbird case study">
         <span class="ft-text">
           <span class="ft-eyebrow">Featured project</span>
           <span class="ft-title">Modernizing a platform nobody dared to touch</span>
@@ -362,7 +362,7 @@ Always asking questions and trying to get to the source just so the customer wil
       </a>
 
       <!-- 13b. Timer: the Retina UI handoff time (moved from the old profile page) -->
-      <a class="tile tile--timer" data-id="timer" href="work/retina.html" aria-labelledby="tm-h tm-v tm-cs"><span class="visually-hidden" id="tm-cs">Retina UI case study</span>
+      <a class="tile tile--timer" data-id="timer" href="work/retina" aria-labelledby="tm-h tm-v tm-cs"><span class="visually-hidden" id="tm-cs">Retina UI case study</span>
         <span class="tile-head"><span class="hm-ic hm-ic--orange" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span id="tm-h">Timer</span></span>
         <span class="arrow arrow--fwd tm-arrow bk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <p class="tm-value" id="tm-v"><span class="visually-hidden">From about 5 hours to about 8 minutes: </span><span aria-hidden="true">~5h <span class="tm-to">→</span> ~8<span class="tm-unit">min</span></span></p>
@@ -376,7 +376,7 @@ Always asking questions and trying to get to the source just so the customer wil
       </a>
 
       <!-- 13c. Shortcuts: Scenarios in Quick Access (same layout as the Timer) -->
-      <a class="tile tile--timer tile--shortcuts" data-id="shortcuts" href="work/scenarios.html" aria-labelledby="sc-h sc-v sc-cs"><span class="visually-hidden" id="sc-cs">Scenarios case study</span>
+      <a class="tile tile--timer tile--shortcuts" data-id="shortcuts" href="work/scenarios" aria-labelledby="sc-h sc-v sc-cs"><span class="visually-hidden" id="sc-cs">Scenarios case study</span>
         <span class="tile-head"><span class="hm-ic hm-ic--shortcuts" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2 20.8 12 12 20.8 3.2 12Z" fill="rgba(255,255,255,.55)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" transform="translate(0 2.6) scale(1 .62) translate(0 6)"/><path d="M12 3.2 20.8 12 12 20.8 3.2 12Z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" transform="translate(0 -2.4) scale(1 .62) translate(0 6)"/></svg></span><span id="sc-h">Shortcuts</span></span>
         <span class="arrow arrow--fwd tm-arrow bk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <p class="tm-value sc-value" id="sc-v"><span class="visually-hidden">1 tap runs a full routine: </span><span aria-hidden="true">1 tap <span class="tm-to">→</span> <span class="sc-rest">a full routine</span></span></p>
@@ -634,10 +634,10 @@ Always asking questions and trying to get to the source just so the customer wil
             <div class="rm-list rm-list--p" data-list="p">
               <h3 class="rm-group">Product</h3>
               <ul>
-            <li class="rm-item rm-item--p"><button class="rm-row" type="button" aria-expanded="false" aria-controls="rm-d1" id="rm-t1"><span class="rm-ring" aria-hidden="true"></span><span class="rm-text"><span class="rm-title">Understand what users are already used to</span><span class="rm-meta">Every project</span></span><svg class="rm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></button><div class="rm-detail" id="rm-d1" role="region" aria-labelledby="rm-t1" hidden><p><b>Hummingbird.</b> A 30-year-old platform, modernized without breaking the workflows people relied on every day.</p><a href="work/hummingbird.html">Hummingbird case study <span aria-hidden="true">→</span></a></div></li>
-            <li class="rm-item rm-item--p"><button class="rm-row" type="button" aria-expanded="false" aria-controls="rm-d2" id="rm-t2"><span class="rm-ring" aria-hidden="true"></span><span class="rm-text"><span class="rm-title">Consider who else is affected by the decision</span><span class="rm-meta">Every project</span></span><svg class="rm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></button><div class="rm-detail" id="rm-d2" role="region" aria-labelledby="rm-t2" hidden><p><b>HD10M.</b> One camera, four roles: owners, master users, standard users and installers, each seeing and controlling something different.</p><a href="work/hd10m.html">HD10M case study <span aria-hidden="true">→</span></a></div></li>
-            <li class="rm-item rm-item--p"><button class="rm-row" type="button" aria-expanded="false" aria-controls="rm-d3" id="rm-t3"><span class="rm-ring" aria-hidden="true"></span><span class="rm-text"><span class="rm-title">Design for the device and its real-world context</span><span class="rm-meta">Every project</span></span><svg class="rm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></button><div class="rm-detail" id="rm-d3" role="region" aria-labelledby="rm-t3" hidden><p><b>K70M.</b> A wall keypad people glance at for a few seconds, sometimes in the dark, often under pressure.</p><a href="work/k70m.html">K70M case study <span aria-hidden="true">→</span></a></div></li>
-            <li class="rm-item rm-item--p"><button class="rm-row" type="button" aria-expanded="false" aria-controls="rm-d4" id="rm-t4"><span class="rm-ring" aria-hidden="true"></span><span class="rm-text"><span class="rm-title">Make sure the solution works as part of the wider ecosystem</span><span class="rm-meta">Every project</span></span><svg class="rm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></button><div class="rm-detail" id="rm-d4" role="region" aria-labelledby="rm-t4" hidden><p><b>Scenarios.</b> Automation built as a framework that future devices inherit, reachable across the product and Siri.</p><a href="work/scenarios.html">Scenarios case study <span aria-hidden="true">→</span></a></div></li>
+            <li class="rm-item rm-item--p"><button class="rm-row" type="button" aria-expanded="false" aria-controls="rm-d1" id="rm-t1"><span class="rm-ring" aria-hidden="true"></span><span class="rm-text"><span class="rm-title">Understand what users are already used to</span><span class="rm-meta">Every project</span></span><svg class="rm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></button><div class="rm-detail" id="rm-d1" role="region" aria-labelledby="rm-t1" hidden><p><b>Hummingbird.</b> A 30-year-old platform, modernized without breaking the workflows people relied on every day.</p><a href="work/hummingbird">Hummingbird case study <span aria-hidden="true">→</span></a></div></li>
+            <li class="rm-item rm-item--p"><button class="rm-row" type="button" aria-expanded="false" aria-controls="rm-d2" id="rm-t2"><span class="rm-ring" aria-hidden="true"></span><span class="rm-text"><span class="rm-title">Consider who else is affected by the decision</span><span class="rm-meta">Every project</span></span><svg class="rm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></button><div class="rm-detail" id="rm-d2" role="region" aria-labelledby="rm-t2" hidden><p><b>HD10M.</b> One camera, four roles: owners, master users, standard users and installers, each seeing and controlling something different.</p><a href="work/hd10m">HD10M case study <span aria-hidden="true">→</span></a></div></li>
+            <li class="rm-item rm-item--p"><button class="rm-row" type="button" aria-expanded="false" aria-controls="rm-d3" id="rm-t3"><span class="rm-ring" aria-hidden="true"></span><span class="rm-text"><span class="rm-title">Design for the device and its real-world context</span><span class="rm-meta">Every project</span></span><svg class="rm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></button><div class="rm-detail" id="rm-d3" role="region" aria-labelledby="rm-t3" hidden><p><b>K70M.</b> A wall keypad people glance at for a few seconds, sometimes in the dark, often under pressure.</p><a href="work/k70m">K70M case study <span aria-hidden="true">→</span></a></div></li>
+            <li class="rm-item rm-item--p"><button class="rm-row" type="button" aria-expanded="false" aria-controls="rm-d4" id="rm-t4"><span class="rm-ring" aria-hidden="true"></span><span class="rm-text"><span class="rm-title">Make sure the solution works as part of the wider ecosystem</span><span class="rm-meta">Every project</span></span><svg class="rm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></button><div class="rm-detail" id="rm-d4" role="region" aria-labelledby="rm-t4" hidden><p><b>Scenarios.</b> Automation built as a framework that future devices inherit, reachable across the product and Siri.</p><a href="work/scenarios">Scenarios case study <span aria-hidden="true">→</span></a></div></li>
               </ul>
             </div>
             <div class="rm-list rm-list--h" data-list="h">
@@ -667,7 +667,7 @@ Always asking questions and trying to get to the source just so the customer wil
       </section>
 
       <!-- 13. Books: three covers from the shelf (product, design, money); the full list is on books.html -->
-      <a class="tile tile--books" data-id="books" href="books.html" aria-labelledby="bk-h bk-all"><span class="visually-hidden" id="bk-all">See all books</span>
+      <a class="tile tile--books" data-id="books" href="books" aria-labelledby="bk-h bk-all"><span class="visually-hidden" id="bk-all">See all books</span>
         <span class="tile-head"><svg class="appicon" aria-hidden="true"><use href="#i-books"/></svg>Books</span>
         <span class="arrow arrow--fwd bk-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div class="bk-copy">
@@ -696,7 +696,7 @@ Always asking questions and trying to get to the source just so the customer wil
       <!-- 15. Live stats (real, local-only numbers for this browser) -->
       <section class="tile tile--stats" data-id="stats" aria-labelledby="st-h">
         <div class="st-head"><span class="tile-head"><span class="live-dot" aria-hidden="true"></span><span id="st-h">Live stats</span></span>
-          <a class="arrow arrow--fwd" href="about.html" aria-label="Go to About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <a class="arrow arrow--fwd" href="about" aria-label="Go to About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         <ul class="st-rows">
           <li><span><b>Your visits</b><small>All time</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-st="visits">1</b><em class="up" data-st="visits-b">first!</em></span></li>
           <li><span><b>Taps</b><small>This visit</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-st="taps">0</b><em class="flat" data-st="taps-b">tap away</em></span></li>
@@ -709,9 +709,9 @@ Always asking questions and trying to get to the source just so the customer wil
         <div class="st-head"><span class="tile-head"><svg class="appicon" aria-hidden="true"><use href="#i-claude"/></svg><span class="tk-name">Claude Code</span></span><div class="tk-seg" role="group" aria-label="Time range"><button type="button" data-tk-set="all" aria-pressed="true" aria-label="All time"><span class="tk-l">All time</span><span class="tk-s" aria-hidden="true">All</span></button><button type="button" data-tk-set="launch" aria-pressed="false" aria-label="Until the first launch"><span class="tk-l">To launch</span><span class="tk-s" aria-hidden="true">Launch</span></button></div></div>
         <h2 class="tk-title" id="tk-h">Tokens usage</h2>
         <ul class="st-rows">
-          <li><span><b>Total tokens</b><small data-v-all="Building this site" data-v-launch="Until the first launch">Building this site</small></span><span class="tk-bars" data-set="all" aria-hidden="true"><i style="--h:6%"></i><i style="--h:40%"></i><i style="--h:74%"></i><i style="--h:65%"></i><i style="--h:12%"></i><i style="--h:46%"></i><i style="--h:55%"></i><i style="--h:20%"></i><i style="--h:6%"></i><i style="--h:34%"></i><i style="--h:35%"></i><i style="--h:47%"></i><i style="--h:48%"></i><i style="--h:6%"></i><i style="--h:8%"></i><i style="--h:38%"></i><i style="--h:47%"></i><i style="--h:9%"></i><i style="--h:6%"></i><i style="--h:79%"></i><i style="--h:57%"></i><i style="--h:44%"></i><i style="--h:9%"></i><i style="--h:8%"></i><i style="--h:23%"></i><i style="--h:31%"></i><i style="--h:15%"></i><i style="--h:52%"></i><i style="--h:24%"></i><i style="--h:6%"></i><i style="--h:62%"></i><i style="--h:34%"></i><i style="--h:85%"></i><i style="--h:17%"></i><i style="--h:44%"></i><i style="--h:6%"></i><i style="--h:69%"></i><i style="--h:49%"></i><i style="--h:14%"></i><i style="--h:52%"></i><i style="--h:10%"></i><i style="--h:13%"></i><i style="--h:59%"></i><i style="--h:100%"></i><i style="--h:6%"></i><i style="--h:8%"></i><i style="--h:33%"></i><i style="--h:6%"></i><i style="--h:8%"></i><i style="--h:22%"></i><i style="--h:6%"></i><i style="--h:7%"></i><i style="--h:44%"></i><i style="--h:21%"></i></span><span class="tk-bars" data-set="launch" aria-hidden="true" hidden><i style="--h:6%"></i><i style="--h:54%"></i><i style="--h:100%"></i><i style="--h:88%"></i><i style="--h:17%"></i><i style="--h:62%"></i><i style="--h:74%"></i><i style="--h:27%"></i><i style="--h:6%"></i><i style="--h:47%"></i><i style="--h:48%"></i><i style="--h:64%"></i><i style="--h:65%"></i><i style="--h:6%"></i><i style="--h:10%"></i><i style="--h:52%"></i><i style="--h:64%"></i><i style="--h:13%"></i></span><span class="st-num"><b data-tk="1.095" data-tk-unit="B" data-v-all="1.095B" data-v-launch="378.6M">1.095B</b><em class="up" data-v-all="in 6 days" data-v-launch="in 2 days">in 6 days</em></span></li>
+          <li><span><b>Total tokens</b><small data-v-all="Building this site" data-v-launch="Until the first launch">Building this site</small></span><span class="tk-bars" data-set="all" aria-hidden="true"><i style="--h:6%"></i><i style="--h:40%"></i><i style="--h:74%"></i><i style="--h:65%"></i><i style="--h:12%"></i><i style="--h:46%"></i><i style="--h:55%"></i><i style="--h:20%"></i><i style="--h:6%"></i><i style="--h:34%"></i><i style="--h:35%"></i><i style="--h:47%"></i><i style="--h:48%"></i><i style="--h:6%"></i><i style="--h:8%"></i><i style="--h:38%"></i><i style="--h:47%"></i><i style="--h:9%"></i><i style="--h:6%"></i><i style="--h:79%"></i><i style="--h:57%"></i><i style="--h:44%"></i><i style="--h:9%"></i><i style="--h:8%"></i><i style="--h:23%"></i><i style="--h:31%"></i><i style="--h:15%"></i><i style="--h:52%"></i><i style="--h:24%"></i><i style="--h:6%"></i><i style="--h:62%"></i><i style="--h:34%"></i><i style="--h:85%"></i><i style="--h:17%"></i><i style="--h:44%"></i><i style="--h:6%"></i><i style="--h:69%"></i><i style="--h:49%"></i><i style="--h:14%"></i><i style="--h:52%"></i><i style="--h:10%"></i><i style="--h:13%"></i><i style="--h:59%"></i><i style="--h:100%"></i><i style="--h:6%"></i><i style="--h:8%"></i><i style="--h:33%"></i><i style="--h:6%"></i><i style="--h:8%"></i><i style="--h:22%"></i><i style="--h:6%"></i><i style="--h:7%"></i><i style="--h:44%"></i><i style="--h:30%"></i></span><span class="tk-bars" data-set="launch" aria-hidden="true" hidden><i style="--h:6%"></i><i style="--h:54%"></i><i style="--h:100%"></i><i style="--h:88%"></i><i style="--h:17%"></i><i style="--h:62%"></i><i style="--h:74%"></i><i style="--h:27%"></i><i style="--h:6%"></i><i style="--h:47%"></i><i style="--h:48%"></i><i style="--h:64%"></i><i style="--h:65%"></i><i style="--h:6%"></i><i style="--h:10%"></i><i style="--h:52%"></i><i style="--h:64%"></i><i style="--h:13%"></i></span><span class="st-num"><b data-tk="1.101" data-tk-unit="B" data-v-all="1.101B" data-v-launch="378.6M">1.101B</b><em class="up" data-v-all="in 6 days" data-v-launch="in 2 days">in 6 days</em></span></li>
           <li><span><b>Written by Claude</b><small>Code and copy</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-tk="3.5" data-tk-unit="M" data-v-all="3.5M" data-v-launch="1.4M">3.5M</b><em class="flat" data-v-all="0.3%" data-v-launch="0.4%">0.3%</em></span></li>
-          <li><span><b>Prompts</b><small>From me</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-tk="481" data-v-all="481" data-v-launch="147">481</b><em class="up" data-v-all="~80 a day" data-v-launch="~74 a day">~80 a day</em></span></li>
+          <li><span><b>Prompts</b><small>From me</small></span><span class="spark" aria-hidden="true"></span><span class="st-num"><b data-tk="484" data-v-all="484" data-v-launch="147">484</b><em class="up" data-v-all="~81 a day" data-v-launch="~74 a day">~81 a day</em></span></li>
         </ul>
       </section>
 
@@ -848,8 +848,8 @@ Always asking questions and trying to get to the source just so the customer wil
     </div>
   </dialog>
 
-  <script src="assets/config.js?v=20261217f"></script>
-  <script src="assets/main.js?v=20261217f"></script>
-  <script src="assets/home.js?v=20261217f"></script>
+  <script src="assets/config.js?v=20261217g"></script>
+  <script src="assets/main.js?v=20261217g"></script>
+  <script src="assets/home.js?v=20261217g"></script>
 </body>
 </html>

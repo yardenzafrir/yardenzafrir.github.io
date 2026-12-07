@@ -248,8 +248,8 @@
         { icon: '<img class="sw-fav" src="assets/apps/mobbin.png" alt="">', t: "Mobbin: real-world UI patterns", u: "mobbin.com", h: "https://mobbin.com/" },
         { icon: '<img class="sw-fav" src="assets/apps/excalidraw.png" alt="">', t: "Excalidraw: whiteboard sketches", u: "excalidraw.com", h: "https://excalidraw.com/" }] },
       files: { name: "Files", icon: '<svg class="appicon"><use href="#i-files"/></svg>', cards: [
-        { icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-pdf"/></svg>', t: "Yarden Zafrir – CV.pdf", u: "PDF document · opens in a new tab", h: cfg.cv || "about.html" },
-        { icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-folder"/></svg>', t: "Case studies", u: "5 items · product & design work", h: "projects.html" },
+        { icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-pdf"/></svg>', t: "Yarden Zafrir – CV.pdf", u: "PDF document · opens in a new tab", h: cfg.cv || "about" },
+        { icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-folder"/></svg>', t: "Case studies", u: "5 items · product & design work", h: "projects" },
         { icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-folder"/></svg>', t: "Design portfolio", u: "yardenzafrir.net", h: "https://yardenzafrir.net/" }] },
       podcasts: { name: "Spotify", icon: '<svg class="appicon"><use href="#i-spotify"/></svg>', cards: PODCASTS.length ? PODCASTS.map(function (p) {
         return { icon: '<img class="sw-fav sw-fav--cover" src="' + p.img + '" alt="">', t: p.t, u: p.u, h: p.h };
