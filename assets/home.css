@@ -2360,3 +2360,6 @@ div.fd-row { cursor: default; }
 .home .tile--tokens .tk-bars i, .home .tile--tokens .tk-bars i:nth-child(n) { display: block; flex: 1 0 2px; max-width: 5px; }
 /* phones: the chart keeps its own full-width line under the label and number */
 @media (max-width: 640px) { .home .tile--tokens .tk-bars { flex: 0 0 100%; } }
+
+/* Featured project: the line under the name sits on a dark glass bar, so it is white at reduced opacity */
+.home .grid > .tile--featured .fc-bar:not(.tm-bar) .fc-txt small { color: rgba(255, 255, 255, .6); opacity: 1; }
