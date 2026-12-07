@@ -8,8 +8,8 @@ body.home {
   --edge: transparent; --side: #efeff2; --hover: rgba(0,0,0,.06); --blue: #007aff; --select: #0071e3;
   --green: #34c759; --green-text: #1f9d47; --green-wash: rgba(52,199,89,.14); --red: #ff3b30;
   --radius: 32px; --pad: 32px; --gap: 16px;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  --font: "Google Sans Hebrew", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-display: "Google Sans Hebrew", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
   --fill: rgba(120,120,128,.12); --fill-2: rgba(120,120,128,.08); --tint: rgba(0,122,255,.12);
   margin: 0; background: var(--bg); color: var(--text); font-family: var(--font);
   font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; padding: 0;
@@ -658,7 +658,7 @@ div.sw-card { cursor: default; }
 /* Walking route, Apple Maps style: a dotted blue line, solid where Yarden has already walked */
 .fm-route { stroke: var(--walk); stroke-width: 8; stroke-dasharray: 0 15; opacity: .55; }
 .fm-walked { stroke: var(--walk); stroke-width: 7; opacity: .9; }
-.fm-text text { font: 700 17px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif; fill: var(--label); letter-spacing: .02em; paint-order: stroke; stroke: var(--land); stroke-width: 4px; }
+.fm-text text { font: 700 17px "Google Sans Hebrew", -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif; fill: var(--label); letter-spacing: .02em; paint-order: stroke; stroke: var(--land); stroke-width: 4px; }
 
 .fm-pin, .fm-dot { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s; }
 .tile--findmy.is-ready .fm-pin, .tile--findmy.is-ready .fm-dot { opacity: 1; }
@@ -1152,7 +1152,7 @@ button.msg:last-child { border-bottom: 0; }
 .tile--timer .tile-head, .tm-source { grid-column: 1 / -1; }
 .tm-desc { max-width: 30em; }
 .tm-arrow { position: absolute; top: calc(var(--pad) - 6px); right: calc(var(--pad) - 6px); }
-.tm-value { margin: 0; font-family: var(--font-display, inherit); font-size: clamp(40px, 4.4vw, 64px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--text); white-space: nowrap; }
+.tm-value { margin: 0; font-family: var(--font-display, "Google Sans Hebrew", inherit); font-size: clamp(40px, 4.4vw, 64px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--text); white-space: nowrap; }
 .tm-to { font-size: .5em; font-weight: 600; color: var(--muted); vertical-align: middle; }
 .tm-unit { font-size: .45em; font-weight: 600; letter-spacing: 0; color: var(--muted); }
 .tm-desc { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
@@ -1277,7 +1277,7 @@ a.tile--books { text-decoration: none; color: var(--text); }
 .edit-btn, .reset-btn {
   min-height: 40px; padding: 0 18px; gap: 7px;
   border: 0; border-radius: 999px;
-  font-family: var(--font-display, inherit); font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+  font-family: var(--font-display, "Google Sans Hebrew", inherit); font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
   color: var(--text);
   background: color-mix(in srgb, var(--tile) 62%, transparent);
   -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
@@ -1364,7 +1364,7 @@ a.tile--books { text-decoration: none; color: var(--text); }
   .nav-burger {
     display: inline-flex; align-items: center; gap: 12px; margin-left: auto; min-height: 44px; padding: 0 14px 0 16px;
     border: 0; border-radius: 999px; background: none; color: var(--text); cursor: pointer;
-    font: 600 16px/1 var(--font-display, inherit); letter-spacing: -0.01em;
+    font: 600 16px/1 var(--font-display, "Google Sans Hebrew", inherit); letter-spacing: -0.01em;
   }
   .nav-burger:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .nav-burger-icon { position: relative; display: block; width: 20px; height: 14px; }
@@ -1507,7 +1507,7 @@ html.boot { overflow: hidden; }
 html.boot .boot-screen { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; background: #d8482c; cursor: pointer; animation: boot-fallback 0s 6s forwards; }
 .boot-wall { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(1.06); transition: transform 3s cubic-bezier(.2, .8, .2, 1); }
 html.boot-in .boot-wall { transform: scale(1); }
-.boot-user { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; color: #fff; font-family: var(--font-display, Inter, system-ui, sans-serif); opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .6s ease, transform .7s cubic-bezier(.2, .9, .3, 1); }
+.boot-user { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; color: #fff; font-family: var(--font-display, "Google Sans Hebrew", Inter, system-ui, sans-serif); opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .6s ease, transform .7s cubic-bezier(.2, .9, .3, 1); }
 html.boot-in .boot-user { opacity: 1; transform: none; transition-delay: .15s; }
 .boot-avatar { width: clamp(112px, 12vw, 156px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 8px rgba(255, 255, 255, .18), 0 18px 40px rgba(80, 20, 0, .35); }
 .boot-name { margin: 4px 0 0; font-size: clamp(22px, 2vw, 27px); font-weight: 600; letter-spacing: -0.01em; text-shadow: 0 1px 12px rgba(80, 20, 0, .35); }
@@ -1773,7 +1773,7 @@ a.tile.tile--chess, a.tile.tile--duo { color: #fff; }
 @media (max-width: 640px) {
   html.boot .boot-screen { place-items: stretch; background: #3a0a1e url("boot-ios.jpg") center / cover no-repeat; }
   .boot-screen .boot-wall, .boot-screen .boot-user { display: none; }
-  .boot-ios { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; padding: calc(env(safe-area-inset-top, 0px) + 60px) 24px calc(env(safe-area-inset-bottom, 0px) + 10px); box-sizing: border-box; color: #fff; font-family: -apple-system, "SF Pro Display", var(--font-display, Inter), system-ui, sans-serif; text-shadow: 0 1px 16px rgba(40, 0, 10, .3); opacity: 0; transition: opacity .5s ease; }
+  .boot-ios { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; padding: calc(env(safe-area-inset-top, 0px) + 60px) 24px calc(env(safe-area-inset-bottom, 0px) + 10px); box-sizing: border-box; color: #fff; font-family: "Google Sans Hebrew", -apple-system, "SF Pro Display", var(--font-display, "Google Sans Hebrew", Inter), system-ui, sans-serif; text-shadow: 0 1px 16px rgba(40, 0, 10, .3); opacity: 0; transition: opacity .5s ease; }
   html.boot-in .boot-ios { opacity: 1; }
   .ios-lock { width: 20px; height: 24px; overflow: visible; filter: drop-shadow(0 1px 6px rgba(40, 0, 10, .3)); }
   .ios-lock-shackle { transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 17px 13px; }
@@ -1858,18 +1858,18 @@ a.tile.tile--chess, a.tile.tile--duo { color: #fff; }
 
 /* ---------- iOS widget style (Chess.com, Office hours, Spotify), from the approved mockup ---------- */
 /* Chess.com: app icon + name header, rounded bold rating, thin record bar */
-.tile--chess .chs-head { display: flex; align-items: center; gap: 8px; margin-bottom: auto; font: 600 12px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .62); }
+.tile--chess .chs-head { display: flex; align-items: center; gap: 8px; margin-bottom: auto; font: 600 12px/1 "Google Sans Hebrew", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .62); }
 .tile--chess .chs-logo { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 6px; background: #81b64c; }
 .tile--chess .chs-logo svg { width: 14px; height: 14px; fill: #fff; }
 .home .tile--chess .chs-pawn { display: none; }
 .home .tile--chess .chs-top { padding-right: 0; margin-top: 14px; }
 .home .tile--chess .chs-rating b { font: 700 clamp(44px, 4vw, 56px)/1 "SF Pro Rounded", ui-rounded, -apple-system, system-ui, sans-serif; letter-spacing: -0.02em; }
-.home .tile--chess .chs-rating small { margin-top: 4px; font: 500 12px/1.2 -apple-system, system-ui, sans-serif; color: rgba(255, 255, 255, .62); }
+.home .tile--chess .chs-rating small { margin-top: 4px; font: 500 12px/1.2 "Google Sans Hebrew", -apple-system, system-ui, sans-serif; color: rgba(255, 255, 255, .62); }
 .home .tile--chess .chs-bar { height: 4px; gap: 2px; border-radius: 2px; }
 .home .tile--chess .chs-bar .w { background: #81b64c; }
 .home .tile--chess .chs-bar .d { background: rgba(255, 255, 255, .4); }
 .home .tile--chess .chs-bar .l { background: #e2574c; }
-.home .tile--chess .chs-rate, .home .tile--chess .chs-legend, .home .tile--chess .chs-last { font-family: -apple-system, system-ui, sans-serif; font-size: 12px; color: rgba(255, 255, 255, .62); }
+.home .tile--chess .chs-rate, .home .tile--chess .chs-legend, .home .tile--chess .chs-last { font-family: "Google Sans Hebrew", -apple-system, system-ui, sans-serif; font-size: 12px; color: rgba(255, 255, 255, .62); }
 .home .tile--chess .chs-rate b, .home .tile--chess .chs-legend b { color: #fff; font-weight: 600; }
 @container (min-width: 440px) {
   .home .tile--chess .chs-body { grid-template-columns: minmax(0, 1fr); }
@@ -1880,30 +1880,30 @@ a.tile.tile--chess, a.tile.tile--duo { color: #fff; }
 .tile--office { --ch-red: #ff3b30; --ch-green: #34c759; --ch-green-text: #248a3d; --ch-green-wash: rgba(52, 199, 89, .14); --ch-bar: #c7c7cc; }
 :root[data-theme="dark"] .tile--office { --ch-red: #ff453a; --ch-green: #30d158; --ch-green-text: #30d158; --ch-green-wash: rgba(48, 209, 88, .16); --ch-bar: #48484a; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile--office { --ch-red: #ff453a; --ch-green: #30d158; --ch-green-text: #30d158; --ch-green-wash: rgba(48, 209, 88, .16); --ch-bar: #48484a; } }
-.home .tile--office .ch-weekday { font: 600 12px/1 -apple-system, system-ui, sans-serif; letter-spacing: .04em; color: var(--ch-red); }
+.home .tile--office .ch-weekday { font: 600 12px/1 "Google Sans Hebrew", -apple-system, system-ui, sans-serif; letter-spacing: .04em; color: var(--ch-red); }
 .home .tile--office .ch-date { font: 300 clamp(46px, 4.2vw, 58px)/1 -apple-system, system-ui, sans-serif; letter-spacing: -0.03em; margin-top: 2px; }
 .home .tile--office .ch-event { padding: 3px 8px 3px 12px; border-radius: 6px; }
 .home .tile--office .ch-event::before { left: 2px; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--ch-bar); }
 .home .tile--office .ch-event--open::before { background: var(--ch-green); }
-.home .tile--office .ch-title { font: 600 13px/1.25 -apple-system, system-ui, sans-serif; letter-spacing: -0.005em; }
-.home .tile--office .ch-time { font: 400 12px/1.25 -apple-system, system-ui, sans-serif; color: #8e8e93; }
+.home .tile--office .ch-title { font: 600 13px/1.25 "Google Sans Hebrew", -apple-system, system-ui, sans-serif; letter-spacing: -0.005em; }
+.home .tile--office .ch-time { font: 400 12px/1.25 "Google Sans Hebrew", -apple-system, system-ui, sans-serif; color: #8e8e93; }
 .home .tile--office .ch-event--booked .ch-title { color: #8e8e93; }
 .home .tile--office .ch-event--open .ch-time { color: var(--ch-green-text); font-weight: 500; }
-.home .tile--office .ch-foot { font: 500 11px/1.25 -apple-system, system-ui, sans-serif; color: #8e8e93; }
+.home .tile--office .ch-foot { font: 500 11px/1.25 "Google Sans Hebrew", -apple-system, system-ui, sans-serif; color: #8e8e93; }
 
 /* Spotify: always dark, fading from the playlist colour to Spotify black, white type, 8px rows */
 .home .tile--spotify { background: linear-gradient(180deg, var(--sp) 0%, color-mix(in srgb, var(--sp) 40%, #121212) 46%, #121212 100%); color: #fff; }
-.home .tile--spotify .tile-head { font: 600 13px/1 -apple-system, system-ui, sans-serif; }
-.home .tile--spotify .sp-open { font: 600 12px/1 -apple-system, system-ui, sans-serif; color: rgba(255, 255, 255, .8); }
-.home .tile--spotify .sp-meta small { font: 500 11px/1 -apple-system, system-ui, sans-serif; color: rgba(255, 255, 255, .62); }
-.home .tile--spotify .sp-name { font-family: -apple-system, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; }
-.home .tile--spotify .sp-meta > span { font: 500 12px/1.2 -apple-system, system-ui, sans-serif; color: rgba(255, 255, 255, .66); opacity: 1; }
+.home .tile--spotify .tile-head { font: 600 13px/1 "Google Sans Hebrew", -apple-system, system-ui, sans-serif; }
+.home .tile--spotify .sp-open { font: 600 12px/1 "Google Sans Hebrew", -apple-system, system-ui, sans-serif; color: rgba(255, 255, 255, .8); }
+.home .tile--spotify .sp-meta small { font: 500 11px/1 "Google Sans Hebrew", -apple-system, system-ui, sans-serif; color: rgba(255, 255, 255, .62); }
+.home .tile--spotify .sp-name { font-family: "Google Sans Hebrew", -apple-system, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+.home .tile--spotify .sp-meta > span { font: 500 12px/1.2 "Google Sans Hebrew", -apple-system, system-ui, sans-serif; color: rgba(255, 255, 255, .66); opacity: 1; }
 .home .tile--spotify .sp-meta > span b { color: rgba(255, 255, 255, .9); font-weight: 600; }
 .home .tile--spotify .sp-cover { border-radius: 8px; }
-.home .tile--spotify .sp-th { color: rgba(255, 255, 255, .5); border-bottom-color: rgba(255, 255, 255, .1); font-family: -apple-system, system-ui, sans-serif; }
+.home .tile--spotify .sp-th { color: rgba(255, 255, 255, .5); border-bottom-color: rgba(255, 255, 255, .1); font-family: "Google Sans Hebrew", -apple-system, system-ui, sans-serif; }
 .home .tile--spotify .sp-list button { padding: 7px 8px; border-radius: 8px; color: #fff; }
-.home .tile--spotify .sp-list b { font: 500 13px/1.2 -apple-system, system-ui, sans-serif; color: #fff; }
-.home .tile--spotify .sp-list small, .home .tile--spotify .sp-list .num, .home .tile--spotify .sp-list .cnt { color: rgba(255, 255, 255, .55); font-family: -apple-system, system-ui, sans-serif; }
+.home .tile--spotify .sp-list b { font: 500 13px/1.2 "Google Sans Hebrew", -apple-system, system-ui, sans-serif; color: #fff; }
+.home .tile--spotify .sp-list small, .home .tile--spotify .sp-list .num, .home .tile--spotify .sp-list .cnt { color: rgba(255, 255, 255, .55); font-family: "Google Sans Hebrew", -apple-system, system-ui, sans-serif; }
 .home .tile--spotify .sp-list .is-current { background: rgba(255, 255, 255, .08); }
 .home .tile--spotify .sp-list .is-current b, .home .tile--spotify .sp-list .is-current .num { color: #1ed760; }
 @media (hover: hover) and (pointer: fine) { .home .tile--spotify .sp-list button:hover { background: rgba(255, 255, 255, .06); } }
@@ -2019,7 +2019,7 @@ a.tile.tile--chess, a.tile.tile--duo { color: #fff; }
    system font, 13pt semibold header with a 22pt icon, rounded bold numbers, thin light numbers
    for temperature and dates, 12pt secondary text, 8pt inner radii, press to 0.97.
    ========================================================================== */
-body.home { --ios: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; --ios-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; --ios-round: "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+body.home { --ios: "Google Sans Hebrew", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; --ios-display: "Google Sans Hebrew", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; --ios-round: "Google Sans Hebrew", "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
 .home .grid > .tile { font-family: var(--ios); }
 
 /* Header: icon + app name, the same on every widget */

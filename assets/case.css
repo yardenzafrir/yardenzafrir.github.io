@@ -577,14 +577,14 @@ body.is-summary .cs-section ul.bullets--cards > li.detail { display: none; }
 
 /* This website: the Claude Code tokens widget, loaded live from the home page (light, like on Home) */
 .tk-live { --tile: #f7f7f9; --text: #000; --muted: rgba(60,60,67,.6); --line: rgba(60,60,67,.14); --outline: #d7d7dd; --hover: rgba(0,0,0,.06); --green-text: #1f9d47; --green-wash: rgba(52,199,89,.14);
-  width: min(340px, 100%); aspect-ratio: 1; margin: 0 auto; text-align: left; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  width: min(340px, 100%); aspect-ratio: 1; margin: 0 auto; text-align: left; font-family: "Google Sans Hebrew", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
 .tk-live > img { display: block; width: 100%; height: 100%; border-radius: 13.6%; }
 @supports (corner-shape: squircle) { .tk-live > img, .tk-live .tile { corner-shape: squircle; } }
 .tk-live .tile { box-sizing: border-box; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 24px; background: var(--tile); color: var(--text); border-radius: 13.6%; overflow: hidden; box-shadow: 0 30px 80px -40px rgba(80, 130, 255, .35); }
 .tk-live .st-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
 .tk-live .tile-head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: var(--text); }
 .tk-live .appicon { display: block; width: 20px; height: 20px; flex: none; filter: drop-shadow(0 .5px 1px rgba(0,0,0,.12)); }
-.tk-live .tk-title { margin: 2px 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; color: var(--text); }
+.tk-live .tk-title { margin: 2px 0; font-family: "Google Sans Hebrew", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; color: var(--text); }
 .tk-live .st-rows { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 .tk-live .st-rows li { display: flex; align-items: center; gap: 8px; padding: 7px 0; margin: 0; border-bottom: 1px solid var(--line); }
 .tk-live .st-rows li:last-child { border: 0; }
@@ -636,7 +636,7 @@ body.is-summary .cs-section ul.bullets--cards > li.detail { display: none; }
 @media (max-width: 640px) { .px-sheet { grid-template-columns: minmax(0, 1fr); padding: 12px; } .px-sheet__now { width: 70%; margin: 0 auto; } }
 
 /* Look-alike portfolio heroes: one mini browser window per "portfolio", all built from the same template */
-.clone { --a: #5b6cff; font-size: 10px; width: 28em; flex: none; border-radius: 1.4em; overflow: hidden; background: #fff; color: #1d1d1f; box-shadow: 0 1.4em 3em -1.6em rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .06); font-family: var(--font, system-ui); text-align: left; }
+.clone { --a: #5b6cff; font-size: 10px; width: 28em; flex: none; border-radius: 1.4em; overflow: hidden; background: #fff; color: #1d1d1f; box-shadow: 0 1.4em 3em -1.6em rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .06); font-family: var(--font, "Google Sans Hebrew", system-ui); text-align: left; }
 .clone__bar { display: flex; align-items: center; gap: .5em; padding: .8em 1em; background: #f2f2f4; }
 .clone__bar i { width: .8em; height: .8em; border-radius: 50%; background: #d4d4d8; }
 .clone__bar span { margin-left: .8em; flex: 1; padding: .25em .8em; border-radius: .6em; background: #fff; font-size: 1em; color: #8e8e93; }
@@ -653,7 +653,7 @@ body.is-summary .cs-section ul.bullets--cards > li.detail { display: none; }
 @media (max-width: 640px) { .clones-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; gap: 8px; } .clones-grid .clone { font-size: 4.6px; } .clones-grid .clone:nth-child(n + 7) { display: none; } }
 
 /* A Mac style desktop, drawn in HTML */
-.mac { --g: rgba(255, 255, 255, .55); position: relative; aspect-ratio: 16 / 10; width: 100%; overflow: hidden; border-radius: 18px; font-family: var(--font, system-ui); color: #1d1d1f; text-align: left;
+.mac { --g: rgba(255, 255, 255, .55); position: relative; aspect-ratio: 16 / 10; width: 100%; overflow: hidden; border-radius: 18px; font-family: var(--font, "Google Sans Hebrew", system-ui); color: #1d1d1f; text-align: left;
   background: radial-gradient(120% 90% at 15% 10%, #ffd7a8 0%, transparent 55%), radial-gradient(90% 80% at 90% 20%, #c9a8ff 0%, transparent 60%), radial-gradient(100% 90% at 60% 110%, #7aa7ff 0%, transparent 60%), #f4c6d6;
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 0, 0, .08); container-type: inline-size; }
 .mac__bar { display: flex; align-items: center; gap: 2.2cqw; height: 4.2cqw; padding: 0 2cqw; background: rgba(255, 255, 255, .45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 1.55cqw; }
@@ -690,7 +690,7 @@ body.is-summary .cs-section ul.bullets--cards > li.detail { display: none; }
 /* Mapping: a small, real-looking picture of each familiar part of a Mac above its name (drawn in HTML) */
 .os-map__row li { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 10px; }
 .os-map__label { font-weight: 600; }
-.osa { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 9px; container-type: inline-size; font-family: var(--font, system-ui); text-align: left; color: #fff;
+.osa { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 9px; container-type: inline-size; font-family: var(--font, "Google Sans Hebrew", system-ui); text-align: left; color: #fff;
   background: radial-gradient(90% 80% at 20% 15%, #ffcf9e, transparent 60%), radial-gradient(80% 80% at 90% 30%, #b28cff, transparent 60%), radial-gradient(90% 90% at 50% 110%, #4f86ff, transparent 65%), #f3a6c4;
   box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .1); }
 .osa i, .osa span, .osa small, .osa b, .osa img { display: block; }
@@ -762,7 +762,7 @@ body.is-summary .cs-section ul.bullets--cards > li.detail { display: none; }
 }
 
 /* Liquid glass vs solid: the same contact widget twice over a busy, colorful background */
-.gvs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6%; padding: 7% 7%; overflow: hidden; border-radius: 22px; background: #ffd9b0; font-family: var(--font, system-ui); text-align: center; container-type: inline-size; }
+.gvs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6%; padding: 7% 7%; overflow: hidden; border-radius: 22px; background: #ffd9b0; font-family: var(--font, "Google Sans Hebrew", system-ui); text-align: center; container-type: inline-size; }
 .gvs__bg i { position: absolute; border-radius: 50%; filter: blur(2px); }
 .gvs__bg i:nth-child(1) { left: -8%; top: -20%; width: 55%; aspect-ratio: 1; background: #ff7ab6; }
 .gvs__bg i:nth-child(2) { right: -10%; top: -10%; width: 50%; aspect-ratio: 1; background: #7aa7ff; }

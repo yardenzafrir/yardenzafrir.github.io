@@ -7,7 +7,7 @@
 .books-page { --bk-chip: var(--tile); --bk-chip-line: var(--line); --bk-chip-on: var(--text); --bk-chip-on-text: var(--bg, #fff); --bk-card: var(--tile); }
 .bs { max-width: 1400px; margin: 0 auto; padding: 110px 16px 24px; box-sizing: border-box; }
 .books-page a:focus-visible, .books-page button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-.books-page [lang="he"] { font-family: "Heebo", var(--font-display), sans-serif; }
+.books-page [lang="he"] { font-family: "Google Sans Hebrew", "Heebo", var(--font-display), sans-serif; }
 
 /* ---------- Header ---------- */
 .bs-head { max-width: 640px; margin-bottom: 20px; }
@@ -81,7 +81,7 @@
 .bs-card-author { margin: 0 0 24px; font-size: 15px; color: var(--body-text); }
 .bs-card-title[dir="rtl"], .bs-card-author[dir="rtl"] { align-self: stretch; text-align: right; }
 .bs-card-orig { margin: -14px 0 24px; font-size: 13px; color: var(--muted); }
-.bs-card-orig span { font-family: "Heebo", var(--font-display), sans-serif; unicode-bidi: isolate; }
+.bs-card-orig span { font-family: "Google Sans Hebrew", "Heebo", var(--font-display), sans-serif; unicode-bidi: isolate; }
 .home .bs-card-find { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding: 10px 18px; border-radius: 999px; background: var(--text); color: var(--bk-chip-on-text); font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .2s var(--ease-spring); }
 .home .bs-card-find:hover { transform: scale(1.03); }
 .bs-card-find svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
