@@ -36,7 +36,7 @@
     order.forEach(function (id) { var el = $('[data-id="' + id + '"]', grid); if (el) grid.appendChild(el); });
     DEFAULT_ORDER.forEach(function (id) { if (order.indexOf(id) < 0) grid.appendChild($('[data-id="' + id + '"]', grid)); });
   }
-  try { var saved = JSON.parse(store("yz-layout-v12") || "null"); if (Array.isArray(saved)) applyOrder(saved); } catch (e) {}
+  try { var saved = JSON.parse(store("yz-layout-v13") || "null"); if (Array.isArray(saved)) applyOrder(saved); } catch (e) {}
   $$(".tile", grid).forEach(function (t, i) { t.style.setProperty("--i", i); });
 
   /* ---------- Theme toggle sits inside the nav on phones ---------- */
@@ -255,41 +255,24 @@
         return { icon: '<img class="sw-fav sw-fav--cover" src="' + p.img + '" alt="">', t: p.t, u: p.u, h: p.h };
       }) : [{ icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-spotify"/></svg>', t: "Podcasts I listen to", u: "Coming soon", h: "" }] }
     };
-    var tile = $(".tile--switcher"), cards = $(".sw-cards", tile), dock = $(".sw-dock", tile);
-    var labelIcon = $(".sw-label-icon", tile), labelName = $(".sw-label-name", tile), label = $(".sw-label", tile);
-
-    // One panel per app, so switching is a simple class toggle (like the reference)
-    cards.innerHTML = Object.keys(APPS).map(function (key) {
-      return '<div class="sw-panel" data-app="' + key + '">' + APPS[key].cards.map(function (c, k) {
-        var ext = /^https?:/.test(c.h), tag = c.h ? "a" : "div";
-        return "<" + tag + ' class="sw-card" style="--k:' + k + '"' + (c.h ? ' href="' + esc(c.h) + '"' : "") + (ext ? ' target="_blank" rel="noopener"' : "") + ">" +
-          '<span class="sw-card-title">' + c.icon + '<span class="sw-card-text" dir="auto">' + esc(c.t) + "</span></span>" +
-          '<span class="sw-card-url">' + esc(c.u) + "</span></" + tag + ">";
-      }).join("") + "</div>";
-    }).join("");
-
-    function caret(btn) {
-      var r = btn.getBoundingClientRect(), base = cards.getBoundingClientRect();
-      tile.style.setProperty("--caret-x", (r.left + r.width / 2 - base.left) + "px");
-    }
-    function show(key, btn, animate) {
+    // Finder: the sidebar picks an app, the list shows its items (name and where it lives)
+    var tile = $(".tile--switcher"), rows = $(".fd-rows", tile), side = $(".fd-apps", tile);
+    var title = $(".fd-title", tile), count = $(".fd-count", tile);
+    function show(key, animate) {
       var a = APPS[key];
-      $$(".sw-panel", cards).forEach(function (p) { p.classList.toggle("is-active", p.dataset.app === key); });
-      var active = $('.sw-panel[data-app="' + key + '"]', cards); if (active) active.scrollLeft = 0;
-      labelIcon.innerHTML = a.icon; labelName.textContent = a.name;
-      if (animate && !reduce) {
-        label.classList.remove("is-swapping"); void label.offsetWidth; label.classList.add("is-swapping");
-        btn.classList.remove("is-launching"); void btn.offsetWidth; btn.classList.add("is-launching");
-      }
-      caret(btn);
+      rows.innerHTML = a.cards.map(function (c, k) {
+        var ext = /^https?:/.test(c.h), tag = c.h ? "a" : "div";
+        return "<" + tag + ' class="fd-row" style="--k:' + k + '"' + (c.h ? ' href="' + esc(c.h) + '"' : "") + (ext ? ' target="_blank" rel="noopener"' : "") + ">" +
+          '<span class="fd-name">' + c.icon + '<span class="fd-text" dir="auto">' + esc(c.t) + "</span></span>" +
+          '<span class="fd-where">' + esc(c.u) + "</span></" + tag + ">";
+      }).join("");
+      rows.classList.toggle("is-in", !!animate && !reduce);
+      rows.setAttribute("aria-label", a.name);
+      title.textContent = a.name;
+      count.textContent = a.cards.length + (a.cards.length === 1 ? " item" : " items");
     }
-    var first = true;
-    roving(dock, function (tab) { show(tab.dataset.app, tab, !first); first = false; });
-    // roving() only calls back on interaction, so draw the first state now
-    show("linkedin", $('.sw-app[data-app="linkedin"]', dock), false);
-    first = false;
-    $$(".sw-app", dock).forEach(function (b) { b.addEventListener("animationend", function () { b.classList.remove("is-launching"); }); });
-    window.addEventListener("resize", function () { var b = $(".sw-app.is-active", dock); if (b) caret(b); });
+    roving(side, function (tab) { show(tab.dataset.app, true); });
+    show("linkedin", false);
   })();
 
   /* ---------- 5. Mail ---------- */
@@ -997,7 +980,7 @@
     var btn = $(".edit-btn"), reset = $(".reset-btn"), hint = $(".edit-hint"), picked = null;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     var d = null, justDragged = false, raf = 0;
-    function save() { store("yz-layout-v12", JSON.stringify($$(".tile", grid).map(function (t) { return t.dataset.id; }))); }
+    function save() { store("yz-layout-v13", JSON.stringify($$(".tile", grid).map(function (t) { return t.dataset.id; }))); }
     function editing() { return grid.classList.contains("is-editing"); }
     function unpick() { if (picked) { picked.classList.remove("is-picked"); picked = null; } }
     btn.addEventListener("click", function () {
@@ -1364,4 +1347,93 @@
       }
     }).catch(function () {});
   }
+})();
+
+/* ---------- Press response (every widget that opens something, plus Office hours and Spotify) ----------
+   The tile shrinks to .97 the moment a finger or mouse goes down, and springs back on release. */
+(function () {
+  "use strict";
+  var grid = document.getElementById("grid");
+  if (!grid) return;
+  grid.querySelectorAll(':scope > a.tile, :scope > button.tile, :scope > [data-id="office"], :scope > [data-id="spotify"]').forEach(function (t) {
+    t.addEventListener("pointerdown", function (e) {
+      if (!e.isPrimary || grid.classList.contains("is-editing") || e.target.closest(".tile a:not(.tile), .tile button")) return;
+      t.classList.add("is-pressed");
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { t.addEventListener(ev, function () { t.classList.remove("is-pressed"); }); });
+  });
+})();
+
+/* ---------- Widget style: Full-color, Clear, Tinted (cycles; Tinted opens a hue picker) ---------- */
+(function () {
+  "use strict";
+  var root = document.documentElement, btn = document.querySelector("[data-wstyle-toggle]");
+  var pop = document.getElementById("wstyle-pop"), hue = document.getElementById("wstyle-hue"), live = document.getElementById("wstyle-live");
+  if (!btn || !pop || !hue) return;
+  var MODES = ["full", "clear", "tinted"], NAMES = { full: "Full-color", clear: "Clear", tinted: "Tinted" };
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function mode() { return root.getAttribute("data-wstyle") || "full"; }
+  var h = parseInt(getComputedStyle(root).getPropertyValue("--tint-h"), 10);
+  if (!(h >= 0 && h < 360)) h = 285;
+  hue.value = h; root.style.setProperty("--tint-h", h);
+
+  function label() {
+    var m = mode(), next = MODES[(MODES.indexOf(m) + 1) % 3];
+    btn.setAttribute("aria-label", "Widget style: " + NAMES[m] + ". Switch to " + NAMES[next]);
+    btn.setAttribute("aria-expanded", pop.hidden ? "false" : "true");
+  }
+  function place() {
+    var r = btn.getBoundingClientRect(), w = pop.offsetWidth || 240;
+    var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12);
+    pop.style.left = left + "px"; pop.style.top = (r.bottom + 10) + "px";
+  }
+  function openPop(open) {
+    pop.hidden = !open;
+    if (open) { place(); }
+    label();
+  }
+  function set(m) {
+    if (m === "full") root.removeAttribute("data-wstyle"); else root.setAttribute("data-wstyle", m);
+    store("yz-wstyle", m === "full" ? null : m);
+    openPop(m === "tinted");
+    label();
+    if (live) live.textContent = "Widgets: " + NAMES[m];
+  }
+  btn.addEventListener("click", function () { set(MODES[(MODES.indexOf(mode()) + 1) % 3]); });
+  hue.addEventListener("input", function () { root.style.setProperty("--tint-h", hue.value); store("yz-wtint", hue.value); });
+  document.addEventListener("pointerdown", function (e) { if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) openPop(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) { openPop(false); btn.focus(); } });
+  addEventListener("resize", function () { if (!pop.hidden) place(); });
+  addEventListener("scroll", function () { if (!pop.hidden) place(); }, { passive: true });
+
+  // phones: sit inside the bar right after the theme button (main.js moves that one)
+  var nav = document.querySelector(".topnav"), theme = document.querySelector("[data-theme-toggle]"), mq = matchMedia("(max-width: 640px)");
+  function dock() {
+    if (!nav || !theme) return;
+    if (theme.parentNode === nav) { if (btn.previousSibling !== theme) nav.insertBefore(btn, theme.nextSibling); btn.classList.add("in-nav"); }
+    else { if (btn.parentNode === nav) document.body.insertBefore(btn, nav); btn.classList.remove("in-nav"); }
+    if (!pop.hidden) place();
+  }
+  dock();
+  mq.addEventListener ? mq.addEventListener("change", dock) : mq.addListener(dock);
+  label();
+})();
+
+/* ---------- Liquid glass rim: the highlight follows the pointer around the card's edge ---------- */
+(function () {
+  "use strict";
+  var grid = document.getElementById("grid");
+  if (!grid || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  grid.querySelectorAll(":scope > .tile").forEach(function (t) {
+    var rim = document.createElement("span");
+    rim.className = "glass-rim"; rim.setAttribute("aria-hidden", "true");
+    t.appendChild(rim);
+    var raf = 0, x = 0, y = 0;
+    t.addEventListener("pointermove", function (e) {
+      if (still.matches || !document.documentElement.hasAttribute("data-wstyle")) return;
+      var r = t.getBoundingClientRect(); x = e.clientX - r.left; y = e.clientY - r.top;
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; t.style.setProperty("--mx", x + "px"); t.style.setProperty("--my", y + "px"); });
+    });
+  });
 })();

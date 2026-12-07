@@ -1820,3 +1820,533 @@ a.tile.tile--chess, a.tile.tile--duo { color: #fff; }
   to { transform: rotateX(0deg) rotateY(540deg); }
 }
 @keyframes fid-pop { 50% { transform: scale(1.07); } }
+
+/* ---------- Widget polish (Chess.com, Office hours, Spotify) ---------- */
+:root { --wo-ease: cubic-bezier(0.23, 1, 0.32, 1); }
+.home .grid > .tile--chess, .home .grid > .tile--office, .home .grid > .tile--spotify { transition: transform 160ms var(--wo-ease), box-shadow .3s var(--wo-ease); }
+.home .grid > .tile.is-pressed { transform: scale(.97); }
+/* Type: tight tracking on big glance numbers, a touch looser on small labels */
+.tile--chess .chs-rating b { letter-spacing: -0.03em; }
+.tile--spotify .tile-head { letter-spacing: 0.01em; }
+/* Accessibility settings */
+@media (prefers-reduced-motion: reduce) { .home .grid > .tile--chess, .home .grid > .tile--office, .home .grid > .tile--spotify { transition: none; } .home .grid > .tile.is-pressed { transform: none; opacity: .85; } }
+@media (prefers-reduced-transparency: reduce) { .topnav, .theme-toggle { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
+/* Phones: no gray tap flash, no double-tap wait, no text selection on long press (mobile-native) */
+.tile--chess, .tile--office, .tile--spotify { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.tile--chess { -webkit-user-select: none; user-select: none; }
+@media (prefers-contrast: more) { .home .grid > .tile { outline: 1.5px solid var(--text); outline-offset: -1.5px; } }
+/* Hover only where a real pointer can hover; on touch, hover styles stick after a tap (mobile-native) */
+@media (hover: none), (pointer: coarse) {
+  .tile--office:hover { transform: none; box-shadow: none; }
+  .tile--office:hover .ch-event--open, .ch-event--open:has(:focus-visible) { transform: none; box-shadow: none; }
+  .tile--office:hover .ch-event--booked { opacity: 1; }
+  .tile--office:hover .ch-event--open:not(.is-open):not(.is-sent) .ch-status { opacity: 1; transform: none; }
+  .tile--office:hover .ch-event--open:not(.is-open):not(.is-sent) .ch-cta { opacity: 0; transform: translateY(4px); }
+  .tile--chess:hover .arrow { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .22); }
+  .tile--chess:hover .chs-pawn { transform: rotate(-8deg); }
+  .tile--chess:hover .chs-play { background: #81b64c; }
+  .sp-play:hover { transform: none; }
+  .sp-list button:hover { background: none; }
+}
+/* Press feedback on the controls inside, the same 160ms ease-out as the tiles */
+.sp-play, .sp-ctrls button, .sp-list button, .ch-day { transition: transform 160ms var(--wo-ease), background .2s; }
+.home .sp-play:active, .home .sp-ctrls button:active, .home .sp-list button:active, .home .ch-day:active { transform: scale(.94); opacity: 1; }
+/* Numbers that change keep their width */
+.sp-list .cnt, .sp-list .num, .ch-day-num, .ch-date, .chs-legend b, .chs-rate b { font-variant-numeric: tabular-nums; }
+.ch-date { letter-spacing: -0.03em; }
+@media (prefers-reduced-motion: reduce) { .home .sp-play:active, .home .sp-ctrls button:active, .home .sp-list button:active, .home .ch-day:active { transform: none; opacity: .7; } }
+
+/* ---------- iOS widget style (Chess.com, Office hours, Spotify), from the approved mockup ---------- */
+/* Chess.com: app icon + name header, rounded bold rating, thin record bar */
+.tile--chess .chs-head { display: flex; align-items: center; gap: 8px; margin-bottom: auto; font: 600 12px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .62); }
+.tile--chess .chs-logo { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 6px; background: #81b64c; }
+.tile--chess .chs-logo svg { width: 14px; height: 14px; fill: #fff; }
+.home .tile--chess .chs-pawn { display: none; }
+.home .tile--chess .chs-top { padding-right: 0; margin-top: 14px; }
+.home .tile--chess .chs-rating b { font: 700 clamp(44px, 4vw, 56px)/1 "SF Pro Rounded", ui-rounded, -apple-system, system-ui, sans-serif; letter-spacing: -0.02em; }
+.home .tile--chess .chs-rating small { margin-top: 4px; font: 500 12px/1.2 -apple-system, system-ui, sans-serif; color: rgba(255, 255, 255, .62); }
+.home .tile--chess .chs-bar { height: 4px; gap: 2px; border-radius: 2px; }
+.home .tile--chess .chs-bar .w { background: #81b64c; }
+.home .tile--chess .chs-bar .d { background: rgba(255, 255, 255, .4); }
+.home .tile--chess .chs-bar .l { background: #e2574c; }
+.home .tile--chess .chs-rate, .home .tile--chess .chs-legend, .home .tile--chess .chs-last { font-family: -apple-system, system-ui, sans-serif; font-size: 12px; color: rgba(255, 255, 255, .62); }
+.home .tile--chess .chs-rate b, .home .tile--chess .chs-legend b { color: #fff; font-weight: 600; }
+@container (min-width: 440px) {
+  .home .tile--chess .chs-body { grid-template-columns: minmax(0, 1fr); }
+  .home .tile--chess .chs-rating, .home .tile--chess .chs-play, .home .tile--chess .chs-week, .home .tile--chess .chs-last, .home .tile--chess .chs-record { grid-column: 1; }
+}
+
+/* Office hours: Apple Calendar's red weekday, thin date, grey bars for booked, green for the open slot */
+.tile--office { --ch-red: #ff3b30; --ch-green: #34c759; --ch-green-text: #248a3d; --ch-green-wash: rgba(52, 199, 89, .14); --ch-bar: #c7c7cc; }
+:root[data-theme="dark"] .tile--office { --ch-red: #ff453a; --ch-green: #30d158; --ch-green-text: #30d158; --ch-green-wash: rgba(48, 209, 88, .16); --ch-bar: #48484a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile--office { --ch-red: #ff453a; --ch-green: #30d158; --ch-green-text: #30d158; --ch-green-wash: rgba(48, 209, 88, .16); --ch-bar: #48484a; } }
+.home .tile--office .ch-weekday { font: 600 12px/1 -apple-system, system-ui, sans-serif; letter-spacing: .04em; color: var(--ch-red); }
+.home .tile--office .ch-date { font: 300 clamp(46px, 4.2vw, 58px)/1 -apple-system, system-ui, sans-serif; letter-spacing: -0.03em; margin-top: 2px; }
+.home .tile--office .ch-event { padding: 3px 8px 3px 12px; border-radius: 6px; }
+.home .tile--office .ch-event::before { left: 2px; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--ch-bar); }
+.home .tile--office .ch-event--open::before { background: var(--ch-green); }
+.home .tile--office .ch-title { font: 600 13px/1.25 -apple-system, system-ui, sans-serif; letter-spacing: -0.005em; }
+.home .tile--office .ch-time { font: 400 12px/1.25 -apple-system, system-ui, sans-serif; color: #8e8e93; }
+.home .tile--office .ch-event--booked .ch-title { color: #8e8e93; }
+.home .tile--office .ch-event--open .ch-time { color: var(--ch-green-text); font-weight: 500; }
+.home .tile--office .ch-foot { font: 500 11px/1.25 -apple-system, system-ui, sans-serif; color: #8e8e93; }
+
+/* Spotify: always dark, fading from the playlist colour to Spotify black, white type, 8px rows */
+.home .tile--spotify { background: linear-gradient(180deg, var(--sp) 0%, color-mix(in srgb, var(--sp) 40%, #121212) 46%, #121212 100%); color: #fff; }
+.home .tile--spotify .tile-head { font: 600 13px/1 -apple-system, system-ui, sans-serif; }
+.home .tile--spotify .sp-open { font: 600 12px/1 -apple-system, system-ui, sans-serif; color: rgba(255, 255, 255, .8); }
+.home .tile--spotify .sp-meta small { font: 500 11px/1 -apple-system, system-ui, sans-serif; color: rgba(255, 255, 255, .62); }
+.home .tile--spotify .sp-name { font-family: -apple-system, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+.home .tile--spotify .sp-meta > span { font: 500 12px/1.2 -apple-system, system-ui, sans-serif; color: rgba(255, 255, 255, .66); opacity: 1; }
+.home .tile--spotify .sp-meta > span b { color: rgba(255, 255, 255, .9); font-weight: 600; }
+.home .tile--spotify .sp-cover { border-radius: 8px; }
+.home .tile--spotify .sp-th { color: rgba(255, 255, 255, .5); border-bottom-color: rgba(255, 255, 255, .1); font-family: -apple-system, system-ui, sans-serif; }
+.home .tile--spotify .sp-list button { padding: 7px 8px; border-radius: 8px; color: #fff; }
+.home .tile--spotify .sp-list b { font: 500 13px/1.2 -apple-system, system-ui, sans-serif; color: #fff; }
+.home .tile--spotify .sp-list small, .home .tile--spotify .sp-list .num, .home .tile--spotify .sp-list .cnt { color: rgba(255, 255, 255, .55); font-family: -apple-system, system-ui, sans-serif; }
+.home .tile--spotify .sp-list .is-current { background: rgba(255, 255, 255, .08); }
+.home .tile--spotify .sp-list .is-current b, .home .tile--spotify .sp-list .is-current .num { color: #1ed760; }
+@media (hover: hover) and (pointer: fine) { .home .tile--spotify .sp-list button:hover { background: rgba(255, 255, 255, .06); } }
+
+/* Spotify mini player: one line, small cover, on every width */
+.home .tile--spotify .sp-now > span:last-child { min-width: 0; flex: 1; }
+.home .tile--spotify .sp-now b, .home .tile--spotify .sp-now small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home .tile--spotify .sp-cover--sm { width: 40px; height: 40px; flex: none; }
+
+/* ==========================================================================
+   Widget style: Full-color (default), Clear, Tinted. Set on <html data-wstyle>, hue in --tint-h.
+   ========================================================================== */
+:root { --tint-h: 285; }
+.wstyle-toggle {
+  position: fixed; top: 28px; left: 76px; z-index: 20; width: 42px; height: 42px;
+  display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+  background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 10px -5px rgba(0,0,0,.1); color: var(--text); cursor: pointer;
+  transition: transform 160ms var(--wo-ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.wstyle-toggle:active { transform: scale(.94); }
+.wstyle-toggle svg rect { fill: currentColor; stroke: none; transition: fill .2s, stroke .2s; }
+.wstyle-toggle svg rect:nth-child(1) { fill: #34c759; }
+.wstyle-toggle svg rect:nth-child(2) { fill: #0a84ff; }
+.wstyle-toggle svg rect:nth-child(3) { fill: #ff9f0a; }
+.wstyle-toggle svg rect:nth-child(4) { fill: #ff375f; }
+:root[data-wstyle="clear"] .wstyle-toggle svg rect { fill: color-mix(in srgb, currentColor 14%, transparent); stroke: currentColor; stroke-width: 1.6; }
+:root[data-wstyle="tinted"] .wstyle-toggle svg rect { fill: hsl(var(--tint-h) 62% 62%); }
+:root[data-theme="dark"] .wstyle-toggle:not(.in-nav) { background: rgba(30,30,32,.94); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wstyle-toggle:not(.in-nav) { background: rgba(30,30,32,.94); } }
+@media (max-width: 640px) {
+  .wstyle-toggle { width: 34px; height: 34px; }
+  .wstyle-toggle:not(.in-nav) { top: 20px; left: 52px; }
+  .wstyle-toggle.in-nav { position: static; width: 44px; height: 44px; margin: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; flex: none; }
+  .wstyle-toggle svg { width: 18px; height: 18px; }
+}
+@media (max-width: 430px) { .wstyle-toggle.in-nav { width: 36px; } }
+
+/* Tint picker */
+.wstyle-pop {
+  position: fixed; z-index: 30; width: 240px; box-sizing: border-box; padding: 14px 16px 16px;
+  background: var(--glass); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 18px 40px -12px rgba(0,0,0,.35); color: var(--text);
+  transform-origin: top center; animation: wstyle-pop-in 220ms var(--wo-ease) both;
+}
+.wstyle-pop[hidden] { display: none; }
+@keyframes wstyle-pop-in { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+.wstyle-pop__label { display: block; margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+.wstyle-hue {
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 28px; margin: 0; background: none; cursor: pointer; touch-action: none;
+}
+.wstyle-hue::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, hsl(0 70% 58%), hsl(60 70% 58%), hsl(120 70% 50%), hsl(180 70% 50%), hsl(240 70% 62%), hsl(300 70% 60%), hsl(359 70% 58%)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.wstyle-hue::-moz-range-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, hsl(0 70% 58%), hsl(60 70% 58%), hsl(120 70% 50%), hsl(180 70% 50%), hsl(240 70% 62%), hsl(300 70% 60%), hsl(359 70% 58%)); }
+.wstyle-hue::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -7px; border-radius: 50%; background: hsl(var(--tint-h) 62% 58%); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.wstyle-hue::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: hsl(var(--tint-h) 62% 58%); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.wstyle-hue:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 8px; }
+
+/* Wallpaper: glass needs something behind it */
+:root[data-wstyle="clear"] body.home {
+  --wp-a: #8ea3d6; --wp-b: #b892c9; --wp-c: #6c9db5; --wp-base: #7f86b0;
+}
+:root[data-wstyle="tinted"] body.home {
+  --wp-a: hsl(var(--tint-h) 34% 66%); --wp-b: hsl(calc(var(--tint-h) + 28) 30% 56%); --wp-c: hsl(calc(var(--tint-h) - 24) 30% 52%); --wp-base: hsl(var(--tint-h) 22% 58%);
+}
+:root[data-theme="dark"][data-wstyle="clear"] body.home { --wp-a: #2b3a6b; --wp-b: #4a2f5e; --wp-c: #1d4b58; --wp-base: #15151d; }
+:root[data-theme="dark"][data-wstyle="tinted"] body.home { --wp-a: hsl(var(--tint-h) 34% 26%); --wp-b: hsl(calc(var(--tint-h) + 28) 30% 20%); --wp-c: hsl(calc(var(--tint-h) - 24) 30% 18%); --wp-base: hsl(var(--tint-h) 18% 10%); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-wstyle="clear"] body.home { --wp-a: #2b3a6b; --wp-b: #4a2f5e; --wp-c: #1d4b58; --wp-base: #15151d; }
+  :root:not([data-theme="light"])[data-wstyle="tinted"] body.home { --wp-a: hsl(var(--tint-h) 34% 26%); --wp-b: hsl(calc(var(--tint-h) + 28) 30% 20%); --wp-c: hsl(calc(var(--tint-h) - 24) 30% 18%); --wp-base: hsl(var(--tint-h) 18% 10%); }
+}
+:root[data-wstyle] body.home {
+  background:
+    radial-gradient(70vw 60vh at 12% 8%, var(--wp-a), transparent 70%),
+    radial-gradient(60vw 70vh at 88% 38%, var(--wp-b), transparent 70%),
+    radial-gradient(70vw 60vh at 35% 92%, var(--wp-c), transparent 70%),
+    var(--wp-base);
+  background-attachment: fixed;
+}
+
+/* Tiles: one material, monochrome content */
+:root[data-wstyle] .home .grid > .tile {
+  --text: #fff; --muted: rgba(255,255,255,.6); --body-text: rgba(255,255,255,.8); --line: rgba(255,255,255,.18);
+  --card: rgba(255,255,255,.14); --tile: transparent; --fill: rgba(255,255,255,.16); --fill-2: rgba(255,255,255,.1);
+  --hover: rgba(255,255,255,.1); --glass: rgba(255,255,255,.14); --glass-active: rgba(255,255,255,.22); --outline: rgba(255,255,255,.26);
+  --side: rgba(255,255,255,.08); --edge: rgba(255,255,255,.22); --on-text: #000; --shadow: rgba(0,0,0,.25);
+  color: #fff; outline: 1px solid var(--edge); outline-offset: -1px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 24px -12px rgba(0,0,0,.35);
+}
+:root[data-wstyle="clear"] .home .grid > .tile { background: linear-gradient(160deg, rgba(255,255,255,.2), rgba(255,255,255,.06) 60%, rgba(255,255,255,.1)) !important; }
+:root[data-wstyle="tinted"] .home .grid > .tile { background: linear-gradient(160deg, hsl(var(--tint-h) 40% 47% / .94), hsl(var(--tint-h) 36% 39% / .94)) !important; }
+:root[data-theme="dark"][data-wstyle="clear"] .home .grid > .tile { background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 60%, rgba(255,255,255,.06)) !important; }
+:root[data-theme="dark"][data-wstyle="tinted"] .home .grid > .tile { background: linear-gradient(160deg, hsl(var(--tint-h) 34% 36% / .9), hsl(var(--tint-h) 30% 26% / .9)) !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-wstyle="clear"] .home .grid > .tile { background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 60%, rgba(255,255,255,.06)) !important; }
+  :root:not([data-theme="light"])[data-wstyle="tinted"] .home .grid > .tile { background: linear-gradient(160deg, hsl(var(--tint-h) 34% 36% / .9), hsl(var(--tint-h) 30% 26% / .9)) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-wstyle="clear"] .home .grid > .tile { background: #3a3d52 !important; }
+  :root[data-wstyle] body.home { background: var(--wp-base); }
+}
+/* Per-widget colors that don't come from the shared variables */
+:root[data-wstyle] .home .grid > .tile--office { --ch-red: #fff; --ch-green: #fff; --ch-green-text: #fff; --ch-green-wash: rgba(255,255,255,.16); --ch-bar: rgba(255,255,255,.4); }
+:root[data-wstyle] .home .tile--office .ch-time, :root[data-wstyle] .home .tile--office .ch-event--booked .ch-title, :root[data-wstyle] .home .tile--office .ch-foot { color: rgba(255,255,255,.66); }
+:root[data-wstyle] .home .tile--office .ch-weekday, :root[data-wstyle] .home .tile--office .ch-date { color: #fff; }
+:root[data-wstyle] .home .tile--spotify .sp-list .is-current { background: rgba(255,255,255,.14); }
+:root[data-wstyle] .home .tile--spotify .sp-list .is-current b, :root[data-wstyle] .home .tile--spotify .sp-list .is-current .num { color: #fff; }
+:root[data-wstyle] .home .tile--spotify .sp-player { background: rgba(0,0,0,.22); }
+/* Mid widths: the bar reaches the left edge, so the widget button sits under the theme button */
+@media (min-width: 641px) and (max-width: 820px) { .wstyle-toggle { top: 78px; left: 24px; } }
+
+/* ==========================================================================
+   One widget system for every tile, taken from the Chess.com, Office hours and Spotify widgets:
+   system font, 13pt semibold header with a 22pt icon, rounded bold numbers, thin light numbers
+   for temperature and dates, 12pt secondary text, 8pt inner radii, press to 0.97.
+   ========================================================================== */
+body.home { --ios: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; --ios-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; --ios-round: "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+.home .grid > .tile { font-family: var(--ios); }
+
+/* Header: icon + app name, the same on every widget */
+.home .grid > .tile .tile-head, .home .tile--chess .chs-head, .home .tile--freeform .ff-title {
+  font: 600 13px/1 var(--ios); letter-spacing: -0.005em; text-transform: none; gap: 8px;
+}
+.home .grid > .tile .tile-head .appicon, .home .grid > .tile .tile-head .hm-ic, .home .tile--chess .chs-logo { width: 22px; height: 22px; }
+.home .grid > .tile .tile-head .hm-ic, .home .tile--chess .chs-logo { border-radius: 6px; }
+.home .tile--chess .chs-head { color: #fff; }
+
+/* Big numbers: rounded and bold (counts, durations, streaks) */
+.home .tile--timer .tm-value, .home .tile--duo .duo-streak b, .home .tile--duo .duo-streak span { font-family: var(--ios-round); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.home .tile--stats .st-num b, .home .tile--duo .duo-total b, .home .tile--duo .duo-row b { font-family: var(--ios-round); font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+/* Big numbers: thin (temperature, like the calendar date) */
+.home .tile--weather .wx-temp { font-family: var(--ios-display); font-weight: 300; letter-spacing: -0.03em; }
+
+/* Titles: bold display with tight tracking, like the playlist name */
+.home .tile--intro h1, .home .tile--books .bk-copy h2, .home .tile--tokens .tk-title, .home .tile--contact h2, .home .tile--featured .ft-title {
+  font-family: var(--ios-display); font-weight: 700; letter-spacing: -0.02em;
+}
+
+/* Eyebrows: the Chess.com label treatment */
+.home .tile--featured .ft-eyebrow { font: 600 12px/1 var(--ios); letter-spacing: .04em; opacity: .7; }
+
+/* Secondary text: 12pt, system grey */
+.home .tile--stats .st-rows small, .home .tile--weather .wx-hl, .home .tile--duo .duo-sub, .home .tile--shortcut .kc-tap, .home .tile--photobooth .booth-cta,
+.home .grid > .tile .fc-txt small { font-family: var(--ios); font-size: 12px; font-weight: 500; letter-spacing: 0; }
+.home .tile--stats .st-rows small, .home .grid > .tile .fc-txt small { color: var(--muted); }
+.home .tile--weather .wx-cond { font: 600 13px/1.25 var(--ios); }
+.home .tile--timer .tm-desc, .home .tile--books .bk-copy p { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.home .tile--stats .st-rows b:not(.st-num b) { font: 600 13px/1.25 var(--ios); letter-spacing: -0.005em; }
+
+/* Small pills and rows: concentric, 8pt inside a 32pt tile */
+.home .tile--stats .st-num em { border-radius: 6px; font-family: var(--ios); font-variant-numeric: tabular-nums; }
+.home .tile--duo .duo-row { border-radius: 8px; }
+
+/* Press response for every widget that opens something */
+.home .grid > a.tile, .home .grid > button.tile { transition: transform 160ms var(--wo-ease), box-shadow .3s var(--wo-ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) { .home .grid > a.tile, .home .grid > button.tile { transition: none; } }
+/* Window dots on Mail, Freeform and the link switcher: kept on desktop, hidden on phones where the widgets are small */
+@media (max-width: 640px) { .home .grid > .tile .lights { display: none; } }
+
+/* Clear and Tinted: only the card takes the material and the tint. Native text and controls go white-scale
+   (title 100%, body 80%, secondary 60%, fills 20%); photos, covers, app icons, the map and the Freeform board keep their colours. */
+:root[data-wstyle] .home .grid > .tile {
+  --blue: #fff; --select: #fff; --green: #fff; --green-text: #fff; --green-wash: rgba(255,255,255,.2); --red: #fff; --tint: rgba(255,255,255,.2);
+  --sw-purple: rgba(255,255,255,.7); --sw-purple-bg: rgba(255,255,255,.2);
+}
+/* Filled buttons and pills */
+:root[data-wstyle] .home .grid > .tile :is(.chs-play, .mail-cta, .fc-get, .ct-actions > *) {
+  background: rgba(255,255,255,.2) !important; color: #fff !important; box-shadow: none !important;
+}
+:root[data-wstyle] .home .grid > .tile .chs-play * { color: #fff !important; }
+:root[data-wstyle] .home .grid > .tile .sp-play { background: #fff; color: #000 !important; }
+:root[data-wstyle] .home .grid > .tile .fc-bar { background: rgba(0,0,0,.22) !important; color: #fff; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+:root[data-wstyle] .home .grid > .tile .fc-bar b { color: #fff; }
+:root[data-wstyle] .home .grid > .tile .fc-bar small { color: rgba(255,255,255,.6); }
+:root[data-wstyle] .home .tile--photos .ph-slide figcaption { background: rgba(0,0,0,.35); color: #fff; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+:root[data-wstyle] .home .tile--switcher .sw-app.is-active { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.2); }
+/* Chips, dots and bars */
+:root[data-wstyle] .home .tile--stats .st-num em { background: rgba(255,255,255,.2); color: #fff; }
+:root[data-wstyle] .home .tile--stats .live-dot { background: #fff; box-shadow: none; }
+:root[data-wstyle] .home .tile--tokens .tk-bars i { background: rgba(255,255,255,.8); }
+:root[data-wstyle] .home .tile--spotify .eq i { background: #fff; }
+:root[data-wstyle] .home .tile--chess .chs-bar .w { background: #fff; }
+:root[data-wstyle] .home .tile--chess .chs-bar .d { background: rgba(255,255,255,.5); }
+:root[data-wstyle] .home .tile--chess .chs-bar .l { background: rgba(255,255,255,.25); }
+/* Duolingo: white type, white bars, white week */
+:root[data-wstyle] .home .tile--duo :is(.duo-streak, .duo-streak b, .duo-streak span, .duo-total b, .duo-row--top em, .duo-row--top em b, .duo-row b, .duo-row span) { color: #fff; }
+:root[data-wstyle] .home .tile--duo :is(.duo-sub, .duo-total, .duo-day small, .duo-best) { color: rgba(255,255,255,.6); }
+:root[data-wstyle] .home .tile--duo .duo-row i { background: rgba(255,255,255,.2); }
+:root[data-wstyle] .home .tile--duo .duo-row i::before { background: #fff; }
+:root[data-wstyle] .home .tile--duo .duo-day.is-on i { background: rgba(255,255,255,.25); }
+:root[data-wstyle] .home .tile--duo .duo-medal { background: rgba(255,255,255,.25); color: #fff; }
+:root[data-wstyle] .home .tile--duo .duo-row--top { background: rgba(255,255,255,.14); border-color: transparent; }
+:root[data-wstyle] .home .tile--contact .ct-email, :root[data-wstyle] .home .tile--contact .ct-email * { color: #fff !important; }
+:root[data-wstyle] .home .tile--contact .ct-email small { color: rgba(255,255,255,.6) !important; }
+:root[data-wstyle] .home .tile--contact .ct-email { background: rgba(255,255,255,.14); }
+:root[data-wstyle] .home .tile--short .sv-list li::before { background: rgba(255,255,255,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 10px no-repeat; }
+:root[data-wstyle] .home .tile--newsletter .mail-boxes button svg { color: #fff; }
+:root[data-wstyle] .home .tile--newsletter .msg-star { stroke: #fff; }
+:root[data-wstyle] .home .tile--findmy .fm-dot { background: #fff; border-color: rgba(255,255,255,.6); box-shadow: 0 0 0 1px rgba(0,0,0,.18), 0 1px 4px rgba(0,0,0,.3); }
+
+/* Liquid glass rim (Clear and Tinted): on hover the card's edge catches the light where the pointer is,
+   with a fainter reflection on the opposite edge. Mouse and trackpad only. */
+.glass-rim { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-wstyle] .home .grid > .tile > .glass-rim {
+    display: block; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; padding: 1.5px;
+    background:
+      radial-gradient(180px circle at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,1), rgba(255,255,255,.45) 35%, transparent 70%),
+      radial-gradient(220px circle at calc(100% - var(--mx, 30%)) calc(100% - var(--my, 0%)), rgba(255,255,255,.45), transparent 70%),
+      linear-gradient(160deg, rgba(255,255,255,.35), rgba(255,255,255,.08) 45%, rgba(255,255,255,.22));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0; transition: opacity 240ms var(--wo-ease);
+  }
+  :root[data-wstyle] .home .grid > .tile > .glass-rim::after {
+    /* soft light leaking just inside the edge */
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: radial-gradient(260px circle at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.12), transparent 60%);
+  }
+  :root[data-wstyle] .home .grid:not(.is-editing) > .tile:hover > .glass-rim { opacity: 1; }
+}
+@supports (corner-shape: squircle) { .glass-rim { corner-shape: squircle; } }
+@media (prefers-reduced-transparency: reduce) { :root[data-wstyle] .home .grid > .tile > .glass-rim { display: none; } }
+/* Weather: a larger location arrow, sized to the city name */
+.home .tile--weather .wx-city { gap: 4px; }
+/* the arrow fills about two thirds of its 24-unit box, so 1.2em draws it at roughly the cap height, as in the iOS Weather widget */
+.home .tile--weather .wx-city svg { width: 1.2em; height: 1.2em; flex: none; fill: currentColor; }
+/* Project cards inside widgets (Hummingbird, Retina UI, Scenarios): no outline, only the soft shadow */
+.home .grid > .tile .fc-bar { box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .3) !important; border: 0; outline: 0; }
+/* Clear and Tinted: arrow circles stay glass. 14% white at rest, 30% white on hover, white arrow throughout */
+:root[data-wstyle] .home .grid > .tile .arrow { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.28); color: #fff; }
+:root[data-wstyle] .home .grid > .tile:hover .arrow, :root[data-wstyle] .home .grid > .tile .arrow:hover { background: rgba(255,255,255,.3); border-color: rgba(255,255,255,.4); color: #fff; }
+/* Clear and Tinted: the map's controls and labels get a dark frosted glass so white type reads on the bright map */
+:root[data-wstyle] .home .tile--findmy :is(.fm-card, .fm-zoom, .fm-compass, .fm-pager, .fm-osm) {
+  background: rgba(22, 22, 30, .5) !important; color: #fff !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 0 0 .5px rgba(255,255,255,.18), 0 4px 14px -4px rgba(0,0,0,.35);
+}
+:root[data-wstyle] .home .tile--findmy :is(.fm-card small, .fm-osm) { color: rgba(255,255,255,.7) !important; }
+:root[data-wstyle] .home .tile--findmy .fm-zoom button { color: #fff; }
+:root[data-wstyle] .home .tile--findmy .fm-zoom button + button { border-top-color: rgba(255,255,255,.18); }
+:root[data-wstyle] .home .tile--findmy .fm-pager button::before { background: #fff; }
+@media (prefers-reduced-transparency: reduce) { :root[data-wstyle] .home .tile--findmy :is(.fm-card, .fm-zoom, .fm-compass, .fm-pager, .fm-osm) { background: #26262c !important; } }
+/* Maps: the overlays sit on the same inset as every other widget's content (the tile padding) */
+.home .tile--findmy .fm-card { left: var(--pad); bottom: var(--pad); max-width: calc(100% - 2 * var(--pad) - 76px); }
+.home .tile--findmy .fm-zoom { right: var(--pad); bottom: var(--pad); }
+.home .tile--findmy .fm-compass { right: calc(var(--pad) + 38px); bottom: calc(var(--pad) + 2px); }
+.home .tile--findmy .fm-pager { left: var(--pad); top: var(--pad); }
+.home .tile--findmy .fm-osm { right: var(--pad); top: calc(var(--pad) + 3px); }
+@media (max-width: 640px) {
+  /* the phone map is a 164pt square: a 16pt inset leaves no room, so the overlays keep a 10pt inset there */
+  .home .tile--findmy { --fm-in: 10px; }
+  .home .tile--findmy .fm-card { left: var(--fm-in); bottom: var(--fm-in); max-width: calc(100% - 2 * var(--fm-in) - 50px); }
+  .home .tile--findmy .fm-zoom { right: var(--fm-in); bottom: var(--fm-in); }
+  .home .tile--findmy .fm-pager { left: var(--fm-in); top: var(--fm-in); }
+  .home .tile--findmy .fm-osm { right: var(--fm-in); top: calc(var(--fm-in) + 4px); }
+}
+
+/* Edit Widgets, Done and Reset Layout: Apple system buttons.
+   Gray (tertiary fill, tinted label) at rest; Done is the filled blue button. 44pt tall, capsule, 15pt semibold. */
+.home .edit-btn, .home .reset-btn {
+  min-height: 44px; padding: 0 20px; gap: 7px; border: 0; border-radius: 999px;
+  font: 600 15px/1 var(--ios, -apple-system, system-ui, sans-serif); letter-spacing: -0.01em;
+  background: var(--fill); color: var(--blue); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: transform 160ms var(--wo-ease), background-color .2s, color .2s;
+}
+.home .edit-btn svg { width: 17px; height: 17px; color: currentColor; }
+.home .edit-btn[aria-pressed="true"] { padding: 0 24px; background: var(--blue); color: #fff; box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .home .edit-btn:hover, .home .reset-btn:hover { background: color-mix(in srgb, var(--fill) 100%, rgba(120,120,128,.12)); }
+  .home .edit-btn[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--blue) 90%, #000); }
+}
+.home .edit-btn:active, .home .reset-btn:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .home .edit-btn:active, .home .reset-btn:active { transform: none; opacity: .7; } }
+:root[data-wstyle] .home .edit-btn, :root[data-wstyle] .home .reset-btn { background: rgba(255,255,255,.2); color: #fff; }
+:root[data-wstyle] .home .edit-btn[aria-pressed="true"] { background: #fff; color: #000; }
+@media (hover: hover) and (pointer: fine) { :root[data-wstyle] .home .edit-btn:hover, :root[data-wstyle] .home .reset-btn:hover { background: rgba(255,255,255,.3); } }
+
+/* Edit mode buttons, same as the project hero: Done is the blue CTA, Reset Layout is a text link that underlines on hover */
+.home .edit-btn[aria-pressed="true"] {
+  min-height: 0; padding: 10px 24px; background: var(--select, #0071e3); color: #fff; box-shadow: none;
+  font: 400 15px/1.2 var(--ios, -apple-system, system-ui, sans-serif); letter-spacing: 0;
+}
+@media (hover: hover) and (pointer: fine) { .home .edit-btn[aria-pressed="true"]:hover { background: var(--select, #0071e3); filter: brightness(1.1); } }
+.home .edit-btn[aria-pressed="true"]:active { transform: scale(.96); }
+.home .reset-btn {
+  min-height: 0; padding: 10px 2px; background: none; box-shadow: none; color: var(--select, #0071e3);
+  font: 400 15px/1.2 var(--ios, -apple-system, system-ui, sans-serif); letter-spacing: 0; text-underline-offset: 3px;
+}
+.home .reset-btn:hover, .home .reset-btn:focus-visible { background: none; text-decoration: underline; }
+.home .reset-btn:active { transform: none; opacity: .7; }
+:root[data-theme="dark"] .home .reset-btn { color: #2997ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .reset-btn { color: #2997ff; } }
+:root[data-wstyle] .home .edit-btn[aria-pressed="true"] { background: var(--select, #0071e3); color: #fff; }
+:root[data-wstyle] .home .reset-btn, :root[data-wstyle] .home .reset-btn:hover { background: none; color: #fff; }
+.home .edit-row { column-gap: 28px; }
+
+/* ==========================================================================
+   Where to find me: a Finder window. Inset glass sidebar with the apps on the left (macOS 26),
+   a toolbar and a list view on the right: Name and Where columns, zebra rows, blue selection on focus.
+   ========================================================================== */
+.home .grid > .tile--switcher {
+  --fd-side: rgba(0, 0, 0, .045); --fd-sel: rgba(0, 0, 0, .08); --fd-zebra: rgba(0, 0, 0, .028); --fd-hover: rgba(0, 0, 0, .05);
+  display: grid; grid-template-columns: minmax(132px, 30%) minmax(0, 1fr); gap: 0; padding: 8px; justify-content: stretch;
+}
+:root[data-theme="dark"] .home .grid > .tile--switcher { --fd-side: rgba(255, 255, 255, .06); --fd-sel: rgba(255, 255, 255, .12); --fd-zebra: rgba(255, 255, 255, .035); --fd-hover: rgba(255, 255, 255, .07); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .grid > .tile--switcher { --fd-side: rgba(255, 255, 255, .06); --fd-sel: rgba(255, 255, 255, .12); --fd-zebra: rgba(255, 255, 255, .035); --fd-hover: rgba(255, 255, 255, .07); } }
+:root[data-wstyle] .home .grid > .tile--switcher { --fd-side: rgba(255, 255, 255, .1); --fd-sel: rgba(255, 255, 255, .2); --fd-zebra: rgba(255, 255, 255, .05); --fd-hover: rgba(255, 255, 255, .1); }
+
+/* Sidebar: concentric with the tile (32 outer radius, 8 inset, 24 inner) */
+.fd-side { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 16px 10px; border-radius: calc(var(--radius) - 8px); background: var(--fd-side); }
+.fd-side .lights { padding: 0 6px 14px; }
+.fd-side-h { margin: 0 0 4px; padding: 0 8px; font: 600 11px/1.3 var(--ios); color: var(--muted); }
+.fd-apps { display: flex; flex-direction: column; gap: 2px; }
+.fd-app {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 4px 8px; box-sizing: border-box;
+  border: 0; border-radius: 8px; background: none; color: var(--text); text-align: left; cursor: pointer;
+  font: 500 13px/1.2 var(--ios); letter-spacing: -0.005em; -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s, transform 160ms var(--wo-ease);
+}
+.fd-app > svg, .fd-app > img { width: 18px; height: 18px; flex: none; border-radius: 4.5px; object-fit: contain; }
+.fd-app > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fd-app.is-active { background: var(--fd-sel); font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .fd-app:not(.is-active):hover { background: var(--fd-hover); } }
+.fd-app:active { transform: scale(.97); }
+.fd-app:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+/* Main: toolbar, column headers, rows */
+.fd-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 8px 12px 8px 16px; }
+.fd-bar { display: flex; align-items: center; gap: 12px; min-height: 40px; margin-bottom: 8px; }
+.fd-nav { display: inline-flex; flex: none; padding: 2px; border-radius: 999px; background: var(--fd-side); }
+.fd-nav svg { width: 26px; height: 26px; padding: 6px; box-sizing: border-box; fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.fd-nav svg + svg { opacity: .45; }
+.fd-title { flex: 1; min-width: 0; margin: 0; font: 700 15px/1.2 var(--ios-display); letter-spacing: -0.015em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fd-count { flex: none; font: 500 12px/1 var(--ios); color: var(--muted); font-variant-numeric: tabular-nums; }
+.fd-cols, .fd-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; align-items: center; }
+.fd-cols { padding: 0 8px 6px; border-bottom: .5px solid var(--line); font: 500 11px/1.2 var(--ios); color: var(--muted); }
+.fd-rows { flex: 1; min-height: 0; overflow-y: auto; padding-top: 4px; scrollbar-width: thin; }
+.fd-row {
+  min-height: 30px; padding: 4px 8px; border-radius: 7px; color: var(--text); text-decoration: none;
+  font: 400 13px/1.25 var(--ios); -webkit-tap-highlight-color: transparent; transition: background-color .15s;
+}
+.fd-row:nth-child(even) { background: var(--fd-zebra); }
+@media (hover: hover) and (pointer: fine) { a.fd-row:hover { background: var(--fd-hover); } }
+a.fd-row:focus-visible, a.fd-row:active { outline: 0; background: var(--blue); color: #fff; }
+a.fd-row:focus-visible .fd-where, a.fd-row:active .fd-where { color: rgba(255, 255, 255, .8); }
+div.fd-row { cursor: default; }
+.fd-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fd-name .sw-fav { width: 18px; height: 18px; flex: none; border-radius: 4.5px; object-fit: cover; box-shadow: none; }
+.fd-text, .fd-where { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fd-where { font-size: 12px; color: var(--muted); }
+.fd-rows.is-in .fd-row { animation: fd-row-in 220ms var(--wo-ease) backwards; animation-delay: calc(var(--k) * 30ms); }
+@keyframes fd-row-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .fd-rows.is-in .fd-row { animation: none; } .fd-app:active { transform: none; } }
+:root[data-wstyle] .home .tile--switcher a.fd-row:focus-visible, :root[data-wstyle] .home .tile--switcher a.fd-row:active { background: rgba(255, 255, 255, .3); }
+
+/* Phones: a narrower sidebar, one column of rows with "where" under the name */
+@media (max-width: 640px) {
+  .home .grid > .tile--switcher { grid-template-columns: 112px minmax(0, 1fr); min-height: 260px; }
+  .fd-side { padding: 12px 6px; }
+  .fd-main { padding: 4px 6px 4px 10px; }
+  .fd-bar { min-height: 34px; gap: 8px; }
+  .fd-nav { display: none; }
+  .fd-cols { display: none; }
+  .fd-row { grid-template-columns: minmax(0, 1fr); gap: 1px; padding: 6px 8px; }
+  .fd-where { padding-left: 26px; font-size: 11px; }
+}
+.home .tile--switcher .fd-app { font-size: 13px; }
+/* Finder's own name and icon at the top of the sidebar, like Mail's: the shared widget header (22pt icon, 13pt semibold) */
+.fd-app-name { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 0 8px; font: 600 13px/1 var(--ios); letter-spacing: -0.005em; color: var(--text); }
+.fd-app-name .appicon { width: 22px; height: 22px; flex: none; }
+.fd-side .lights { padding-bottom: 12px; }
+@media (max-width: 640px) { .fd-app-name { margin-bottom: 10px; } }
+/* Window dots and Finder's name share one row */
+.fd-head { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 6px; margin-bottom: 16px; }
+.fd-head .lights { padding: 0; flex: none; }
+.fd-head .fd-app-name { margin: 0; padding: 0; min-width: 0; }
+@media (max-width: 640px) { .fd-head { margin-bottom: 10px; padding: 0 8px; } }
+@media (max-width: 640px) { .fd-head { display: none; } }
+
+/* Claude Code: the iOS type left the bar chart too little room for 42 bars, so desktop shows every other day */
+@media (min-width: 641px) {
+  .home .tile--tokens .tk-bars { gap: 1.5px; min-width: 56px; }
+  .home .tile--tokens .tk-bars i:nth-child(2n) { display: none; }
+}
+
+/* ==========================================================================
+   Mail matches the Finder widget: the same inset sidebar panel, sidebar rows,
+   toolbar title and list rows, with the same light, dark and glass values.
+   ========================================================================== */
+.home .grid > .tile--newsletter {
+  --fd-side: rgba(0, 0, 0, .045); --fd-sel: rgba(0, 0, 0, .08); --fd-hover: rgba(0, 0, 0, .05);
+  padding: 8px;
+}
+:root[data-theme="dark"] .home .grid > .tile--newsletter { --fd-side: rgba(255, 255, 255, .06); --fd-sel: rgba(255, 255, 255, .12); --fd-hover: rgba(255, 255, 255, .07); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .grid > .tile--newsletter { --fd-side: rgba(255, 255, 255, .06); --fd-sel: rgba(255, 255, 255, .12); --fd-hover: rgba(255, 255, 255, .07); } }
+:root[data-wstyle] .home .grid > .tile--newsletter { --fd-side: rgba(255, 255, 255, .1); --fd-sel: rgba(255, 255, 255, .2); --fd-hover: rgba(255, 255, 255, .1); }
+
+/* Sidebar: same width rule, radius, padding and type as .fd-side */
+.home .tile--newsletter .mail-side {
+  flex: 0 0 30%; min-width: 132px; max-width: none; gap: 2px; padding: 16px 10px;
+  border-radius: calc(var(--radius) - 8px); background: var(--fd-side);
+}
+.home .tile--newsletter .mail-side .lights { padding: 0 6px 14px; }
+.home .tile--newsletter .mail-app { gap: 8px; padding: 0 8px 12px; font: 600 13px/1 var(--ios); letter-spacing: -0.005em; }
+.home .tile--newsletter .mail-app .appicon { width: 18px; height: 18px; border-radius: 4.5px; }
+.home .tile--newsletter .mail-side small { margin: 0 0 4px; padding: 0 8px; font: 600 11px/1.3 var(--ios); color: var(--muted); }
+.home .tile--newsletter .mail-boxes button {
+  width: 100%; min-height: 30px; padding: 4px 8px; box-sizing: border-box; border-radius: 8px; color: var(--text);
+  font: 500 13px/1.2 var(--ios); letter-spacing: -0.005em; -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s, transform 160ms var(--wo-ease);
+}
+.home .tile--newsletter .mail-boxes button svg { width: 18px; height: 18px; }
+.home .tile--newsletter .mail-boxes button:hover { background: none; }
+@media (hover: hover) and (pointer: fine) { .home .tile--newsletter .mail-boxes button[aria-selected="false"]:hover { background: var(--fd-hover); } }
+.home .tile--newsletter .mail-boxes button[aria-selected="true"] { background: var(--fd-sel); font-weight: 600; }
+.home .tile--newsletter .mail-boxes button:active { opacity: 1; transform: scale(.97); }
+.home .tile--newsletter .mail-boxes button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.home .tile--newsletter .mail-boxes .n { font: 500 12px/1 var(--ios); font-variant-numeric: tabular-nums; }
+
+/* Main: the toolbar sits where Finder's does, with the same title type and hairline */
+.home .tile--newsletter .mail-main { padding: 8px 12px 0 16px; }
+.home .tile--newsletter .mail-head { min-height: 40px; padding: 0 0 8px; border-bottom: .5px solid var(--line); }
+.home .tile--newsletter .mail-title { font: 700 15px/1.2 var(--ios-display); letter-spacing: -0.015em; }
+.home .tile--newsletter .mail-sub { font: 400 12px/1.3 var(--ios); }
+.home .tile--newsletter .mail-list { padding: 4px 4px 8px 0; }
+.home .tile--newsletter .msg { border-bottom-width: .5px; }
+
+@media (max-width: 640px) {
+  .home .tile--newsletter .mail-side { flex-basis: 112px; min-width: 112px; padding: 12px 6px; }
+  .home .tile--newsletter .mail-boxes button { gap: 6px; padding: 4px 6px; }
+  .home .tile--newsletter .mail-main { padding: 4px 6px 0 10px; }
+  .home .tile--newsletter .mail-head { min-height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .home .tile--newsletter .mail-boxes button:active { transform: none; } }
+/* Phones: both sidebars at 120px so "Kind words" fits on one line, and the Mail title stays on one line */
+@media (max-width: 640px) {
+  .home .grid > .tile--switcher { grid-template-columns: 120px minmax(0, 1fr); }
+  .home .tile--newsletter .mail-side { flex-basis: 120px; min-width: 120px; }
+  .home .tile--newsletter .mail-boxes button span:not(.n) { white-space: nowrap; }
+  .home .tile--newsletter .mail-title { white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .home .tile--newsletter .mail-head { flex-wrap: wrap; align-items: flex-start; row-gap: 8px; }
+  .home .tile--newsletter .mail-cta { font-size: 13px; padding: 6px 12px; }
+}
