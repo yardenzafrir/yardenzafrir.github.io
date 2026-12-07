@@ -36,7 +36,7 @@
     order.forEach(function (id) { var el = $('[data-id="' + id + '"]', grid); if (el) grid.appendChild(el); });
     DEFAULT_ORDER.forEach(function (id) { if (order.indexOf(id) < 0) grid.appendChild($('[data-id="' + id + '"]', grid)); });
   }
-  try { var saved = JSON.parse(store("yz-layout-v13") || "null"); if (Array.isArray(saved)) applyOrder(saved); } catch (e) {}
+  try { var saved = JSON.parse(store("yz-layout-v20") || "null"); if (Array.isArray(saved)) applyOrder(saved); } catch (e) {}
   $$(".tile", grid).forEach(function (t, i) { t.style.setProperty("--i", i); });
 
   /* ---------- Theme toggle sits inside the nav on phones ---------- */
@@ -238,8 +238,6 @@
       ["How UX can save lives off-screen", "https://www.linkedin.com/posts/yardenzafrir_%D7%90%D7%99%D7%9A-%D7%97%D7%95%D7%95%D7%99%D7%99%D7%AA-%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9-%D7%99%D7%9B%D7%95%D7%9C%D7%94-%D7%9C%D7%94%D7%A6%D7%99%D7%9C-%D7%97%D7%99%D7%99%D7%9D-%D7%9E%D7%97%D7%95%D7%A5-%D7%9C%D7%9E%D7%A1%D7%9A-activity-7102213038417620992-zai0"],
       ["Getting industry-ready right after a design course", "https://www.linkedin.com/posts/yardenzafrir_%D7%90%D7%99%D7%9A-%D7%9C%D7%94%D7%AA%D7%9B%D7%95%D7%A0%D7%9F-%D7%9C%D7%AA%D7%A2%D7%A9%D7%99%D7%99%D7%94-%D7%99%D7%A9%D7%A8-%D7%90%D7%97%D7%A8%D7%99-%D7%A7%D7%95%D7%A8%D7%A1-%D7%A2%D7%99%D7%A6%D7%95%D7%91-activity-7396150683630112768-XgDd"]
     ].map(function (p) { return { icon: LI_ICON, t: p[0], u: "linkedin.com/posts/yardenzafrir", h: p[1] }; });
-    // Podcasts: add up to 3 shows from Spotify here ({ t, u, h, img }).
-    var PODCASTS = window.SW_PODCASTS || [];
     var APPS = {
       linkedin: { name: "LinkedIn", icon: '<svg class="appicon"><use href="#i-linkedin"/></svg>', cards: posts.concat([
         { icon: LI_ICON, t: "Yarden Zafrir · Senior Product Designer", u: "linkedin.com/in/yardenzafrir", h: LI }]) },
@@ -250,10 +248,7 @@
       files: { name: "Files", icon: '<svg class="appicon"><use href="#i-files"/></svg>', cards: [
         { icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-pdf"/></svg>', t: "Yarden Zafrir – CV.pdf", u: "PDF document · opens in a new tab", h: cfg.cv || "about" },
         { icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-folder"/></svg>', t: "Case studies", u: "5 items · product & design work", h: "projects" },
-        { icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-folder"/></svg>', t: "Design portfolio", u: "yardenzafrir.net", h: "https://yardenzafrir.net/" }] },
-      podcasts: { name: "Spotify", icon: '<svg class="appicon"><use href="#i-spotify"/></svg>', cards: PODCASTS.length ? PODCASTS.map(function (p) {
-        return { icon: '<img class="sw-fav sw-fav--cover" src="' + p.img + '" alt="">', t: p.t, u: p.u, h: p.h };
-      }) : [{ icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-spotify"/></svg>', t: "Podcasts I listen to", u: "Coming soon", h: "" }] }
+        { icon: '<svg class="sw-fav" aria-hidden="true"><use href="#i-folder"/></svg>', t: "Design portfolio", u: "yardenzafrir.net", h: "https://yardenzafrir.net/" }] }
     };
     // Finder: the sidebar picks an app, the list shows its items (name and where it lives)
     var tile = $(".tile--switcher"), rows = $(".fd-rows", tile), side = $(".fd-apps", tile);
@@ -687,7 +682,7 @@
 
   /* ---------- 10. Find My: walk the thinking route ---------- */
   (function () {
-    var tile = $(".tile--findmy"), slide = $(".fm-slide", tile), map = $(".fm-map", slide), pin = $(".fm-pin", slide), dot = $(".fm-dot", slide);
+    var tile = $(".tile--findmy:not(.tile--maps)"), slide = $(".fm-slide", tile), map = $(".fm-map", slide), pin = $(".fm-pin", slide), dot = $(".fm-dot", slide);
     var route, walked, len = 0, t0 = null, LOOP = 48000;          // one lap every 48 s
     var zoom = 1, zoomTo = 1, pan = { x: 0, y: 0 }, panTo = { x: 0, y: 0 };
     fetch(map.dataset.src).then(function (r) { return r.text(); }).then(function (svg) {
@@ -732,7 +727,6 @@
     window.addEventListener("resize", redraw);
     $$("[data-fm]", tile).forEach(function (b) {
       b.addEventListener("click", function () {
-        if (tile.dataset.slide !== "0") return;          // the Haifa slide has its own zoom (below)
         zoomTo = Math.max(1, Math.min(2.6, zoomTo * (b.dataset.fm === "in" ? 1.3 : 1 / 1.3)));
         if (zoomTo === 1) panTo = { x: 0, y: 0 };
         redraw();
@@ -740,31 +734,26 @@
     });
   })();
 
-  /* ---------- 10b. Maps tile: second slide with Haifa places ---------- */
+  /* ---------- 10b. Maps: Haifa places (its own tile) ---------- */
   (function () {
-    var tile = $(".tile--findmy"), slide = $(".fm-slide--places", tile);
+    var tile = $(".tile--maps"), slide = tile && $(".fm-slide--places", tile);
     if (!slide) return;
-    var slides = $$(".fm-slide", tile), dots = $$("[data-fm-go]", tile);
     var map = $(".fm-map", slide), places = $$(".fm-place", slide);
     var nameEl = $("[data-fm-name]", slide), listEl = $("[data-fm-list]", slide);
     var defName = nameEl.innerHTML, defList = listEl.innerHTML, picked = null;
     var svg = null, loading = false, zoom = 1, zoomTo = 1, raf = 0, pan = { x: 0, y: 0 }, drag = null, dragged = false;
 
-    function go(i) {
-      tile.dataset.slide = String(i);
-      slides.forEach(function (s, k) { s.inert = k !== i; });
-      dots.forEach(function (d, k) { if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
-      if (i === 1) load();
-    }
-    dots.forEach(function (d) { d.addEventListener("click", function () { go(+d.dataset.fmGo); }); });
-    // Load the Haifa map once it's wanted (it's the heavier of the two)
+    // Load the Haifa map when the tile gets near the screen (it is the heavier of the two maps)
     function load() {
       if (loading) return; loading = true;
       fetch(map.dataset.src).then(function (r) { return r.text(); }).then(function (t) {
         map.innerHTML = t; svg = $("svg", map); slide.classList.add("is-ready"); place();
       }).catch(function () { slide.classList.add("is-ready"); });
     }
-    $(".fm-pager", tile).addEventListener("pointerenter", load);
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: "300px" });
+      io.observe(tile);
+    } else load();
 
     function place() {
       if (!svg) return;
@@ -817,7 +806,6 @@
     slide.addEventListener("pointercancel", endDrag);
     $$("[data-fm]", tile).forEach(function (b) {
       b.addEventListener("click", function () {
-        if (tile.dataset.slide !== "1") return;
         zoomTo = Math.max(1, Math.min(4, zoomTo * (b.dataset.fm === "in" ? 1.4 : 1 / 1.4)));
         if (zoomTo === 1) pan = { x: 0, y: 0 };
         if (!raf) raf = requestAnimationFrame(animate);
@@ -1007,7 +995,7 @@
     var btn = $(".edit-btn"), reset = $(".reset-btn"), hint = $(".edit-hint"), picked = null;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     var d = null, justDragged = false, raf = 0;
-    function save() { store("yz-layout-v13", JSON.stringify($$(".tile", grid).map(function (t) { return t.dataset.id; }))); }
+    function save() { store("yz-layout-v20", JSON.stringify($$(".tile", grid).map(function (t) { return t.dataset.id; }))); }
     function editing() { return grid.classList.contains("is-editing"); }
     function unpick() { if (picked) { picked.classList.remove("is-picked"); picked = null; } }
     btn.addEventListener("click", function () {
@@ -1567,4 +1555,331 @@
     });
   });
   render();
+})();
+
+/* ---------- Clock: World / Alarms switch, the four cities' times, and the alarm switches ---------- */
+(function () {
+  "use strict";
+  var tile = document.querySelector(".tile--clock");
+  if (!tile) return;
+  function all(sel) { return [].slice.call(tile.querySelectorAll(sel)); }
+  var views = all("[data-ck-view]"), panels = all("[data-ck-panel]"), cities = all("[data-tz]"), switches = all("[data-ck-alarm]");
+
+  // View switch
+  views.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var v = btn.getAttribute("data-ck-view");
+      views.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      panels.forEach(function (p) { p.hidden = p.getAttribute("data-ck-panel") !== v; });
+      tile.setAttribute("data-view", v);
+    });
+  });
+
+  // World clocks
+  var fmts = {};
+  function parts(tz, now) {
+    if (!fmts[tz]) fmts[tz] = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" });
+    var o = {};
+    fmts[tz].formatToParts(now).forEach(function (p) { if (p.type !== "literal") o[p.type] = +p.value; });
+    return o;
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function offsetLabel(p, now) {
+    var asUTC = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+    var diffMin = Math.round((asUTC - (now.getTime() - now.getMilliseconds())) / 60000) + now.getTimezoneOffset();
+    var h = diffMin / 60, abs = Math.abs(h);
+    return (h < 0 ? "−" : "+") + (abs % 1 ? abs.toFixed(1) : abs) + "h";
+  }
+  function tick() {
+    var now = new Date(), here = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    cities.forEach(function (li) {
+      var p = parts(li.getAttribute("data-tz"), now);
+      var days = Math.round((Date.UTC(p.year, p.month - 1, p.day) - here) / 86400000);
+      var day = days === 0 ? "Today" : days > 0 ? "Tomorrow" : "Yesterday";
+      li.querySelector("[data-ck-time]").textContent = p.hour + ":" + pad(p.minute);
+      li.querySelector("[data-ck-off]").textContent = day + ", " + offsetLabel(p, now);
+    });
+  }
+  tick();
+  // Refresh on each new minute
+  setTimeout(function () { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000 + 50);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+
+  // Alarms: all on by default; the ones turned off are remembered
+  var KEY = "yz-alarms", off = [];
+  try { off = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!Array.isArray(off)) off = []; } catch (e) { off = []; }
+  function paint(sw) {
+    var on = off.indexOf(sw.getAttribute("data-ck-alarm")) < 0;
+    sw.setAttribute("aria-checked", String(on));
+    sw.closest(".ck-alarm").classList.toggle("is-off", !on);
+  }
+  switches.forEach(function (sw) {
+    paint(sw);
+    sw.addEventListener("click", function () {
+      var t = sw.getAttribute("data-ck-alarm"), i = off.indexOf(t);
+      if (i < 0) off.push(t); else off.splice(i, 1);
+      try { localStorage.setItem(KEY, JSON.stringify(off)); } catch (e) {}
+      paint(sw);
+    });
+  });
+})();
+
+/* ---------- Tips: rotate every few seconds (the active dot's fill sets the pace), pause on hover, focus or off screen; picking a dot stops the rotation ---------- */
+(function () {
+  "use strict";
+  var tile = document.querySelector(".tile--tips");
+  if (!tile) return;
+  var items = [].slice.call(tile.querySelectorAll(".tp-item")), dots = [].slice.call(tile.querySelectorAll("[data-tip-go]"));
+  var list = tile.querySelector(".tp-list"), act = tile.querySelector("[data-tip-act]");
+  var screens = [].slice.call(tile.querySelectorAll(".tp-scr"));
+  var cur = 0, hover = false, focus = false, seen = true;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) tile.classList.add("is-stopped");
+
+  function show(i) {
+    cur = (i + items.length) % items.length;
+    items.forEach(function (it, k) { it.hidden = k !== cur; });
+    screens.forEach(function (sc, k) { sc.toggleAttribute("hidden", k !== cur); });
+    dots.forEach(function (d, k) { if (k === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+    var it = items[cur];
+    act.textContent = it.getAttribute("data-label");
+    act.hidden = !it.getAttribute("data-go") && !it.getAttribute("data-click");
+  }
+  function paused() { tile.classList.toggle("is-paused", hover || focus || !seen); }
+
+  // The active dot's fill animation ends after the tip's time: move on
+  tile.addEventListener("animationend", function (e) {
+    if (e.animationName !== "tp-fill" || tile.classList.contains("is-stopped")) return;
+    show(cur + 1);
+  });
+  dots.forEach(function (d) {
+    d.addEventListener("click", function () {
+      tile.classList.add("is-stopped");
+      list.setAttribute("aria-live", "polite");
+      show(+d.getAttribute("data-tip-go"));
+    });
+  });
+  tile.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hover = true; paused(); } });
+  tile.addEventListener("pointerleave", function () { hover = false; paused(); });
+  tile.addEventListener("focusin", function () { focus = true; paused(); });
+  tile.addEventListener("focusout", function (e) { if (!tile.contains(e.relatedTarget)) { focus = false; paused(); } });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; paused(); }, { threshold: 0.4 }).observe(tile);
+  }
+
+  // A click anywhere on the card (not on a dot or the button) moves to the next tip
+  tile.addEventListener("click", function (e) {
+    if (tile.closest(".is-editing") || e.target.closest("button, a")) return;
+    var sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).length) return;
+    show(cur + 1);
+  });
+
+  // "Show me" / "Try it": scroll to the feature and ring it, or press it
+  act.addEventListener("click", function () {
+    if (tile.closest(".is-editing")) return;
+    var it = items[cur], go = it.getAttribute("data-go"), click = it.getAttribute("data-click");
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var target = go && document.querySelector(go), btn = click && document.querySelector(click);
+    if (target) {
+      target.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+      target.classList.remove("is-tip-target"); void target.offsetWidth; target.classList.add("is-tip-target");
+      setTimeout(function () { target.classList.remove("is-tip-target"); }, 1700);
+      if (btn) setTimeout(function () { btn.click(); }, still ? 0 : 500);
+    } else if (btn) btn.click();
+  });
+  show(0);
+})();
+
+/* ---------- Messages: open a conversation and watch the reply type itself ----------
+   Only the rows and the Back button are clickable. Leaving stops the run; opening again replays it. */
+(function () {
+  "use strict";
+  var tile = document.querySelector(".tile--messages");
+  if (!tile) return;
+  var list = tile.querySelector(".ms-list"), head = tile.querySelector(".ms-head"), thread = tile.querySelector(".ms-thread");
+  var chat = tile.querySelector("[data-ms-chat]"), compose = tile.querySelector(".ms-compose"), draft = tile.querySelector("[data-ms-draft]");
+  var back = tile.querySelector("[data-ms-back]"), whoAv = tile.querySelector("[data-ms-av]"), whoName = tile.querySelector("[data-ms-name]");
+  var count = tile.querySelector(".ms-count");
+  if (!list || !thread) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var run = 0, opener = null;
+
+  var THREADS = {
+    yasmin: { time: "21:04", inText: "Did you take the trash out?", steps: [{ out: "Man, I forgot. Sorry mami" }] },
+    mom: { time: "19:30", inText: "Don’t forget to bring back those plastic boxes!!", steps: [{ out: "OK okkk" }, { out: "Can I keep just one? 🙈" }] },
+    eli: { time: "18:47", inText: "Wanna grab a beer on Thursday?", steps: [{ out: "Hell yeah 🍻" }] },
+    dad: { time: "18:12", inText: "👍", inEmoji: true, steps: [{ out: "😩", emoji: true }] },
+    ben: { time: "16:05", inText: "Are we going to billiards at 20:00, yeah?", steps: [{ out: "Sure thing bro, count me in 🎱" }] },
+    spam: { time: "10:21", inText: "A loan for you up to 20,000 ILS! Just 45% interest! 100% legit!", steps: [
+      { note: "This sender isn’t in your contacts. <span class=\"is-red\">Report Junk</span>" },
+      { note: "<b>Unknown Sender</b> was reported as junk and blocked.", block: "You blocked this sender" }
+    ] }
+  };
+
+  function wait(ms, my) { return new Promise(function (res, rej) { setTimeout(function () { my === run ? res() : rej("stop"); }, reduce ? 0 : ms); }); }
+  function el(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function txt(tag, cls, t) { var e = document.createElement(tag); e.className = cls; e.textContent = t; return e; }
+  function bottom() { chat.scrollTop = chat.scrollHeight; }
+  function setDraft(t) { draft.textContent = t; compose.classList.toggle("has-text", !!t); }
+  function updateCount() {
+    var n = list.querySelectorAll(".ms-row.is-unread").length;
+    if (count) { count.textContent = n ? n + " unread" : ""; count.hidden = !n; }
+  }
+
+  function play(t, my) {
+    var p = wait(700, my);
+    t.steps.forEach(function (st) {
+      p = p.then(function () {
+        if (st.note) {
+          var n = el("p", "ms-note" + (st.red ? " ms-note--red" : ""), st.note);
+          chat.appendChild(n); bottom();
+          if (st.block) { compose.classList.add("is-blocked"); setDraft(""); draft.textContent = st.block; }
+          return wait(1300, my);
+        }
+        var chars = Array.from(st.out), i = 0;
+        compose.classList.add("is-typing");
+        function type() {
+          if (reduce) { setDraft(st.out); return Promise.resolve(); }
+          if (i >= chars.length) return Promise.resolve();
+          i++; setDraft(chars.slice(0, i).join(""));
+          return wait(45 + Math.random() * 55, my).then(type);
+        }
+        return type().then(function () { return wait(380, my); }).then(function () {
+          compose.classList.add("is-sending");
+          setTimeout(function () { compose.classList.remove("is-sending"); }, 160);
+          setDraft(""); compose.classList.remove("is-typing");
+          var old = chat.querySelector(".ms-status"); if (old) old.remove();
+          chat.appendChild(txt("p", "ms-b ms-b--out" + (st.emoji ? " ms-b--emoji" : ""), st.out));
+          chat.appendChild(txt("p", "ms-status", "Delivered"));
+          bottom();
+          return wait(900, my);
+        });
+      });
+    });
+    p.catch(function () {});
+  }
+
+  function open(btn) {
+    var t = THREADS[btn.dataset.ms];
+    if (!t) return;
+    run++; var my = run; opener = btn;
+    var av = btn.querySelector(".ms-av"), name = btn.querySelector(".ms-top b");
+    whoAv.innerHTML = av ? av.innerHTML : ""; whoName.innerHTML = name ? name.innerHTML : "";
+    thread.setAttribute("aria-label", "Conversation with " + (name ? name.textContent.trim() : ""));
+    chat.innerHTML = ""; compose.className = "ms-compose"; setDraft("");
+    var when = el("p", "ms-when"); when.innerHTML = "<b>Today</b> " + t.time; chat.appendChild(when);
+    chat.appendChild(txt("p", "ms-b ms-b--in" + (t.inEmoji ? " ms-b--emoji" : ""), t.inText));
+    if (btn.classList.contains("is-unread")) {
+      btn.classList.remove("is-unread");
+      var vh = btn.querySelector(".visually-hidden"); if (vh) vh.remove();
+      updateCount();
+    }
+    tile.dataset.view = "thread";
+    thread.hidden = false;
+    list.inert = true;
+    back.focus({ preventScroll: true });
+    play(t, my);
+  }
+
+  function close() {
+    if (thread.hidden) return;
+    run++;
+    thread.hidden = true;
+    list.inert = false;
+    tile.dataset.view = "list";
+    if (opener) opener.focus({ preventScroll: true });
+  }
+
+  list.addEventListener("click", function (e) {
+    var btn = e.target.closest(".ms-row");
+    if (btn) open(btn);
+  });
+  back.addEventListener("click", close);
+  tile.addEventListener("keydown", function (e) { if (e.key === "Escape" && !thread.hidden) { e.preventDefault(); close(); } });
+})();
+
+/* ---------- Podcasts: the header arrows page the cover shelf; they dim at either end ---------- */
+(function () {
+  "use strict";
+  var tile = document.querySelector(".tile--podcasts");
+  if (!tile) return;
+  var list = tile.querySelector(".pc-list"), btns = [].slice.call(tile.querySelectorAll("[data-pc-dir]"));
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function sync() {
+    var max = list.scrollWidth - list.clientWidth - 2;
+    btns[0].disabled = list.scrollLeft <= 2;
+    btns[1].disabled = list.scrollLeft >= max;
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      list.scrollBy({ left: +b.dataset.pcDir * list.clientWidth * 0.85, behavior: reduce ? "auto" : "smooth" });
+    });
+  });
+  list.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync);
+  sync();
+})();
+
+/* ---------- Podcasts: a mock player that moves through the shows on its own (same idea as the Spotify tile) ----------
+   Each show "plays" for 40 seconds; the purple pill counts down a pretend episode length in Hebrew. */
+(function () {
+  "use strict";
+  var tile = document.querySelector(".tile--podcasts");
+  if (!tile || !tile.querySelector(".pc-player")) return;
+  var items = [].slice.call(tile.querySelectorAll(".pc-item")), list = tile.querySelector(".pc-list");
+  var art = tile.querySelector(".pc-now-art"), nowT = tile.querySelector(".pc-now-t"), nowS = tile.querySelector(".pc-now-s");
+  var left = tile.querySelector(".pc-left"), bar = tile.querySelector(".pc-progress i"), pill = tile.querySelector(".pc-pill");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MINS = [106, 52, 74, 41, 88, 63, 35, 57, 96, 28, 47, 69, 44, 81, 38];   // pretend episode lengths, in minutes
+  var CYCLE = 40000, cur = 0, prog = 0, last = 0, playing = !reduce, shown = -1, hoverList = false;
+
+  items.forEach(function (it) {
+    var eq = document.createElement("span"); eq.className = "pc-eq"; eq.setAttribute("aria-hidden", "true");
+    eq.innerHTML = "<i></i><i></i><i></i>"; it.querySelector(".pc-card").appendChild(eq);
+    var view = document.createElement("span"); view.className = "pc-view"; view.setAttribute("aria-hidden", "true");
+    view.innerHTML = 'View<svg viewBox="0 0 24 24"><path d="M8 16L16 8M9.5 8H16v6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; it.querySelector(".pc-card").appendChild(view);
+  });
+  list.addEventListener("pointerenter", function () { hoverList = true; });
+  list.addEventListener("pointerleave", function () { hoverList = false; });
+
+  function heb(m) {
+    var h = Math.floor(m / 60), r = m % 60;
+    if (!h) return r + " דק׳";
+    var hw = h === 1 ? "שעה" : h === 2 ? "שעתיים" : h + " שעות";
+    return r ? hw + " ו" + r + " דק׳" : hw;
+  }
+  function setLeft() {
+    var m = Math.max(1, Math.ceil(MINS[cur % MINS.length] * (1 - prog)));
+    if (m !== shown) { shown = m; left.textContent = heb(m); }
+  }
+  function pick(k, follow) {
+    cur = (k + items.length) % items.length; prog = 0; shown = -1;
+    var it = items[cur];
+    art.src = it.querySelector(".pc-art").getAttribute("src");
+    nowT.textContent = it.querySelector(".pc-title").textContent;
+    nowS.textContent = it.querySelector(".pc-sub").textContent || "Podcast";
+    items.forEach(function (x, i) { x.classList.toggle("is-current", i === cur); });
+    setLeft();
+    // keep the playing cover in view, unless someone is browsing the shelf
+    if (follow && !hoverList) {
+      var c = it.offsetLeft - list.offsetLeft, pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
+      if (c < list.scrollLeft || c + it.offsetWidth > list.scrollLeft + list.clientWidth) list.scrollTo({ left: c - pad, behavior: reduce ? "auto" : "smooth" });
+    }
+  }
+  function setPlaying(p) {
+    playing = p; tile.classList.toggle("is-paused", !p);
+    pill.setAttribute("aria-label", p ? "Pause" : "Play");
+  }
+  tile.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pc]"); if (!b) return;
+    var a = b.dataset.pc;
+    if (a === "toggle") setPlaying(!playing);
+    if (a === "next") pick(cur + 1, true);
+    if (a === "prev") pick(cur - 1, true);
+  });
+  (function frame(t) {
+    if (playing && last) { prog += (t - last) / CYCLE; if (prog >= 1) pick(cur + 1, true); else setLeft(); }
+    last = t; bar.style.width = (prog * 100).toFixed(2) + "%"; requestAnimationFrame(frame);
+  })(0);
+  pick(0, false); setPlaying(playing);
 })();
