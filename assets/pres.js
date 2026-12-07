@@ -911,3 +911,55 @@
   new MutationObserver(soon).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   fit();
 })();
+
+/* Wireframe 2: as the [data-dev] stretch scrolls, the chat plays out on the phone, then the phone grows into a Mac window holding the sketch */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var devs = Array.prototype.slice.call(document.querySelectorAll("[data-dev]"));
+  if (!devs.length || reduce) return;
+  var sm = function (p, a, b) { var x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var mix = function (c1, c2, t) { return "rgb(" + c1.map(function (v, i) { return Math.round(lerp(v, c2[i], t)); }).join(",") + ")"; };
+  devs = devs.map(function (el) {
+    return { el: el, area: el.querySelector(".pres-dev__area"), box: el.querySelector(".pres-dev__box"), screen: el.querySelector(".pres-dev__screen"),
+             phone: el.querySelector(".pres-dev__phone"), mac: el.querySelector(".pres-dev__mac"), chat: el.querySelector("[data-dev-chat]"),
+             lines: Array.prototype.slice.call(el.querySelectorAll("[data-dev-line]")), boxes: Array.prototype.slice.call(el.querySelectorAll("[data-dev-box]")),
+             capA: el.querySelector('[data-dev-cap="a"]'), capB: el.querySelector('[data-dev-cap="b"]'), shift: 0 };
+  });
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var vh = window.innerHeight;
+    devs.forEach(function (d) {
+      var r = d.el.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return;
+      var P = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+      var aw = d.area.clientWidth, ah = d.area.clientHeight;
+      // phone: as tall as the space allows, up to 620px; Mac window: 16:10, as wide as fits
+      var ph = Math.min(ah, 620), pw = ph * .48; if (pw > aw * .86) { pw = aw * .86; ph = pw / .48; }
+      var mw = Math.min(aw, 980, ah * 1.6), mh = mw / 1.6;
+      var m = sm(P, .56, .8);
+      var w = lerp(pw, mw, m), h = lerp(ph, mh, m), bz = lerp(Math.max(6, pw * .032), 0, m), rad = lerp(pw * .16, 12, m);
+      var s = d.box.style;
+      s.setProperty("--pw", pw.toFixed(1) + "px"); s.setProperty("--ph", ph.toFixed(1) + "px"); s.setProperty("--bz", bz.toFixed(2) + "px");
+      s.width = w.toFixed(1) + "px"; s.height = h.toFixed(1) + "px"; s.borderRadius = rad.toFixed(1) + "px";
+      s.background = mix([27, 27, 29], [230, 229, 232], m);
+      d.screen.style.background = mix([31, 30, 29], [242, 242, 242], sm(P, .59, .67));
+      d.phone.style.opacity = (1 - sm(P, .57, .65)).toFixed(3);
+      d.mac.style.width = mw.toFixed(1) + "px"; d.mac.style.height = mh.toFixed(1) + "px";
+      d.mac.style.opacity = sm(P, .59, .68).toFixed(3);
+      // the chat: the question first, then the answer line by line, with the screen following the newest line
+      var n = d.lines.length, last = null;
+      d.lines.forEach(function (ln, i) { var on = P > .05 + (.44 * i / n); ln.classList.toggle("on", on); if (on) last = ln; });
+      var view = d.phone.clientHeight, want = 0;
+      if (last) { var bottom = last.offsetTop + last.offsetHeight; want = Math.max(0, bottom - view * .74); }
+      d.shift = lerp(d.shift, want, .22); if (Math.abs(d.shift - want) > .5) req();
+      d.chat.style.transform = "translateY(" + (-d.shift).toFixed(1) + "px)";
+      // the sketch boxes settle in once the window is open
+      d.boxes.forEach(function (b, i) { b.classList.toggle("on", P > .6 + i * .014); });
+      d.capA.style.opacity = (1 - sm(P, .56, .61)).toFixed(3); d.capB.style.opacity = sm(P, .66, .72).toFixed(3);
+    });
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); req();
+  new MutationObserver(req).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+})();

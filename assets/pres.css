@@ -590,3 +590,88 @@ body.has-pres .pres { margin-top: 24px; }
 .home .pres .pres-end .pres-btn--ghost:active { transform: none; opacity: .7; }
 .home .pres .pres-end { align-items: center; gap: 12px 28px; }
 .home .pres .pres-end .pres-btn--ghost { color: #2997ff; }  /* the presentation is always dark: the dark-mode accent keeps the link readable */
+
+/* Wireframe 2: the chat plays out on a phone, then the phone grows into a Mac window with the sketch */
+.pres-dev { position: relative; height: 340vh; }
+.pres-dev__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; padding: max(92px, 11vh) 0 86px; box-sizing: border-box; overflow: hidden; }
+.pres-dev__head { flex: none; text-align: center; }
+.pres-dev__head .pres-sub { margin-bottom: 0; }
+.pres-dev__area { position: relative; flex: 1; min-height: 0; width: min(1040px, 92vw); margin: max(18px, 3vh) 0 10px; display: grid; place-items: center; }
+.pres-dev__box { --pw: 280px; --ph: 580px; --bz: 9px; position: relative; width: var(--pw); height: var(--ph); border-radius: 44px; background: #1b1b1d; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 40px 80px -30px rgba(0,0,0,.8); will-change: width, height; }
+.pres-dev__screen { position: absolute; inset: var(--bz); border-radius: inherit; overflow: hidden; background: #1f1e1d; isolation: isolate; }
+.pres-dev__phone, .pres-dev__mac { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.pres-dev__phone { width: calc(var(--pw) - 2 * var(--bz)); height: calc(var(--ph) - 2 * var(--bz)); font-size: calc(var(--pw) * .041); }
+.pres-dev__island { position: absolute; top: 2.6%; left: 50%; width: 32%; height: 4.4%; transform: translateX(-50%); border-radius: 99px; background: #000; z-index: 3; }
+.pres-dev__chatwrap { position: absolute; inset: 0; overflow: hidden; }
+.pres-dev__chatwrap::before { content: ""; position: absolute; inset: 0 0 auto; height: 13%; background: linear-gradient(#1f1e1d 55%, transparent); z-index: 2; }
+.dev-chat { position: absolute; left: 0; right: 0; top: 0; padding: 22% 8% 30%; color: #e8e6e1; font-family: Georgia, "Times New Roman", serif; line-height: 1.42; will-change: transform; }
+.dev-chat > * { margin: 0 0 .9em; opacity: 0; transform: translateY(.8em); filter: blur(3px); transition: opacity .45s ease, transform .45s cubic-bezier(.2,.9,.3,1), filter .45s ease; }
+.dev-chat > .on { opacity: 1; transform: none; filter: none; }
+.dev-chat__me { margin-left: auto !important; max-width: 82%; padding: .7em .95em; border-radius: 1.1em; background: #393937; font-family: -apple-system, system-ui, sans-serif; font-size: .92em; line-height: 1.35; }
+.dev-chat h4 { font-size: 1em; font-weight: 700; margin-bottom: .45em; }
+.dev-chat ul { padding-left: 1.1em; }
+.dev-chat li { list-style: disc; }
+.dev-chat b { font-weight: 700; }
+.dev-chat__input { position: absolute; left: 5%; right: 5%; bottom: 3.5%; display: flex; align-items: center; gap: .6em; padding: .75em .9em; border-radius: 99px; background: #30302e; color: #8e8d89; font: .9em/1 -apple-system, system-ui, sans-serif; z-index: 2; }
+.dev-chat__input i { font-style: normal; display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: #444441; color: #ddd; }
+.pres-dev__phone::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, #1f1e1d 70%); pointer-events: none; z-index: 1; }
+.pres-dev__mac { opacity: 0; display: flex; flex-direction: column; background: #f2f2f2; container-type: size; }
+.pres-dev__bar { flex: none; height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #e6e5e8; border-bottom: 1px solid #d3d2d6; }
+.pres-dev__bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.18); }
+.pres-dev__bar i:nth-child(2) { background: #febc2e; }
+.pres-dev__bar i:nth-child(3) { background: #28c840; }
+.dev-sketch { flex: 1; min-height: 0; display: grid; place-items: center; padding: 3cqh 0; }
+.dev-sketch__grid { width: min(46cqw, 72cqh); display: grid; grid-template-columns: repeat(6, 1fr); gap: min(1.3cqw, 2cqh); }
+.dev-sketch__grid span { grid-column: span var(--c); display: grid; place-items: center; min-height: min(13cqw, 18cqh); padding: 1cqw; border: 1.5px solid #555; background: #f2f2f2; color: #111; text-align: center; font: 500 clamp(8px, min(2.05cqw, 3.1cqh), 22px)/1.2 -apple-system, "Inter", system-ui, sans-serif; opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .5s cubic-bezier(.2,.9,.3,1); }
+.dev-sketch__grid span.on { opacity: 1; transform: none; }
+.pres-dev__cap { position: relative; flex: none; height: 1.4em; margin: 0; width: 100%; text-align: center; color: rgba(255,255,255,.55); font-size: 14px; }
+.pres-dev__cap span { position: absolute; inset: 0; transition: opacity .35s ease; }
+.pres-dev__cap [data-dev-cap="b"] { opacity: 0; }
+.pres-dev__still { display: none; }
+@media (max-width: 640px) {
+  .pres-dev { height: 300vh; }
+  .pres-dev__stage { padding-top: 84px; padding-bottom: 80px; }
+  .dev-sketch__grid { width: min(76cqw, 92cqh); gap: min(2cqw, 2.4cqh); }
+  .dev-sketch__grid span { min-height: min(18cqw, 17cqh); font-size: clamp(7px, min(3.2cqw, 3.6cqh), 14px); }
+  .pres-dev__bar { height: 22px; gap: 6px; padding: 0 10px; }
+  .pres-dev__bar i { width: 9px; height: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pres-dev { height: auto; }
+  .pres-dev__stage { display: none; }
+  .pres-dev__still { display: block; padding: 12vh 0; }
+}
+
+/* The Hummingbird opening: all three versions side by side, in one screen */
+.pres-beat--trio { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 88px; padding-bottom: 88px; box-sizing: border-box; }
+.pres-trio { width: min(1280px, 94vw); margin: clamp(20px, 4vh, 44px) auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
+.pres-trio__item { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pres-trio__tag { align-self: flex-start; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,.1); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .01em; }
+.pres-trio__item:last-child .pres-trio__tag { background: #fff; color: #000; }
+.pres-trio .pres-frame { aspect-ratio: 8 / 5; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 24px 60px -30px rgba(80,130,255,.45); }
+.pres-trio .pres-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pres-trio figcaption { margin: 0; color: rgba(255,255,255,.6); font-size: 14px; line-height: 1.35; text-align: left; }
+/* phones: version 1 on top, versions 2 and 3 side by side under it, so all three still fit on one screen */
+@media (max-width: 640px) {
+  .pres-beat--trio { padding-top: 76px; padding-bottom: 76px; }
+  .pres-trio { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+  .pres-trio__item:first-child { grid-column: 1 / -1; }
+  .pres-trio__tag { font-size: 11px; padding: 3px 8px; }
+  .pres-trio figcaption { font-size: 12px; }
+}
+@media (max-width: 640px) {
+  .pres-beat--trio { padding-top: 72px; padding-bottom: 84px; }
+  .pres-beat--trio .pres-eyebrow { margin-bottom: 8px; }
+  .pres-beat--trio .pres-h2 { font-size: 30px; }
+  .pres-beat--trio .pres-sub { font-size: 15px; line-height: 1.4; margin-top: 10px; }
+  .pres-trio { margin-top: 18px; gap: 12px 10px; }
+  .pres-trio__item { gap: 6px; }
+  .pres-trio__item:first-child { width: 80%; justify-self: center; }
+}
+/* short phones (iPhone SE size): the tags already name each version, so the captions step aside to keep all three on screen */
+@media (max-width: 640px) and (max-height: 760px) {
+  .pres-trio figcaption { display: none; }
+  .pres-trio__item:first-child { width: 58%; }
+  .pres-beat--trio .pres-sub { font-size: 14px; }
+  .pres-beat--trio .pres-h2 { font-size: 27px; }
+}
