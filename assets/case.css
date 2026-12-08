@@ -880,3 +880,10 @@ body.is-summary .cs-section ul.bullets--cards > li.detail { display: none; }
   .gvs--three .gvs__btns i { padding: 1.6cqw 2.6cqw; border-radius: 2.6cqw; font-size: 3.2cqw; }
   .gvs--three .gvs__tag { top: -4.4cqw; font-size: 3cqw; padding: 1cqw 3cqw; }
 }
+
+/* Clock + Messages side by side, sized so both recordings share one height */
+.gif-duo { display: grid; grid-template-columns: minmax(0, 1.017fr) minmax(0, 2.092fr); gap: 16px; align-items: start; min-width: 0; }
+.gif-duo > figure { margin: 0; min-width: 0; }
+/* A wide widget: the same corner as the square ones (13.6% of its height) */
+.gif-fig--widget.gif-fig--wide .gif-fig__frame { border-radius: 6.6% / 13.8%; }
+@media (max-width: 720px) { .gif-duo { gap: 10px; } }
