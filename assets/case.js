@@ -30,7 +30,7 @@
   var box = document.querySelector(".cs-lightbox");
   if (!box || typeof box.showModal !== "function") return;
   var img = box.querySelector("img"), cap = box.querySelector(".cs-lightbox-cap"), opener = null;
-  var SKIP = ".pres-sheet, .pres-clones, .pres-cine__bg, .pres-ct, .pres-ct-wrap, .pres-spin__still, .pres-rx, .cs2-head, a, .cs-lightbox";
+  var SKIP = ".pres-sheet, .pres-clones, .pres-cine__bg, .pres-ct, .pres-ct-wrap, .pres-spin__still, .pres-rx, .cs2-head, a, .cs-lightbox, .aw";
   function open(src, alt, caption, from) {
     opener = from;
     img.src = src; img.alt = alt || "";
@@ -322,5 +322,148 @@
     }
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
     window.addEventListener("scroll", req, { passive: true }); window.addEventListener("resize", req); frame();
+  });
+})();
+
+/* ---------- Watch tour: every flow's screens, one at a time, inside the drawn watch ----------
+   The flow data lives once on the page (#aw-flows); each tour builds its screens from it on demand.
+   Plays on its own while on screen (not with reduced motion), moving to the next flow at the end
+   of each one. A manual step pauses it. Tall screens scroll down inside the watch.
+   The screens work like a Figma prototype: their buttons lead where they would in the app. */
+(function () {
+  "use strict";
+  var dataEl = document.getElementById("aw-flows");
+  if (!dataEl) return;
+  var FLOWS = JSON.parse(dataEl.textContent);
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  [].slice.call(document.querySelectorAll("[data-aw-tour]")).forEach(function (tour) {
+    var screen = tour.querySelector(".aw-screen"), watch = tour.querySelector(".aw"), tilt = tour.querySelector(".aw-tilt");
+    var glow = tour.querySelector(".aw-glow"), glowImg = glow.querySelector("img"), stage = tour.querySelector(".aw-tour__stage");
+    var chips = [].slice.call(tour.querySelectorAll("[data-aw-flow]")), prog = tour.querySelector(".aw-prog");
+    var now = tour.querySelector(".aw-tour__now"), nowN = now.querySelector("small"), nowT = now.querySelector("span");
+    var play = tour.querySelector("[data-aw-play]");
+    var f = 0, i = 0, shots = [], bars = [], timer = 0, scrollT = 0, glowT = 0, inView = false, playing = !reduce, built = false;
+    // prototype layer: the screen's own buttons, placed from the Figma frames (156 x 212)
+    var hot = document.createElement("div"), hintT = 0, tapT = 0; hot.className = "aw-hot";
+
+    function tall(s) { return s.naturalWidth && s.naturalHeight / s.naturalWidth > screen.clientHeight / screen.clientWidth + .06; }
+    function dwell() { var s = shots[i]; if (FLOWS[f].shots[i] && FLOWS[f].shots[i].fast) return 550; return s && s.complete && tall(s) ? 4600 : 2100; }
+    function build(k) {
+      f = (k + FLOWS.length) % FLOWS.length; built = true;
+      var flow = FLOWS[f];
+      screen.textContent = ""; prog.textContent = "";
+      shots = flow.shots.map(function (d) {
+        var im = new Image(); im.className = "aw-shot"; im.alt = ""; im.width = d.w; im.height = d.h; im.decoding = "async"; im.src = d.src;
+        screen.appendChild(im); return im;
+      });
+      screen.appendChild(hot);
+      bars = flow.shots.map(function (d, j) {
+        var b = document.createElement("button"); b.type = "button";
+        b.setAttribute("aria-label", "Screen " + (j + 1) + " of " + flow.shots.length + ": " + d.label);
+        b.addEventListener("click", function () { manual(j); });
+        prog.appendChild(b); return b;
+      });
+      chips.forEach(function (c, j) { c.setAttribute("aria-pressed", String(j === f)); });
+    }
+    function scrollIn(s) {
+      clearTimeout(scrollT); s.classList.remove("is-scroll"); s.style.transform = "";
+      if (!s.complete || !s.naturalWidth) { s.addEventListener("load", function () { if (shots[i] === s) { scrollIn(s); plan(); } }, { once: true }); return; }
+      if (!tall(s)) return;
+      scrollT = setTimeout(function () { s.classList.add("is-scroll"); s.style.transform = "translateY(-" + (s.clientHeight - screen.clientHeight) + "px)"; }, reduce ? 0 : 900);
+    }
+    function show(k) {
+      // typing on a keypad: swap straight to the next screen instead of sliding, so only the digits change
+      var from = FLOWS[f].shots[i];
+      screen.classList.toggle("is-typing", !!(from && from.fast && k === i + 1));
+      i = Math.max(0, Math.min(k, shots.length - 1));
+      var d = FLOWS[f].shots[i];
+      shots.forEach(function (s, j) {
+        s.classList.toggle("is-on", j === i); s.classList.toggle("is-past", j < i);
+        if (j !== i) { s.classList.remove("is-scroll"); s.style.transform = ""; }
+      });
+      scrollIn(shots[i]);
+      spots(d);
+      bars.forEach(function (b, j) { b.classList.toggle("is-done", j < i); if (j === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+      watch.setAttribute("aria-label", FLOWS[f].title + ", screen " + (i + 1) + ": " + d.alt);
+      nowN.textContent = FLOWS[f].name + " · " + (i + 1) + " / " + shots.length;
+      nowT.textContent = d.label;
+      // the glow follows the screen, with a short fade so it doesn't flash
+      clearTimeout(glowT); glow.classList.add("is-swap");
+      glowT = setTimeout(function () { glowImg.src = d.src; glow.classList.remove("is-swap"); }, 250);
+      plan();
+    }
+    function step(dir) {
+      var k = i + dir;
+      if (k >= shots.length) { build(f + 1); show(0); }
+      else if (k < 0) { build(f - 1); show(shots.length - 1); }
+      else show(k);
+    }
+    function spots(d) {
+      clearTimeout(tapT); hot.textContent = "";
+      (d.hot || []).forEach(function (h) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "aw-spot";
+        if (h[2] >= 156 && h[3] >= 212) b.classList.add("is-whole");
+        b.style.left = (h[0] / 1.56) + "%"; b.style.top = (h[1] / 2.12) + "%";
+        b.style.width = (h[2] / 1.56) + "%"; b.style.height = (h[3] / 2.12) + "%";
+        b.setAttribute("aria-label", h[5]); b.setAttribute("data-to", h[4].join(","));
+        b.addEventListener("click", function (e) {
+          e.stopPropagation(); go(h[4][0], h[4][1]);
+          // keep keyboard focus on the watch: the new screen's first button
+          var first = hot.querySelector(".aw-spot"); if (first) first.focus({ preventScroll: true });
+        });
+        hot.appendChild(b);
+      });
+    }
+    function go(fl, k) { setPlaying(false); if (fl !== f) build(fl); show(k); }
+    // a tap that misses every button lights them up for a moment, the way a Figma prototype does
+    hot.addEventListener("click", function () {
+      setPlaying(false); clearTimeout(hintT);
+      hot.classList.remove("is-hint"); void hot.offsetWidth; hot.classList.add("is-hint");
+      hintT = setTimeout(function () { hot.classList.remove("is-hint"); }, 900);
+    });
+    function plan() {
+      clearTimeout(timer); clearTimeout(tapT);
+      var go = playing && inView && !document.hidden;
+      tour.classList.toggle("is-playing", go);
+      tour.style.setProperty("--aw-dwell", dwell() + "ms");
+      if (go) timer = setTimeout(function () {
+        // during autoplay, show the tap on the button that leads to the next screen
+        var next = i + 1 < shots.length ? [f, i + 1] : null, b = next && hot.querySelector('[data-to="' + next.join(",") + '"]');
+        if (!b || reduce) { step(1); return; }
+        b.classList.add("is-tap"); tapT = setTimeout(function () { step(1); }, 420);
+      }, dwell());
+    }
+    function setPlaying(v) {
+      playing = v; tour.classList.toggle("is-auto", v);
+      play.setAttribute("aria-label", v ? "Pause the walkthrough" : "Play the walkthrough");
+      // the live region only speaks when someone is stepping through by hand
+      now.setAttribute("aria-live", v ? "off" : "polite");
+      plan();
+    }
+    function manual(k) { setPlaying(false); show(k); }
+    chips.forEach(function (c, j) { c.addEventListener("click", function () { build(j); show(0); }); });
+    tour.querySelector("[data-aw-prev]").addEventListener("click", function () { setPlaying(false); step(-1); });
+    tour.querySelector("[data-aw-next]").addEventListener("click", function () { setPlaying(false); step(1); });
+    play.addEventListener("click", function () { if (playing) setPlaying(false); else { setPlaying(true); step(1); } });
+
+    // a gentle tilt toward the pointer, like holding the watch up to look at it
+    if (finePointer && !reduce) {
+      stage.addEventListener("pointermove", function (e) {
+        var r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        tilt.style.transform = "rotateY(" + (x * 12).toFixed(2) + "deg) rotateX(" + (-y * 10).toFixed(2) + "deg)";
+      });
+      stage.addEventListener("pointerleave", function () { tilt.style.transform = ""; });
+    }
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        inView = es[0].isIntersecting;
+        if (inView && !built) { build(0); show(0); }
+        plan();
+      }, { threshold: .35 }).observe(stage);
+    } else { inView = true; build(0); show(0); }
+    document.addEventListener("visibilitychange", plan);
+    setPlaying(playing);
   });
 })();

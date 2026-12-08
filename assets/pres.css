@@ -59,6 +59,11 @@ body.has-pres.is-summary .cs2-side { display: none; }
 .pres-words span { color: rgba(255, 255, 255, .16); transition: color .35s ease, text-shadow .35s ease; }
 .pres-words span.on { color: #fff; }
 .pres-words span.hot.on { text-shadow: var(--glow); }
+/* the Apple logo has no width until the scroll reaches "Apple"; then it opens a gap, pushing the word aside, and pops in */
+.pres-words .apple-ic { display: inline-block; width: 0; height: .8em; margin: 0; vertical-align: -.02em; fill: currentColor; opacity: 0; scale: .3; rotate: -12deg; transform-origin: 50% 70%;
+  transition: width .55s cubic-bezier(.32, .72, 0, 1), margin .55s cubic-bezier(.32, .72, 0, 1), opacity .3s ease .12s, scale .6s cubic-bezier(.34, 1.56, .64, 1) .1s, rotate .6s cubic-bezier(.34, 1.56, .64, 1) .1s; }
+.pres-words span.on .apple-ic { width: .8em; margin-right: .1em; opacity: 1; scale: 1; rotate: 0deg; }
+@media (prefers-reduced-motion: reduce) { .pres-words .apple-ic { transition: none; } }
 
 /* ---------- Principle tiles ---------- */
 .pres-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; margin-top: 64px; text-align: left; }
