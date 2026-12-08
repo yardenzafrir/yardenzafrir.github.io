@@ -1014,3 +1014,87 @@ body.has-pres.is-summary .aw-tour-sec { display: none; }
 
 /* Watch tour, first-use typing: keypad screens swap with a quick fade, no slide */
 .aw-screen.is-typing .aw-shot, .aw-screen.is-typing .aw-shot.is-past { translate: 0 0; transition: opacity .12s linear; }
+
+/* ==========================================================================
+   Portfolio case, "Optimizing after launch": a recreated Umami journey report
+   that plays through how the 82% dropoff was read. Plays once on screen; Replay restarts it.
+   ========================================================================== */
+.jrn { max-width: 620px; margin: 28px auto; border-radius: 16px; overflow: hidden; background: #1a1a1a; color: #f2f2f7; text-align: left;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 24px 60px -30px rgba(20, 40, 90, .45); --jrn-e: cubic-bezier(.32, .72, 0, 1); }
+.jrn__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #232325; border-bottom: 1px solid rgba(255, 255, 255, .08); font-size: 12px; font-weight: 600; color: #d1d1d6; }
+.jrn__bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.jrn__bar i:nth-child(2) { background: #febc2e; } .jrn__bar i:nth-child(3) { background: #28c840; margin-right: 8px; }
+.jrn__bar em { margin-left: auto; font-style: normal; font-weight: 500; opacity: .6; }
+.jrn__replay { margin-left: 10px; padding: 3px 10px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .1); color: inherit; font: inherit; font-size: 11.5px; cursor: pointer; }
+.jrn__replay:hover { background: rgba(255, 255, 255, .18); }
+.jrn__replay:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
+.jrn__body { display: grid; gap: 22px; padding: 22px 22px 20px; }
+
+/* the journey: two steps, a connector, and the tooltip from the screenshot */
+.jrn__flow { position: relative; display: grid; gap: 14px; padding-right: 150px; }
+.jrn__flow::before { content: ""; position: absolute; left: 22px; top: 44px; width: 2px; height: 14px; background: #5a5a5e; transform-origin: top; scale: 1 0; }
+.jrn__step { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 8px; background: #262628; font-size: 14px; font-weight: 500; opacity: 0; translate: 0 8px; }
+.jrn__step svg { flex: none; width: 16px; height: 16px; opacity: .9; }
+.jrn__step b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.jrn__step--to { background: #3a3a3d; }
+.jrn__tip { position: absolute; right: 0; top: 22px; display: grid; margin: 0; padding: 7px 11px; border-radius: 6px; background: #fff; color: #1c1c1e; font-size: 13px; line-height: 1.35; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); opacity: 0; scale: .85; transform-origin: 20% 100%; }
+.jrn .jrn__tip span { color: #3a3a3c; }   /* page rules tint spans inside paragraphs; the tooltip is white */
+.jrn .jrn__tip .jrn__drop { position: relative; width: max-content; color: #ff3b30; }
+.jrn .jrn__verdict span { color: #e5e5ea; }
+.jrn__drop::after { content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 1.5px; background: currentColor; transform-origin: left; scale: 0 1; }
+
+/* the reading: the baseline, the real share, the sample */
+.jrn__read { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.jrn__k { margin: 0 0 2px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8e8e93; opacity: 0; }
+.jrn__row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 3.2em; align-items: center; gap: 12px; font-size: 13.5px; color: #c7c7cc; opacity: 0; translate: 0 6px; }
+.jrn__row b { text-align: right; color: #f2f2f7; font-variant-numeric: tabular-nums; }
+.jrn__track { position: relative; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.jrn__track i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: inherit; background: #8e8e93; transform-origin: left; scale: 0 1; }
+.jrn__row--hi { color: #f2f2f7; }
+.jrn__row--hi .jrn__track i { background: #30d158; }
+.jrn__row--hi b { color: #30d158; }
+.jrn__ppl { display: flex; gap: 6px; }
+.jrn__ppl i { width: 14px; height: 14px; border-radius: 50%; background: #0a84ff; opacity: 0; scale: .2; }
+.jrn__verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; padding: 12px 14px; border-radius: 10px; background: rgba(48, 209, 88, .12); box-shadow: inset 0 0 0 1px rgba(48, 209, 88, .35); font-size: 13.5px; line-height: 1.45; color: #e5e5ea; opacity: 0; translate: 0 8px; }
+.jrn__verdict b { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #30d158; }
+
+/* the timeline: the report, the tooltip, then the reading that crosses out the scare */
+.jrn.is-in .jrn__step { animation: jrn-up .5s var(--jrn-e) forwards; }
+.jrn.is-in .jrn__step--to { animation-delay: .2s; }
+.jrn.is-in .jrn__flow::before { animation: jrn-grow .35s ease-out .55s forwards; }
+.jrn.is-in .jrn__tip { animation: jrn-pop .45s cubic-bezier(.34, 1.56, .64, 1) .9s forwards; }
+.jrn.is-in .jrn__k { animation: jrn-up .5s var(--jrn-e) 2s forwards; }
+.jrn.is-in .jrn__row { animation: jrn-up .5s var(--jrn-e) 2.2s forwards; }
+.jrn.is-in .jrn__row .jrn__track i { animation: jrn-bar .9s var(--jrn-e) 2.45s forwards; }
+.jrn.is-in .jrn__row--hi { animation-delay: 2.9s; }
+.jrn.is-in .jrn__row--hi .jrn__track i { animation-delay: 3.15s; }
+.jrn.is-in .jrn__row--n { animation-delay: 3.7s; }
+.jrn.is-in .jrn__ppl i { animation: jrn-dot .4s cubic-bezier(.34, 1.56, .64, 1) 3.95s forwards; }
+.jrn.is-in .jrn__ppl i:nth-child(2) { animation-delay: 4.1s; }
+.jrn.is-in .jrn__ppl i:nth-child(3) { animation-delay: 4.25s; }
+.jrn.is-in .jrn__tip .jrn__drop { animation: jrn-dim .4s ease 4.8s forwards; }
+.jrn.is-in .jrn__drop::after { animation: jrn-bar .5s var(--jrn-e) 4.8s forwards; }
+.jrn.is-in .jrn__verdict { animation: jrn-up .6s var(--jrn-e) 5.3s forwards; }
+@keyframes jrn-up { to { opacity: 1; translate: 0 0; } }
+@keyframes jrn-grow { to { scale: 1 1; } }
+@keyframes jrn-pop { to { opacity: 1; scale: 1; } }
+@keyframes jrn-bar { to { scale: 1 1; } }
+@keyframes jrn-dot { to { opacity: 1; scale: 1; } }
+@keyframes jrn-dim { to { color: #8e8e93; } }
+
+.pres .jrn { margin-top: 44px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 40px 100px -40px rgba(80, 130, 255, .45); }
+@media (max-width: 560px) {
+  .jrn__bar em { display: none; }
+  .jrn__body { padding: 18px 16px; }
+  .jrn__flow { padding-right: 0; padding-top: 74px; }
+  .jrn__flow::before { top: 118px; }
+  .jrn__tip { top: 0; right: auto; left: 0; transform-origin: 20% 100%; }
+  .jrn__row { grid-template-columns: minmax(0, 1fr) 3em; gap: 6px 12px; }
+  .jrn__row > span:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jrn .jrn__step, .jrn .jrn__k, .jrn .jrn__row, .jrn .jrn__verdict, .jrn .jrn__tip, .jrn .jrn__ppl i { opacity: 1; translate: 0 0; scale: 1; animation: none !important; }
+  .jrn .jrn__flow::before, .jrn .jrn__track i, .jrn .jrn__drop::after { scale: 1 1; animation: none !important; }
+  .jrn .jrn__tip .jrn__drop { color: #8e8e93; animation: none !important; }
+  .jrn__replay { display: none; }
+}

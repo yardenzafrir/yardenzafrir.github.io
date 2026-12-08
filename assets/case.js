@@ -467,3 +467,19 @@
     setPlaying(playing);
   });
 })();
+
+/* Portfolio case: the recreated Umami journey plays once when it comes into view; Replay starts it over */
+(function () {
+  var els = [].slice.call(document.querySelectorAll("[data-jrn]"));
+  if (!els.length) return;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  els.forEach(function (el) {
+    var again = el.querySelector("[data-jrn-replay]");
+    if (again) again.addEventListener("click", function () { el.classList.remove("is-in"); void el.offsetWidth; el.classList.add("is-in"); });
+    if (reduce || !("IntersectionObserver" in window)) { el.classList.add("is-in"); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { el.classList.add("is-in"); io.disconnect(); }
+    }, { threshold: .45 });
+    io.observe(el);
+  });
+})();
