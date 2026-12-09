@@ -483,3 +483,18 @@
     io.observe(el);
   });
 })();
+
+/* Apple Watch case: light "and agreed." once its line passes 60% of the screen height; scrolling back undoes it */
+(function () {
+  var hs = [].slice.call(document.querySelectorAll("[data-agree]"));
+  if (!hs.length) return;
+  var t = 0;
+  function check() {
+    t = 0;
+    var line = innerHeight * .6;
+    hs.forEach(function (h) { var r = h.getBoundingClientRect(); h.classList.toggle("is-agreed", r.top + r.height / 2 < line && r.bottom > 0); });
+  }
+  function soon() { if (!t) t = requestAnimationFrame(check); }
+  addEventListener("scroll", soon, { passive: true }); addEventListener("resize", soon);
+  check();
+})();

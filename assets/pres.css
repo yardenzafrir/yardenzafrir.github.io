@@ -680,3 +680,7 @@ body.has-pres .pres { margin-top: 24px; }
   .pres-beat--trio .pres-sub { font-size: 14px; }
   .pres-beat--trio .pres-h2 { font-size: 27px; }
 }
+
+/* Two tiles side by side, centered (Apple Watch case: app vs device cost) */
+.pres-tiles--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin-left: auto; margin-right: auto; }
+@media (max-width: 720px) { .pres-tiles--two { grid-template-columns: minmax(0, 1fr); } }

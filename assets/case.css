@@ -1098,3 +1098,15 @@ body.has-pres.is-summary .aw-tour-sec { display: none; }
   .jrn .jrn__tip .jrn__drop { color: #8e8e93; animation: none !important; }
   .jrn__replay { display: none; }
 }
+
+/* Apple Watch case: "and agreed." turns green with a glow and a check draws in to its left as the line scrolls up the screen */
+.pres .agr { white-space: nowrap; transition: color .5s ease, text-shadow .6s ease; }
+.pres .agr-ck { display: inline-block; width: 0; height: .78em; margin: 0; vertical-align: -.04em; overflow: visible; opacity: 0; scale: .4;
+  fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
+  transition: width .5s cubic-bezier(.32, .72, 0, 1), margin .5s cubic-bezier(.32, .72, 0, 1), opacity .3s ease, scale .55s cubic-bezier(.34, 1.56, .64, 1); }
+.pres .agr-ck path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .45s cubic-bezier(.65, 0, .35, 1) .18s; }
+.pres [data-agree].is-agreed .agr { color: #34e36b;
+  text-shadow: 0 0 18px rgba(52, 227, 107, .75), 0 0 46px rgba(52, 227, 107, .5), 0 0 90px rgba(52, 227, 107, .3); }
+.pres [data-agree].is-agreed .agr-ck { width: .78em; margin-right: .14em; opacity: 1; scale: 1; filter: drop-shadow(0 0 10px rgba(52, 227, 107, .8)); }
+.pres [data-agree].is-agreed .agr-ck path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .pres .agr, .pres .agr-ck, .pres .agr-ck path { transition: none; } }
