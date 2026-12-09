@@ -486,13 +486,13 @@
 
 /* Apple Watch case: light "and agreed." once its line passes 60% of the screen height; scrolling back undoes it */
 (function () {
-  var hs = [].slice.call(document.querySelectorAll("[data-agree], [data-strike]"));
+  var hs = [].slice.call(document.querySelectorAll("[data-agree], [data-strike], [data-stamp]"));
   if (!hs.length) return;
   var t = 0;
   function check() {
     t = 0;
     var line = innerHeight * .6;
-    hs.forEach(function (h) { var r = h.getBoundingClientRect(); var on = r.top + r.height / 2 < line && r.bottom > 0; h.classList.toggle(h.hasAttribute("data-strike") ? "is-struck" : "is-agreed", on); });
+    hs.forEach(function (h) { var r = h.getBoundingClientRect(); var on = r.top + r.height / 2 < line && r.bottom > 0; h.classList.toggle(h.hasAttribute("data-strike") ? "is-struck" : h.hasAttribute("data-stamp") ? "is-stamped" : "is-agreed", on); });
   }
   function soon() { if (!t) t = requestAnimationFrame(check); }
   addEventListener("scroll", soon, { passive: true }); addEventListener("resize", soon);
