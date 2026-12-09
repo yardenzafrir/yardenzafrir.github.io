@@ -1110,3 +1110,12 @@ body.has-pres.is-summary .aw-tour-sec { display: none; }
 .pres [data-agree].is-agreed .agr-ck { width: .78em; margin-right: .14em; opacity: 1; scale: 1; filter: drop-shadow(0 0 10px rgba(52, 227, 107, .8)); }
 .pres [data-agree].is-agreed .agr-ck path { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) { .pres .agr, .pres .agr-ck, .pres .agr-ck path { transition: none; } }
+
+/* Apple Watch case: a hand-drawn red line crosses out “Too expensive” as the lesson scrolls into place */
+.pres .strk { position: relative; display: inline-block; }
+.pres .strk__ln { position: absolute; left: -3%; top: 8%; width: 106%; height: 84%; overflow: visible; pointer-events: none; }
+.pres .strk__ln path { fill: none; stroke: #ff3b30; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 8px rgba(255, 59, 48, .55));
+  transition: stroke-dashoffset .6s cubic-bezier(.65, 0, .35, 1); }
+.pres [data-strike].is-struck .strk__ln path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .pres .strk__ln path { transition: none; } }
