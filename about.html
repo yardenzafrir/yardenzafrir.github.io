@@ -28,9 +28,9 @@
   <link rel="expect" href="#ab-portrait" blocking="render">
   <link rel="preload" as="image" href="assets/yarden-portrait.jpg">
   <link rel="preload" as="image" href="assets/yarden-pixel.jpg">
-  <link rel="stylesheet" href="assets/styles.css?v=20261220n">
-  <link rel="stylesheet" href="assets/home.css?v=20261220n">
-  <link rel="stylesheet" href="assets/about.css?v=20261220n">
+  <link rel="stylesheet" href="assets/styles.css?v=20261220q">
+  <link rel="stylesheet" href="assets/home.css?v=20261220q">
+  <link rel="stylesheet" href="assets/about.css?v=20261220q">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="f2e3b175-2dd4-4345-b2f9-295f8e3a5272"></script>
 </head>
 <body class="home about-page" data-root="">
@@ -151,7 +151,7 @@
               <h2>Story time</h2>
               <ol class="ab-story" aria-label="Story time">
                 <li class="ab-story-item">
-                  <figure class="ab-polaroid"><img src="assets/about/story-1999.jpg" alt="" loading="lazy" decoding="async"></figure>
+                  <figure class="ab-polaroid"><button class="ab-polaroid-btn" type="button"><img src="assets/about/story-1999.jpg" alt="" loading="lazy" decoding="async"></button></figure>
                   <div>
                     <p class="ab-story-when">Circa 1999</p>
                     <h3>A promising beginning</h3>
@@ -159,7 +159,7 @@
                   </div>
                 </li>
                 <li class="ab-story-item">
-                  <figure class="ab-polaroid"><img src="assets/about/story-2004.jpg" alt="" loading="lazy" decoding="async"></figure>
+                  <figure class="ab-polaroid"><button class="ab-polaroid-btn" type="button"><img src="assets/about/story-2004.jpg" alt="" loading="lazy" decoding="async"></button></figure>
                   <div>
                     <p class="ab-story-when">Since 2004</p>
                     <h3>Discovering drawing</h3>
@@ -167,7 +167,7 @@
                   </div>
                 </li>
                 <li class="ab-story-item">
-                  <figure class="ab-polaroid"><img src="assets/about/story-2014.jpg" alt="" loading="lazy" decoding="async"></figure>
+                  <figure class="ab-polaroid"><button class="ab-polaroid-btn" type="button"><img src="assets/about/story-2014.jpg" alt="" loading="lazy" decoding="async"></button></figure>
                   <div>
                     <p class="ab-story-when">Since 2014</p>
                     <h3>THE FACEBOOK ERA</h3>
@@ -176,7 +176,7 @@
                   </div>
                 </li>
                 <li class="ab-story-item">
-                  <figure class="ab-polaroid"><img src="assets/about/story-2022.jpg" alt="" loading="lazy" decoding="async"></figure>
+                  <figure class="ab-polaroid"><button class="ab-polaroid-btn" type="button"><img src="assets/about/story-2022.jpg" alt="" loading="lazy" decoding="async"></button></figure>
                   <div>
                     <p class="ab-story-when">HackerU, 2022</p>
                     <h3>Taking design seriously</h3>
@@ -184,7 +184,7 @@
                   </div>
                 </li>
                 <li class="ab-story-item">
-                  <figure class="ab-polaroid"><img src="assets/about/story-2024.jpg" alt="" loading="lazy" decoding="async"></figure>
+                  <figure class="ab-polaroid"><button class="ab-polaroid-btn" type="button"><img src="assets/about/story-2024.jpg" alt="" loading="lazy" decoding="async"></button></figure>
                   <div>
                     <p class="ab-story-when">Technion, 2024</p>
                     <h3>Never stop learning</h3>
@@ -192,7 +192,7 @@
                   </div>
                 </li>
                 <li class="ab-story-item">
-                  <figure class="ab-polaroid"><img src="assets/about/story-today.jpg" alt="" loading="lazy" decoding="async"></figure>
+                  <figure class="ab-polaroid"><button class="ab-polaroid-btn" type="button"><img src="assets/about/story-today.jpg" alt="" loading="lazy" decoding="async"></button></figure>
                   <div>
                     <p class="ab-story-when">Today</p>
                     <h3>Designing for security</h3>
@@ -319,8 +319,17 @@
     </dialog>
   </main>
 
-  <script src="assets/config.js?v=20261220n"></script>
-  <script src="assets/main.js?v=20261220n"></script>
-  <script src="assets/about.js?v=20261220n"></script>
+  <dialog class="ab-storybox" aria-label="Story time photo">
+    <figure class="ab-storybox-frame">
+      <img alt="">
+      <figcaption><span class="ab-storybox-when"></span><strong class="ab-storybox-title"></strong></figcaption>
+    </figure>
+    <button class="ab-storybox-btn ab-storybox-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+    <button class="ab-storybox-btn ab-storybox-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+    <button class="ab-storybox-btn ab-storybox-next" type="button" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+  </dialog>
+  <script src="assets/config.js?v=20261220q"></script>
+  <script src="assets/main.js?v=20261220q"></script>
+  <script src="assets/about.js?v=20261220q"></script>
 </body>
 </html>

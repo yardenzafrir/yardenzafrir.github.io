@@ -131,3 +131,44 @@
   }, 2600);
   window.addEventListener("resize", function () { box.style.width = width(roles[i]) + "px"; });
 })();
+
+/* ---------- Story time: tap a polaroid to see the photo in full ---------- */
+(function () {
+  "use strict";
+  var box = document.querySelector(".ab-storybox"), btns = [].slice.call(document.querySelectorAll(".ab-polaroid-btn"));
+  if (!box || !btns.length) return;
+  var img = box.querySelector("img"), when = box.querySelector(".ab-storybox-when"), title = box.querySelector(".ab-storybox-title");
+  var prev = box.querySelector(".ab-storybox-prev"), next = box.querySelector(".ab-storybox-next"), at = 0, opener = null;
+  function info(b) { var it = b.closest(".ab-story-item"); return { when: it.querySelector(".ab-story-when").textContent, title: it.querySelector("h3").textContent }; }
+  btns.forEach(function (b) { var i = info(b); b.setAttribute("aria-label", "View photo: " + i.when + ", " + i.title); });
+  function show(i) {
+    at = Math.max(0, Math.min(btns.length - 1, i));
+    var b = btns[at], d = info(b);
+    img.src = b.querySelector("img").getAttribute("src"); img.alt = d.title + " (" + d.when + ")";
+    when.textContent = d.when; title.textContent = d.title;
+    prev.disabled = at === 0; next.disabled = at === btns.length - 1;
+    if (img.complete && img.naturalWidth) fit(); else img.onload = fit;
+  }
+  // Size the photo to fit the screen, so the frame hugs it
+  function fit() {
+    if (!img.naturalWidth) return;
+    var mw = Math.min(820, window.innerWidth - 56), mh = window.innerHeight - 150;
+    img.style.width = Math.round(Math.min(img.naturalWidth, mw, mh * img.naturalWidth / img.naturalHeight)) + "px";
+  }
+  window.addEventListener("resize", function () { if (box.open) fit(); });
+  btns.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      opener = b; show(i);
+      if (typeof box.showModal === "function") box.showModal(); else window.open(img.src, "_blank", "noopener");
+    });
+  });
+  box.querySelector(".ab-storybox-close").addEventListener("click", function () { box.close(); });
+  prev.addEventListener("click", function () { show(at - 1); });
+  next.addEventListener("click", function () { show(at + 1); });
+  box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+  box.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { show(at - 1); e.preventDefault(); }
+    else if (e.key === "ArrowRight") { show(at + 1); e.preventDefault(); }
+  });
+  box.addEventListener("close", function () { if (opener) opener.focus(); });
+})();

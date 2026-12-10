@@ -93,7 +93,24 @@
       s.buffer = noise; f.type = "bandpass"; f.frequency.value = (deep ? 1500 : 2600) * (0.9 + Math.random() * 0.2); f.Q.value = 1.4;
       g.gain.value = deep ? 0.22 : 0.16; s.connect(f).connect(g).connect(actx.destination); s.start();
     }
-    function chime() { tones([[523.25, 0], [783.99, 0.1]], 0.16); }
+    // Wake sound (original): two soft voices glide up a fifth and bloom into a warm chord, with a faint airy shimmer
+    function chime() {
+      var ctx = audio(); if (!ctx) return;
+      var t = ctx.currentTime + 0.01, out = ctx.createGain(), lp = ctx.createBiquadFilter();
+      lp.type = "lowpass"; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(4200, t + 0.28); lp.Q.value = 0.6;
+      out.gain.value = 0.15; lp.connect(out).connect(ctx.destination);
+      [[392, 587.33, 0], [493.88, 739.99, 0.03]].forEach(function (v) {        // G4→D5 and B4→F#5
+        var o = ctx.createOscillator(), g = ctx.createGain(), s = t + v[2];
+        o.type = "sine"; o.frequency.setValueAtTime(v[0], s); o.frequency.exponentialRampToValueAtTime(v[1], s + 0.22);
+        g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.8, s + 0.09); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.75);
+        o.connect(g).connect(lp); o.start(s); o.stop(s + 0.8);
+      });
+      var n = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.5), ctx.sampleRate), d = n.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / d.length);
+      var ns = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), ng = ctx.createGain();
+      ns.buffer = n; bp.type = "bandpass"; bp.Q.value = 3; bp.frequency.setValueAtTime(2500, t); bp.frequency.exponentialRampToValueAtTime(6500, t + 0.45);
+      ng.gain.value = 0.05; ns.connect(bp).connect(ng).connect(ctx.destination); ns.start(t);
+    }
     function sparkle() { tones([[1046.5, 0], [1318.5, 0.08], [1568, 0.16]], 0.08); }
 
     function settle(next) {
