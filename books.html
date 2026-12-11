@@ -24,9 +24,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>try{var t=localStorage.getItem("yz-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261221g">
-  <link rel="stylesheet" href="assets/home.css?v=20261221g">
-  <link rel="stylesheet" href="assets/books.css?v=20261221g">
+  <link rel="stylesheet" href="assets/styles.css?v=20261221h">
+  <link rel="stylesheet" href="assets/home.css?v=20261221h">
+  <link rel="stylesheet" href="assets/books.css?v=20261221h">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="f2e3b175-2dd4-4345-b2f9-295f8e3a5272"></script>
 </head>
 <body class="home books-page">
@@ -51,34 +51,19 @@
       <p class="bs-kicker"><span class="bs-kicker-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H18"/></svg></span>Books</p>
       <h1 class="bs-h1">Books on my shelf</h1>
       <p class="bs-sub">Design, product thinking and money, in English and Hebrew. Tap a book for a closer look and a place to find it.</p>
-      <p class="bs-meta"><span data-bk-count>22 books</span> &middot; 1 reading right now &middot; 12 read &middot; 9 on the wishlist</p>
+      <p class="bs-meta"><span data-bk-count>22 books</span> &middot; 13 read &middot; 9 on the wishlist</p>
     </header>
 
     <div class="bs-filters" role="group" aria-label="Show books">
       <button class="bs-chip" type="button" data-filter="all" aria-pressed="true">All <span class="bs-chip-n">22</span></button>
-      <button class="bs-chip" type="button" data-filter="reading" aria-pressed="false">Reading right now <span class="bs-chip-n">1</span></button>
-      <button class="bs-chip" type="button" data-filter="read" aria-pressed="false">Already read <span class="bs-chip-n">12</span></button>
-      <button class="bs-chip" type="button" data-filter="pending" aria-pressed="false">Pending <span class="bs-chip-n">0</span></button>
+      <button class="bs-chip" type="button" data-filter="read" aria-pressed="false">Already read <span class="bs-chip-n">13</span></button>
       <button class="bs-chip" type="button" data-filter="wishlist" aria-pressed="false">Wishlist <span class="bs-chip-n">9</span></button>
     </div>
     <p class="visually-hidden" aria-live="polite" data-bk-live></p>
 
     <div class="bs-shelves">
-      <section class="bs-shelf" data-cat="reading" aria-labelledby="shelf-reading">
-        <h2 class="bs-shelf-h" id="shelf-reading">Reading right now <span class="bs-shelf-n">1</span></h2>
-        <ul class="bs-grid" role="list">
-          <li class="bs-item" data-lang="en">
-            <a class="bs-link" href="https://www.google.com/search?tbm=bks&amp;q=Emotional+Design+Don+Norman" target="_blank" rel="noopener" data-book="2" aria-haspopup="dialog">
-              <span class="bs-cover bs-cover--img" aria-hidden="true"><img src="assets/books/emotional-design.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="bs-title">Emotional Design</span>
-              <span class="bs-author">Don Norman</span>
-              <span class="visually-hidden">, English</span>
-            </a>
-          </li>
-        </ul>
-      </section>
       <section class="bs-shelf" data-cat="read" aria-labelledby="shelf-read">
-        <h2 class="bs-shelf-h" id="shelf-read">Already read <span class="bs-shelf-n">12</span></h2>
+        <h2 class="bs-shelf-h" id="shelf-read">Already read <span class="bs-shelf-n">13</span></h2>
         <ul class="bs-grid" role="list">
           <li class="bs-item" data-lang="en">
             <a class="bs-link" href="https://www.google.com/search?tbm=bks&amp;q=HOOKED+Nir+Eyal" target="_blank" rel="noopener" data-book="0" aria-haspopup="dialog">
@@ -176,11 +161,15 @@
               <span class="visually-hidden">, English</span>
             </a>
           </li>
+          <li class="bs-item" data-lang="en">
+            <a class="bs-link" href="https://www.google.com/search?tbm=bks&amp;q=Emotional+Design+Don+Norman" target="_blank" rel="noopener" data-book="2" aria-haspopup="dialog">
+              <span class="bs-cover bs-cover--img" aria-hidden="true"><img src="assets/books/emotional-design.jpg" alt="" decoding="async"></span>
+              <span class="bs-title">Emotional Design</span>
+              <span class="bs-author">Don Norman</span>
+              <span class="visually-hidden">, English</span>
+            </a>
+          </li>
         </ul>
-      </section>
-      <section class="bs-shelf" data-cat="pending" aria-labelledby="shelf-pending">
-        <h2 class="bs-shelf-h" id="shelf-pending">Pending <span class="bs-shelf-n">0</span></h2>
-        <p class="bs-empty">Nothing here yet.</p>
       </section>
       <section class="bs-shelf" data-cat="wishlist" aria-labelledby="shelf-wishlist">
         <h2 class="bs-shelf-h" id="shelf-wishlist">Wishlist <span class="bs-shelf-n">9</span></h2>
@@ -284,7 +273,7 @@
   <script>window.YZ_BOOKS = [
     {t:'HOOKED',a:'Nir Eyal',o:'',lang:'en',cat:'Already read',bg:'#f2d23c',ink:'#1c1c1e',url:'https://www.google.com/search?tbm=bks&q=HOOKED+Nir+Eyal'},
     {t:'The Design of Everyday Things',a:'Don Norman',o:'',lang:'en',cat:'Already read',bg:'#e8e4da',ink:'#1c1c1e',url:'https://www.google.com/search?tbm=bks&q=The+Design+of+Everyday+Things+Don+Norman'},
-    {t:'Emotional Design',a:'Don Norman',o:'',lang:'en',cat:'Reading right now',bg:'#d6453d',ink:'#ffffff',url:'https://www.google.com/search?tbm=bks&q=Emotional+Design+Don+Norman'},
+    {t:'Emotional Design',a:'Don Norman',o:'',lang:'en',cat:'Already read',bg:'#d6453d',ink:'#ffffff',url:'https://www.google.com/search?tbm=bks&q=Emotional+Design+Don+Norman'},
     {t:'Good Money',a:'Shaul Amsterdamski',o:'כסף טוב',lang:'he',cat:'Already read',bg:'#1f7a5a',ink:'#ffffff',url:'https://www.google.com/search?tbm=bks&q=%D7%9B%D7%A1%D7%A3+%D7%98%D7%95%D7%91+%D7%A9%D7%90%D7%95%D7%9C+%D7%90%D7%9E%D7%A1%D7%98%D7%A8%D7%93%D7%9E%D7%A1%D7%A7%D7%99'},
     {t:'Investing for the Lazy',a:'Tamir Manduvsky',o:'השקעות לעצלנים',lang:'he',cat:'Already read',bg:'#f5f1e6',ink:'#1d3b8b',url:'https://www.google.com/search?tbm=bks&q=%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA+%D7%9C%D7%A2%D7%A6%D7%9C%D7%A0%D7%99%D7%9D+%D7%AA%D7%9E%D7%99%D7%A8+%D7%9E%D7%A0%D7%93%D7%95%D7%91%D7%A1%D7%A7%D7%99'},
     {t:'The User Experience',a:'Tal Florentin',o:'חוויית המשתמש',lang:'he',cat:'Already read',bg:'#2f3fd6',ink:'#ffffff',url:'https://www.google.com/search?tbm=bks&q=%D7%97%D7%95%D7%95%D7%99%D7%99%D7%AA+%D7%94%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9+%D7%98%D7%9C+%D7%A4%D7%9C%D7%95%D7%A8%D7%A0%D7%98%D7%99%D7%9F'},
@@ -305,8 +294,8 @@
     {t:'Homo Deus: A Brief History of Tomorrow',a:'Yuval Noah Harari',o:'',lang:'en',cat:'Wishlist',bg:'#111111',ink:'#e0412f',url:'https://www.google.com/search?tbm=bks&q=Homo+Deus+Yuval+Noah+Harari'},
     {t:'Salt: A World History',a:'Mark Kurlansky',o:'',lang:'en',cat:'Wishlist',bg:'#1f2a2e',ink:'#ffffff',url:'https://www.google.com/search?tbm=bks&q=Salt+A+World+History+Mark+Kurlansky'}
   ];</script>
-  <script src="assets/config.js?v=20261221g"></script>
-  <script src="assets/main.js?v=20261221g"></script>
-  <script src="assets/books.js?v=20261221g"></script>
+  <script src="assets/config.js?v=20261221h"></script>
+  <script src="assets/main.js?v=20261221h"></script>
+  <script src="assets/books.js?v=20261221h"></script>
 </body>
 </html>
