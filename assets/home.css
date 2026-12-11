@@ -2993,16 +2993,40 @@ div.fd-row { cursor: default; }
    colour with a solid underline, then a short divider and the lead text at the bottom of the card */
 .tile--intro h1 .ai-tag { color: var(--text); text-decoration-color: currentColor; text-decoration-thickness: .065em; text-underline-offset: .16em; }
 .tile--intro h1 .ai-tag:hover, .tile--intro h1 .ai-tag[aria-expanded="true"] { text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
-.tile--intro hr { width: 78%; }
-.intro-body .intro-lead { font-weight: 400; line-height: 1.4; }
+.tile--intro hr { width: 100%; }
+.intro-body .intro-lead { font-weight: 500; line-height: 1.4; }
 @media (min-width: 900px) {
 
   .tile--intro hr { margin: auto 0 clamp(14px, 1.6vw, 24px); }
-  .intro-body .intro-lead { font-size: clamp(14px, 1.06vw, 17px); max-width: 92%; }
+  .intro-body .intro-lead { font-size: clamp(14px, 1.06vw, 17px); max-width: none; }
 }
 /* The headline always breaks after "a Product" and after "with"; it's sized from the card's width
    so the longest line just fits (container units), capped where the card is short */
 .tile--intro { container-type: inline-size; }
-.tile--intro h1 { font-size: min(6.8cqi, var(--intro-cap, 60px)); line-height: 1.12; max-width: none; white-space: nowrap; text-wrap: nowrap; }
+.tile--intro h1 { font-size: min(5.75cqi, var(--intro-cap, 60px)); line-height: 1.12; max-width: none; white-space: nowrap; text-wrap: nowrap; }
 @media (min-width: 641px) and (max-width: 899px) { .tile--intro { --intro-cap: 36px; } }
 @media (min-width: 900px) and (max-width: 1180px) { .tile--intro { --intro-cap: 3.2vw; } }
+/* The divider floats midway between the headline and the lead text: equal auto space above and below,
+   never less than a small minimum gap */
+.tile--intro h1 { margin-bottom: clamp(14px, 1.6vw, 22px); }
+.tile--intro hr { margin: auto 0; }
+.tile--intro .intro-body { margin-top: clamp(14px, 1.6vw, 22px); }
+
+/* Mail "Sent" draft: an external-link arrow after the subject (it opens a new email) */
+.msg-ext { display: inline-block; width: .95em; height: .95em; margin-left: 5px; vertical-align: -.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s cubic-bezier(.2, .9, .3, 1); }
+@media (hover: hover) { .msg:hover .msg-ext { transform: translate(2px, -2px); } }
+@media (prefers-reduced-motion: reduce) { .msg-ext { transition: none; } }
+
+/* Retina UI (Timer) and Scenarios (Shortcuts) cards: the same purple as the featured Hummingbird card,
+   with dark text in every theme, as on that card */
+.home .grid > .tile--timer {
+  background: #b590bb; color: #1c1c1e;
+  --text: #1c1c1e; --muted: rgba(28, 28, 30, .66); --fill: rgba(255, 255, 255, .45); --outline: rgba(28, 28, 30, .25);
+}
+.home .grid > .tile--timer .tile-head, .home .grid > .tile--timer .tile-head * { color: #1c1c1e; }
+.home .msg .msg-subj .msg-ext { display: inline-block; }
+/* On the purple cards: a white round arrow button and readable bar text in every theme */
+.home .grid > .tile--timer .arrow { background: rgba(255, 255, 255, .92); color: #1c1c1e; box-shadow: 0 2px 8px -4px rgba(44, 30, 48, .35); }
+@media (hover: hover) { .home .grid > .tile--timer:hover .arrow { background: #fff; } }
+:root[data-theme="dark"] .home .grid > .tile--timer .tm-bar .fc-txt small { color: rgba(255, 255, 255, .7); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .grid > .tile--timer .tm-bar .fc-txt small { color: rgba(255, 255, 255, .7); } }
