@@ -1927,3 +1927,41 @@
   })(0);
   pick(0, false); setPlaying(playing);
 })();
+
+/* ---------- Intro: hovering "AI early adopter" shows two LinkedIn post cards ---------- */
+(function () {
+  "use strict";
+  var tag = document.querySelector(".ai-tag"), pop = document.getElementById("ai-posts");
+  if (!tag || !pop) return;
+  var hideT = null, showT = null;
+  function place() {
+    var r = tag.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    var left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)), top = r.bottom + 10;
+    if (top + h > window.innerHeight - 12 && r.top - h - 10 > 12) top = r.top - h - 10;
+    pop.style.left = left + "px"; pop.style.top = top + "px";
+  }
+  function open() {
+    clearTimeout(hideT); if (pop.classList.contains("is-open")) return;
+    pop.hidden = false; place(); void pop.offsetWidth;
+    pop.classList.add("is-open"); tag.setAttribute("aria-expanded", "true");
+  }
+  function close(now) {
+    clearTimeout(showT); clearTimeout(hideT);
+    hideT = setTimeout(function () {
+      pop.classList.remove("is-open"); tag.setAttribute("aria-expanded", "false");
+      setTimeout(function () { if (!pop.classList.contains("is-open")) pop.hidden = true; }, 250);
+    }, now ? 0 : 180);
+  }
+  var hover = window.matchMedia("(hover: hover)");
+  [tag, pop].forEach(function (el) {
+    el.addEventListener("mouseenter", function () { if (!hover.matches) return; clearTimeout(hideT); showT = setTimeout(open, 80); });
+    el.addEventListener("mouseleave", function () { if (hover.matches) close(); });
+  });
+  tag.addEventListener("click", function () { pop.classList.contains("is-open") ? close(true) : open(); });
+  tag.addEventListener("focus", function () { if (hover.matches) open(); });
+  document.addEventListener("focusin", function (e) { if (!tag.contains(e.target) && !pop.contains(e.target)) close(true); });
+  document.addEventListener("click", function (e) { if (!tag.contains(e.target) && !pop.contains(e.target)) close(true); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pop.classList.contains("is-open")) { close(true); tag.focus(); } });
+  window.addEventListener("scroll", function () { if (pop.classList.contains("is-open")) place(); }, { passive: true });
+  window.addEventListener("resize", function () { if (pop.classList.contains("is-open")) place(); });
+})();

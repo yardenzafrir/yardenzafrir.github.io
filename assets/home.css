@@ -1266,8 +1266,9 @@ a.tile--books { text-decoration: none; color: var(--text); }
    "The short version" and Mail share the second row */
 @media (min-width: 900px) {
   .tile--intro { grid-row: span 1; }
-  .tile--intro h1 { font-size: clamp(26px, 2.75vw, 40px); }
-  .tile--intro hr { margin: clamp(14px, 1.6vw, 22px) 0; }
+  .tile--intro h1 { font-size: clamp(22px, 2.1vw, 29px); max-width: none; }
+  .tile--intro hr { margin: clamp(12px, 1.2vw, 18px) 0; }
+  .intro-body .intro-lead { font-size: clamp(15px, 1.25vw, 18px); }
   .intro-body p:last-child { margin-bottom: 0; }
 }
 
@@ -2971,3 +2972,37 @@ div.fd-row { cursor: default; }
 .pc-view svg { flex: none; display: block; width: 12px; height: 12px; }
 /* Podcasts: the cover row sits in the middle of the space between the header and the player */
 .pc-list { align-items: center; padding-top: 7px; padding-bottom: 7px; }
+
+/* ---------- Intro: "AI early adopter" opens two LinkedIn post cards ---------- */
+.tile--intro h1 .ai-tag { all: unset; color: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .14em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: text-decoration-color .2s; }
+.tile--intro h1 .ai-tag:hover, .tile--intro h1 .ai-tag[aria-expanded="true"] { text-decoration-color: color-mix(in srgb, currentColor 70%, transparent); }
+.tile--intro h1 .ai-tag:focus-visible { outline: 2px solid var(--accent, #0a84ff); outline-offset: 3px; border-radius: 6px; }
+.ai-posts { position: fixed; z-index: 1000; display: grid; gap: 8px; width: min(340px, calc(100vw - 24px)); opacity: 0; transform: translateY(-6px) scale(.97); transform-origin: top left; transition: opacity .18s ease, transform .35s cubic-bezier(.34, 1.4, .5, 1); pointer-events: none; }
+.ai-posts.is-open { opacity: 1; transform: none; pointer-events: auto; }
+.ai-post { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--tile); box-shadow: var(--shadow-lg), 0 0 0 1px var(--line); color: var(--text); text-decoration: none; transition: transform .2s cubic-bezier(.2, .9, .3, 1), background .2s; }
+.ai-post:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--tile) 94%, #6e6e78); }
+.ai-post:active { transform: scale(.98); }
+.ai-post:focus-visible { outline: 2px solid var(--accent, #0a84ff); outline-offset: 2px; }
+.ai-post__icon { flex: none; width: 30px; height: 30px; }
+.ai-post__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.ai-post__title { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.ai-post__date { color: var(--muted); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .ai-posts, .ai-post { transition: opacity .15s ease; transform: none !important; } }
+
+/* Intro card (from Yarden's mockup): a 34px headline that wraps into three lines, "AI early adopter" in full
+   colour with a solid underline, then a short divider and the lead text at the bottom of the card */
+.tile--intro h1 .ai-tag { color: var(--text); text-decoration-color: currentColor; text-decoration-thickness: .065em; text-underline-offset: .16em; }
+.tile--intro h1 .ai-tag:hover, .tile--intro h1 .ai-tag[aria-expanded="true"] { text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
+.tile--intro hr { width: 78%; }
+.intro-body .intro-lead { font-weight: 400; line-height: 1.4; }
+@media (min-width: 900px) {
+
+  .tile--intro hr { margin: auto 0 clamp(14px, 1.6vw, 24px); }
+  .intro-body .intro-lead { font-size: clamp(14px, 1.06vw, 17px); max-width: 92%; }
+}
+/* The headline always breaks after "a Product" and after "with"; it's sized from the card's width
+   so the longest line just fits (container units), capped where the card is short */
+.tile--intro { container-type: inline-size; }
+.tile--intro h1 { font-size: min(6.8cqi, var(--intro-cap, 60px)); line-height: 1.12; max-width: none; white-space: nowrap; text-wrap: nowrap; }
+@media (min-width: 641px) and (max-width: 899px) { .tile--intro { --intro-cap: 36px; } }
+@media (min-width: 900px) and (max-width: 1180px) { .tile--intro { --intro-cap: 3.2vw; } }
