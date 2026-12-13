@@ -3030,3 +3030,5 @@ div.fd-row { cursor: default; }
 @media (hover: hover) { .home .grid > .tile--timer:hover .arrow { background: #fff; } }
 :root[data-theme="dark"] .home .grid > .tile--timer .tm-bar .fc-txt small { color: rgba(255, 255, 255, .7); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .grid > .tile--timer .tm-bar .fc-txt small { color: rgba(255, 255, 255, .7); } }
+/* Office hours day buttons in the glass styles: the hover fill is white, so the text goes dark to stay readable */
+:root[data-wstyle] .home .tile--office .ch-day:hover, :root[data-wstyle] .home .tile--office .ch-day:focus-visible { background: #fff; color: #1c1c1e !important; }
