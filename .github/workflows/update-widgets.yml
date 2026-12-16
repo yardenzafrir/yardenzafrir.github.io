@@ -1,0 +1,39 @@
+name: Update widgets
+
+# Every evening, refresh the Duolingo streak (and the Chess.com numbers) baked into index.html,
+# and commit only if something changed. GitHub Pages then publishes the new numbers.
+on:
+  schedule:
+    - cron: "30 20 * * *" # 20:30 UTC = 22:30 in Israel in winter, 23:30 in summer
+  push: # also right after every push, so a push is enough to check that the job works
+    branches: [main]
+  workflow_dispatch: # a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-widgets
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh the widget numbers
+        run: python3 scripts/update-widgets.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then
+            echo "Nothing new today"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Widgets: daily Duolingo streak refresh"
+          git pull --rebase origin main
+          git push
