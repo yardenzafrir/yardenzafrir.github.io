@@ -105,20 +105,23 @@ def update_duo(text, today):
 def update_chess(text):
     r = get_json(CHESS_STATS).get("chess_rapid") or {}
     if r.get("last"):
-        text = sub(r'(data-chs="rating">)[^<]*', rf'\g<1>{r["last"]["rating"]}', text, "Chess rating")
+        text = sub(r'(data-chs="rating">)[^<]*', rf'\g<1>{int(r["last"]["rating"])}', text, "Chess rating")
         print(f"  Chess rating: {r['last']['rating']}")
     if r.get("best"):
-        text = sub(r'(data-chs="best">)[^<]*', rf'\g<1>{r["best"]["rating"]}', text, "Chess best")
+        text = sub(r'(data-chs="best">)[^<]*', rf'\g<1>{int(r["best"]["rating"])}', text, "Chess best")
     rec = r.get("record") or {}
     total = sum(rec.get(k, 0) for k in ("win", "draw", "loss"))
     if total:
         text = sub(r'(data-chs="rate">)[^<]*', rf'\g<1>{round(rec.get("win", 0) / total * 100)}%', text, "Chess win rate")
         for k in ("win", "draw", "loss"):
-            v = rec.get(k, 0)
+            v = int(rec.get(k, 0))
             text = sub(rf'(data-chs="{k}">)[^<]*', rf'\g<1>{num(v)}', text, f"Chess {k}")
             text = sub(rf'(data-chs-bar="{k}" style="--n:)[^"]*', rf'\g<1>{v}', text, f"Chess {k} bar")
     archives = get_json(CHESS_ARCHIVES).get("archives") or []
     if archives:
+        # only follow archive links on Chess.com's own API, never a URL a spoofed response names
+        if not str(archives[-1]).startswith(CHESS_ARCHIVES.rsplit("/", 1)[0] + "/"):
+            raise ValueError(f"unexpected Chess.com archive URL: {archives[-1]!r}")
         games = get_json(archives[-1]).get("games") or []
         last = max((g.get("end_time", 0) for g in games), default=0)
         if last:
